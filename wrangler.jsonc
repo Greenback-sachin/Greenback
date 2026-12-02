@@ -6,7 +6,7 @@
     "enabled": true
   },
   "assets": {
-    "directory": "./cleary-clone",
+    "directory": ".",
     "not_found_handling": "single-page-application"
   }
 }
