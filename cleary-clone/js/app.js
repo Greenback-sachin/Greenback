@@ -95,22 +95,9 @@
       .map(function (o) { return '<option value="' + esc(o) + '">' + esc(o) + "</option>"; })
       .join("");
 
-    const serviceChipList = D.services
-      .map(function (s) {
-        return (
-          '<button type="button" class="service-chip' +
-          (preselectedService === s.title ? " is-selected" : "") +
-          '" data-service-pick="' + esc(s.title) + '">' +
-          esc(s.title) +
-          "</button>"
-        );
-      })
-      .join("");
-
     return (
       '<div class="quote-card" data-reveal>' +
       '<form id="quote-form" novalidate>' +
-      '<div class="service-chips" id="service-chips" aria-label="Quick select service">' + serviceChipList + "</div>" +
       '<div class="form-grid-2">' +
       '<div class="form-field">' +
       '<label for="q-name">Full Name <span class="req-star">*</span></label>' +
@@ -728,24 +715,6 @@
     if (details && counter) {
       details.addEventListener("input", function () {
         counter.textContent = details.value.length + "/500";
-      });
-    }
-
-    const chipsWrap = document.getElementById("service-chips");
-    const serviceSelect = form.querySelector("#q-service");
-    if (chipsWrap && serviceSelect) {
-      const chipBtns = Array.prototype.slice.call(chipsWrap.querySelectorAll(".service-chip"));
-      chipBtns.forEach(function (chip) {
-        chip.addEventListener("click", function () {
-          const val = chip.getAttribute("data-service-pick");
-          serviceSelect.value = val;
-          chipBtns.forEach(function (c) { c.classList.toggle("is-selected", c === chip); });
-        });
-      });
-      serviceSelect.addEventListener("change", function () {
-        chipBtns.forEach(function (c) {
-          c.classList.toggle("is-selected", c.getAttribute("data-service-pick") === serviceSelect.value);
-        });
       });
     }
 
