@@ -966,12 +966,6 @@
       e.preventDefault();
       const targetId = scrollLink.getAttribute("data-scroll-target");
       closeMobileMenu();
-      const talkPop = document.getElementById("talk-popover");
-      const talkFab = document.getElementById("talk-fab");
-      if (talkPop && talkFab) {
-        talkPop.hidden = true;
-        talkFab.setAttribute("aria-expanded", "false");
-      }
 
       if (document.getElementById(targetId)) {
         if (window.ClearyMotion) window.ClearyMotion.scrollToElement(targetId);
@@ -998,23 +992,6 @@
   if (backTopBtn) {
     backTopBtn.addEventListener("click", function () {
       if (window.ClearyMotion) window.ClearyMotion.scrollToTop();
-    });
-  }
-
-  const talkFab = document.getElementById("talk-fab");
-  const talkPop = document.getElementById("talk-popover");
-  const talkClose = document.getElementById("talk-close");
-  if (talkFab && talkPop) {
-    talkFab.addEventListener("click", function () {
-      const open = talkFab.getAttribute("aria-expanded") === "true";
-      talkFab.setAttribute("aria-expanded", open ? "false" : "true");
-      talkPop.hidden = open;
-    });
-  }
-  if (talkClose && talkPop && talkFab) {
-    talkClose.addEventListener("click", function () {
-      talkPop.hidden = true;
-      talkFab.setAttribute("aria-expanded", "false");
     });
   }
 
