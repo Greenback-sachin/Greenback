@@ -95,6 +95,26 @@
       .map(function (o) { return '<option value="' + esc(o) + '">' + esc(o) + "</option>"; })
       .join("");
 
+    const provinces = [
+      "British Columbia",
+      "Alberta",
+      "Saskatchewan",
+      "Manitoba",
+      "Ontario",
+      "Quebec",
+      "New Brunswick",
+      "Nova Scotia",
+      "Prince Edward Island",
+      "Newfoundland and Labrador",
+      "Yukon",
+      "Northwest Territories",
+      "Nunavut"
+    ]
+      .map(function (p) {
+        return '<option value="' + esc(p) + '"' + (p === "British Columbia" ? " selected" : "") + ">" + esc(p) + "</option>";
+      })
+      .join("");
+
     return (
       '<div class="quote-card" data-reveal>' +
       '<form id="quote-form" novalidate>' +
@@ -108,10 +128,28 @@
       '<input id="q-email" name="email" type="email" class="form-control" placeholder="you@company.com" required>' +
       "</div>" +
       "</div>" +
+      '<div class="form-grid-2">' +
       (includePhone
         ? '<div class="form-field"><label for="q-phone">Phone Number <span class="opt-hint">(optional)</span></label>' +
           '<input id="q-phone" name="phone" type="tel" class="form-control" placeholder="(250) 204-3721"></div>'
         : "") +
+      '<div class="form-field">' +
+      '<label for="q-company">Company Name <span class="opt-hint">(optional)</span></label>' +
+      '<input id="q-company" name="company" type="text" class="form-control" placeholder="Company Name">' +
+      "</div>" +
+      "</div>" +
+      '<div class="form-grid-2">' +
+      '<div class="form-field">' +
+      '<label for="q-province">Province <span class="req-star">*</span></label>' +
+      '<select id="q-province" name="province" class="form-control" required>' +
+      provinces +
+      "</select>" +
+      "</div>" +
+      '<div class="form-field">' +
+      '<label for="q-city">City <span class="opt-hint">(optional)</span></label>' +
+      '<input id="q-city" name="city" type="text" class="form-control" placeholder="Enter Your City">' +
+      "</div>" +
+      "</div>" +
       '<div class="form-grid-2">' +
       '<div class="form-field">' +
       '<label for="q-service">Service Type <span class="req-star">*</span></label>' +
@@ -186,13 +224,13 @@
       .join("");
 
     return (
-      /* 1. Hero Section (Sticky 212-Frame Canvas Scroll Sequence) */
-      '<div class="hero-scroll-track" id="hero-scroll-track">' +
-      '<section class="hero-wrap">' +
+      /* 1. Hero Section (Autoplay Background Video + Kinetic Text Effects) */
+      '<section class="hero-wrap" id="hero-wrap">' +
       '<div class="hero-card">' +
       '<div class="hero-media">' +
-      '<img class="hero-media__img" src="/assets/frames/0001.jpg" alt="Greenback supervised cleaning crew wiping sunlit windows" width="1280" height="720">' +
-      '<canvas id="hero-canvas" class="hero-media__canvas" aria-hidden="true"></canvas>' +
+      '<video class="hero-media__video" id="hero-video" autoplay muted loop playsinline preload="auto" poster="/assets/images/hero-poster.jpg" aria-hidden="true">' +
+      '<source src="/assets/media/hero-bg.mp4" type="video/mp4">' +
+      "</video>" +
       "</div>" +
       '<div class="hero-scrim" id="hero-scrim" aria-hidden="true"></div>' +
       '<div class="hero-ambient" aria-hidden="true">' +
@@ -202,8 +240,18 @@
       '<span class="hero-spark hero-spark--4"></span>' +
       "</div>" +
       '<div class="hero-content" id="hero-content">' +
-      '<span class="eyebrow eyebrow--hero hero-anim">PRINCE GEORGE &amp; NORTHERN BC</span>' +
-      '<h1 class="hero-title hero-anim">Supervised Crews.<br>Safe Sites.</h1>' +
+      '<span class="eyebrow eyebrow--hero hero-anim"><span class="hero-eyebrow-dot" aria-hidden="true"></span>PRINCE GEORGE &amp; NORTHERN BC</span>' +
+      '<h1 class="hero-title" id="hero-title">' +
+      '<span class="hero-word-mask"><span class="hero-word">Supervised</span></span> ' +
+      '<span class="hero-word-mask"><span class="hero-word">Crews.</span></span><br>' +
+      '<span class="hero-word-mask"><span class="hero-word hero-title-accent">Safe</span></span> ' +
+      '<span class="hero-word-mask"><span class="hero-word hero-title-accent">Sites.</span></span>' +
+      "</h1>" +
+      '<button type="button" class="hero-ticker hero-anim" id="hero-ticker-btn" data-target-slug="industrial-commercial-sites" aria-label="Jump to highlighted service">' +
+      '<span class="hero-ticker__label">Specializing in</span>' +
+      '<span class="hero-ticker__viewport"><span class="hero-ticker__word is-active" id="hero-rotating-text">Data Center Cleaning &amp; Support</span></span>' +
+      '<i class="ri-arrow-right-up-line hero-ticker__arrow" aria-hidden="true"></i>' +
+      "</button>" +
       '<p class="hero-subtitle hero-anim">Facility maintenance, janitorial services and construction cleaning &mdash; with one point of contact.</p>' +
       '<div class="hero-ctas hero-anim">' +
       '<a href="#quote" class="btn btn-primary magnetic-btn" data-scroll-target="quote">Quote Request <i class="ri-arrow-right-line" aria-hidden="true"></i></a>' +
@@ -214,13 +262,8 @@
       '<div class="hero-badge"><span class="hero-badge__icon"><i class="ri-team-line" aria-hidden="true"></i></span><span>Supervised Crews</span></div>' +
       '<div class="hero-badge"><span class="hero-badge__icon"><i class="ri-shield-check-line" aria-hidden="true"></i></span><span>One Point of Contact</span></div>' +
       "</div>" +
-      '<div class="hero-scroll-cue" id="hero-scroll-cue" aria-hidden="true"><span>Scroll</span><i class="ri-arrow-down-line"></i></div>' +
-      '<div class="hero-end-caption" id="hero-end-caption" aria-hidden="true">' +
-      "<h2>Professional Care,<br>Visible Results.</h2>" +
-      "</div>" +
       "</div>" +
       "</section>" +
-      "</div>" +
       '<div class="mobile-trust-strip" aria-hidden="true">' +
       '<div class="hero-badge"><span class="hero-badge__icon"><i class="ri-team-line" aria-hidden="true"></i></span><span>Supervised Crews</span></div>' +
       '<div class="hero-badge"><span class="hero-badge__icon"><i class="ri-shield-check-line" aria-hidden="true"></i></span><span>One Point of Contact</span></div>' +
@@ -251,7 +294,7 @@
       '<section id="why-us" class="section section--subtle">' +
       '<div class="container difference-grid">' +
       '<div class="difference-photo" data-reveal>' +
-      '<img src="/assets/images/difference-mirror.webp" alt="Greenback crew member maintaining spotless interior fixtures" loading="lazy" width="768" height="1024">' +
+      '<img src="/assets/images/difference-team.jpg" alt="Greenback crew member maintaining spotless interior fixtures" loading="lazy" width="768" height="1024">' +
       "</div>" +
       "<div>" +
       '<div data-reveal>' +
@@ -272,8 +315,8 @@
       '<h2 class="section-title">Results You Can See. Standards You Can Trust.</h2>' +
       "</div>" +
       '<div class="ba-slider" id="ba-slider" data-reveal>' +
-      '<div class="ba-layer ba-layer--after"><img src="/assets/images/kitchen-after.webp" alt="Handover-ready interior after Greenback final clean" width="1280" height="720"></div>' +
-      '<div class="ba-layer ba-layer--before"><img src="/assets/images/kitchen-before.webp" alt="Site before Greenback cleaning" width="1280" height="720"></div>' +
+      '<div class="ba-layer ba-layer--after"><img src="/assets/images/transition-after.jpg" alt="Handover-ready interior after Greenback final clean" width="1280" height="720"></div>' +
+      '<div class="ba-layer ba-layer--before"><img src="/assets/images/transition-before.jpg" alt="Site before Greenback cleaning" width="1280" height="720"></div>' +
       '<span class="ba-tag ba-tag--before">BEFORE</span>' +
       '<span class="ba-tag ba-tag--after">AFTER</span>' +
       '<div class="ba-divider" aria-hidden="true"></div>' +
@@ -296,14 +339,18 @@
       '<div class="container quote-grid">' +
       '<div data-reveal>' +
       '<span class="eyebrow">QUOTE REQUEST</span>' +
-      '<h2 class="section-title">Tell Us About Your Site.</h2>' +
-      '<p class="section-subtitle">We visit your building, measure the space and send a clear written scope of work, schedule and price.</p>' +
+      '<h2 class="section-title">Get Your Free Quote Today!</h2>' +
+      '<p class="section-subtitle">Ready to transform your workspace? Fill out our quick and easy form for a complimentary cleaning quote and experience the Greenback difference &mdash; where quality meets reliability.</p>' +
       '<ul class="checklist">' +
       '<li><span class="check-badge"><i class="ri-phone-line" aria-hidden="true"></i></span><span><strong>' + esc(D.company.phone) + '</strong><a href="' + esc(D.company.whatsappUrl) + '" class="wa-inline-link" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"><i class="ri-whatsapp-fill" aria-hidden="true"></i></a></span></li>' +
       '<li><span class="check-badge"><i class="ri-mail-line" aria-hidden="true"></i></span><span>' + esc(D.company.email) + "</span></li>" +
       '<li><span class="check-badge"><i class="ri-map-pin-line" aria-hidden="true"></i></span><span>' + esc(D.company.addressLine1) + ", " + esc(D.company.addressLine2) + "</span></li>" +
       '<li><span class="check-badge"><i class="ri-check-line" aria-hidden="true"></i></span><span>Serving ' + esc(D.company.serviceArea) + "</span></li>" +
       "</ul>" +
+      '<div class="quote-map-card">' +
+      '<a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(D.company.addressLine1 + ", " + D.company.addressLine2) + '" target="_blank" rel="noopener noreferrer" class="quote-map-link">Open in Maps <i class="ri-external-link-line" aria-hidden="true"></i></a>' +
+      '<iframe class="quote-map-frame" title="Greenback Building Management Inc. Location Map" src="https://maps.google.com/maps?q=' + encodeURIComponent(D.company.addressLine1 + ", " + D.company.addressLine2) + '&t=&z=14&ie=UTF8&iwloc=&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>' +
+      "</div>" +
       "</div>" +
       renderQuoteFormCard({ includePhone: true }) +
       "</div>" +
@@ -525,7 +572,7 @@
       "</section>" +
       '<section class="section section--subtle">' +
       '<div class="container difference-grid">' +
-      '<div class="difference-photo" data-reveal><img src="/assets/images/difference-mirror.webp" alt="Greenback supervised crew member on site" loading="lazy" width="768" height="1024"></div>' +
+      '<div class="difference-photo" data-reveal><img src="/assets/images/difference-team.jpg" alt="Greenback supervised crew member on site" loading="lazy" width="768" height="1024"></div>' +
       '<div data-reveal>' +
       '<span class="eyebrow">LEADERSHIP &amp; MISSION</span>' +
       '<h2 class="section-title">Supervised Crews. Safe Sites.</h2>' +
@@ -554,32 +601,195 @@
     );
   }
 
-  function renderContactPage() {
-    document.title = "Contact Us | Greenback Building Management Inc.";
+  function renderCareersPage() {
+    document.title = "Careers | Greenback Building Management Inc.";
+
+    const perksHtml = D.careers.perks
+      .map(function (p) {
+        return (
+          '<div class="pillar-card anim-item">' +
+          '<div class="icon-circle"><i class="' + esc(p.icon) + '" aria-hidden="true"></i></div>' +
+          '<h3 class="pillar-title">' + esc(p.title) + "</h3>" +
+          '<p class="pillar-desc">' + esc(p.desc) + "</p>" +
+          "</div>"
+        );
+      })
+      .join("");
+
+    const rolesHtml = D.careers.roles
+      .map(function (r) {
+        const bullets = r.bullets
+          .map(function (b) { return '<li><i class="ri-check-line" aria-hidden="true"></i><span>' + esc(b) + "</span></li>"; })
+          .join("");
+        const mailto = "mailto:" + D.company.email + "?subject=" + encodeURIComponent("Career Application: " + r.title);
+        return (
+          '<article class="career-card anim-item">' +
+          '<div class="career-card__head">' +
+          '<span class="career-badge">' + esc(r.type) + "</span>" +
+          '<span class="career-location"><i class="ri-map-pin-line" aria-hidden="true"></i> ' + esc(r.location) + "</span>" +
+          "</div>" +
+          '<h3 class="career-card__title">' + esc(r.title) + "</h3>" +
+          '<p class="career-card__desc">' + esc(r.desc) + "</p>" +
+          '<ul class="bullet-list career-card__list">' + bullets + "</ul>" +
+          '<div class="career-card__actions">' +
+          '<a href="' + mailto + '" class="btn btn-primary btn-sm magnetic-btn">Apply via Email <i class="ri-mail-send-line" aria-hidden="true"></i></a>' +
+          '<a href="/contact" data-route="/contact" class="btn btn-outline btn-sm">Contact Team</a>' +
+          "</div>" +
+          "</article>"
+        );
+      })
+      .join("");
 
     return (
       '<section class="subpage-hero">' +
       '<div class="container">' +
-      '<span class="eyebrow hero-anim">CONTACT US</span>' +
-      '<h1 class="subpage-title hero-anim">Tell Us About Your Building or Project.</h1>' +
-      '<p class="section-subtitle hero-anim">We visit the site, measure the space and send a clear written scope of work, schedule and price.</p>' +
+      '<span class="eyebrow hero-anim">CAREERS AT GREENBACK</span>' +
+      '<h1 class="subpage-title hero-anim">Build a Career With Supervised, Safety-First Crews.</h1>' +
+      '<p class="section-subtitle hero-anim">Join reliable commercial, industrial, and construction cleaning teams across Prince George and northern BC.</p>' +
       "</div>" +
       "</section>" +
-      '<section id="quote" class="section section--ice">' +
-      '<div class="container quote-grid">' +
-      '<div data-reveal>' +
-      '<h2 class="section-title" style="font-size:clamp(28px,3.2vw,40px)">Direct Contact &amp; Service Area</h2>' +
-      '<p class="section-subtitle">Serving ' + esc(D.company.serviceArea) + ".</p>" +
-      '<ul class="checklist">' +
-      '<li><span class="check-badge"><i class="ri-phone-line" aria-hidden="true"></i></span><div><strong>Phone</strong><br><a href="' + esc(D.company.phoneHref) + '">' + esc(D.company.phone) + '</a><a href="' + esc(D.company.whatsappUrl) + '" class="wa-inline-link" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"><i class="ri-whatsapp-fill" aria-hidden="true"></i></a></div></li>' +
-      '<li><span class="check-badge"><i class="ri-mail-line" aria-hidden="true"></i></span><div><strong>Email</strong><br><span>' + esc(D.company.email) + "</span></div></li>" +
-      '<li><span class="check-badge"><i class="ri-map-pin-line" aria-hidden="true"></i></span><div><strong>Address</strong><br><span>' + esc(D.company.addressLine1) + "<br>" + esc(D.company.addressLine2) + "</span></div></li>" +
-      "</ul>" +
+      '<section class="section section--white">' +
+      '<div class="container">' +
+      '<div class="section-head" data-reveal><span class="eyebrow">WHY WORK WITH US</span><h2 class="section-title">What You Can Expect on Every Shift.</h2></div>' +
+      '<div class="pillars-grid anim-group">' + perksHtml + "</div>" +
       "</div>" +
+      "</section>" +
+      '<section class="section section--subtle">' +
+      '<div class="container">' +
+      '<div class="section-head" data-reveal><span class="eyebrow">OPEN POSITIONS</span><h2 class="section-title">Current Opportunities in Northern BC.</h2></div>' +
+      '<div class="careers-grid anim-group">' + rolesHtml + "</div>" +
+      "</div>" +
+      "</section>"
+    );
+  }
+
+  function renderGalleryPage() {
+    document.title = "Gallery | Greenback Building Management Inc.";
+    const categories = ["All", "Commercial", "Industrial", "Construction", "Transformations"];
+
+    const filterBtns = categories
+      .map(function (cat, idx) {
+        return '<button type="button" class="gallery-filter-btn' + (idx === 0 ? " is-active" : "") + '" data-gallery-filter="' + esc(cat) + '">' + esc(cat) + "</button>";
+      })
+      .join("");
+
+    const itemsHtml = D.gallery
+      .map(function (item) {
+        return (
+          '<figure class="gallery-card anim-item" data-gallery-category="' + esc(item.category) + '">' +
+          '<div class="gallery-card__media">' +
+          '<img src="' + esc(item.src) + '" alt="' + esc(item.title) + '" loading="lazy">' +
+          '<span class="gallery-card__tag">' + esc(item.category) + "</span>" +
+          "</div>" +
+          '<figcaption class="gallery-card__body">' +
+          '<h3 class="gallery-card__title">' + esc(item.title) + "</h3>" +
+          '<p class="gallery-card__caption">' + esc(item.caption) + "</p>" +
+          "</figcaption>" +
+          "</figure>"
+        );
+      })
+      .join("");
+
+    return (
+      '<section class="subpage-hero">' +
+      '<div class="container">' +
+      '<span class="eyebrow hero-anim">PROJECT GALLERY</span>' +
+      '<h1 class="subpage-title hero-anim">Our Crews &amp; Facilities in Action.</h1>' +
+      '<p class="section-subtitle hero-anim">From daily commercial janitorial and building maintenance to rough construction cleans and industrial floor care.</p>' +
+      "</div>" +
+      "</section>" +
+      '<section class="section section--white">' +
+      '<div class="container">' +
+      '<div class="gallery-filters" id="gallery-filters" role="group" aria-label="Filter gallery by category">' + filterBtns + "</div>" +
+      '<div class="gallery-grid anim-group" id="gallery-grid">' + itemsHtml + "</div>" +
+      "</div>" +
+      "</section>"
+    );
+  }
+
+  function renderBlogsPage() {
+    document.title = "Blogs | Greenback Building Management Inc.";
+
+    const postsHtml = D.blogs
+      .map(function (post, idx) {
+        return (
+          '<article class="blog-card anim-item">' +
+          '<div class="blog-card__meta">' +
+          '<span class="career-badge">' + esc(post.category) + "</span>" +
+          '<span>' + esc(post.date) + " &middot; " + esc(post.readTime) + "</span>" +
+          "</div>" +
+          '<h3 class="blog-card__title">' + esc(post.title) + "</h3>" +
+          '<p class="blog-card__excerpt">' + esc(post.excerpt) + "</p>" +
+          '<div class="blog-card__full" id="blog-full-' + idx + '" hidden><p>' + esc(post.body) + "</p></div>" +
+          '<button type="button" class="text-link blog-toggle-btn" data-blog-target="blog-full-' + idx + '" aria-expanded="false">Read Article <i class="ri-arrow-down-s-line" aria-hidden="true"></i></button>' +
+          "</article>"
+        );
+      })
+      .join("");
+
+    return (
+      '<section class="subpage-hero">' +
+      '<div class="container">' +
+      '<span class="eyebrow hero-anim">INSIGHTS &amp; BLOGS</span>' +
+      '<h1 class="subpage-title hero-anim">Practical Guides for Facility &amp; Site Managers.</h1>' +
+      '<p class="section-subtitle hero-anim">Field notes on construction cleaning, controlled environments, winter maintenance, and crew supervision in northern BC.</p>' +
+      "</div>" +
+      "</section>" +
+      '<section class="section section--white">' +
+      '<div class="container">' +
+      '<div class="blogs-grid anim-group">' + postsHtml + "</div>" +
+      "</div>" +
+      "</section>"
+    );
+  }
+
+  function renderContactPage() {
+    document.title = "Contact Us | Greenback Building Management Inc.";
+
+    const contactSteps = [
+      { icon: "ri-send-plane-fill", title: "Step 1", desc: "Submit Quote Request." },
+      { icon: "ri-chat-3-fill", title: "Step 2", desc: "Your local Greenback Associate will be in touch with you." },
+      { icon: "ri-file-text-fill", title: "Step 3", desc: "Review your quotation" },
+      { icon: "ri-thumb-up-fill", title: "Step 4", desc: "Approve the quote and enjoy a cleaner space in no time" }
+    ];
+
+    const stepsHtml = contactSteps
+      .map(function (st) {
+        return (
+          '<div class="contact-step-item anim-item">' +
+          '<div class="contact-step-icon"><i class="' + esc(st.icon) + '" aria-hidden="true"></i></div>' +
+          '<div class="contact-step-body">' +
+          '<h3>' + esc(st.title) + "</h3>" +
+          "<p>" + esc(st.desc) + "</p>" +
+          "</div>" +
+          "</div>"
+        );
+      })
+      .join("");
+
+    return (
+      '<section class="contact-hero-banner">' +
+      '<div class="container">' +
+      '<h1 class="contact-hero-banner__title hero-anim">Contact Us</h1>' +
+      '<div class="contact-hero-banner__crumb hero-anim"><a href="/" data-route="/">HOME</a> <span aria-hidden="true">&bull; &bull;</span> <span>CONTACT US</span></div>' +
+      "</div>" +
+      "</section>" +
+      '<section id="quote" class="section section--white">' +
+      '<div class="container contact-steps-grid">' +
       renderQuoteFormCard({ includePhone: true }) +
+      '<div class="contact-steps anim-group">' +
+      stepsHtml +
+      '<div class="contact-step-item contact-step-item--urgent anim-item">' +
+      '<div class="contact-step-icon"><i class="ri-phone-fill" aria-hidden="true"></i></div>' +
+      '<div class="contact-step-body">' +
+      "<h3>In a hurry? Call us now</h3>" +
+      '<p>Phone: <a href="' + esc(D.company.phoneHref) + '">' + esc(D.company.phone) + '</a> <a href="' + esc(D.company.whatsappUrl) + '" class="wa-inline-link" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"><i class="ri-whatsapp-fill" aria-hidden="true"></i></a></p>' +
+      "</div>" +
+      "</div>" +
+      "</div>" +
       "</div>" +
       "</section>" +
-      renderFaqSection("BEFORE YOU ASK", "Helpful Answers.", D.contactFaqs, "section--white")
+      renderFaqSection("BEFORE YOU ASK", "Helpful Answers.", D.contactFaqs, "section--subtle")
     );
   }
 
@@ -724,6 +934,12 @@
       const email = form.querySelector("#q-email").value.trim();
       const phoneEl = form.querySelector("#q-phone");
       const phone = phoneEl ? phoneEl.value.trim() : "";
+      const companyEl = form.querySelector("#q-company");
+      const company = companyEl ? companyEl.value.trim() : "";
+      const provinceEl = form.querySelector("#q-province");
+      const province = provinceEl ? provinceEl.value : "British Columbia";
+      const cityEl = form.querySelector("#q-city");
+      const city = cityEl ? cityEl.value.trim() : "";
       const service = form.querySelector("#q-service").value;
       const home = form.querySelector("#q-home");
       const homeRequired = home && home.hasAttribute("required");
@@ -758,6 +974,9 @@
             name: name,
             email: email,
             phone: phone || "Not provided",
+            company: company || "Not provided",
+            province: province,
+            city: city || "Not provided",
             service: service,
             site_type: homeValue || "Not specified",
             preferred_date: dateValue || "Flexible",
@@ -782,6 +1001,9 @@
           "Name: " + name + "\n" +
           "Email: " + email + "\n" +
           "Phone: " + (phone || "N/A") + "\n" +
+          "Company: " + (company || "N/A") + "\n" +
+          "Province: " + province + "\n" +
+          "City: " + (city || "N/A") + "\n" +
           "Service: " + service + "\n" +
           "Site Type: " + (homeValue || "N/A") + "\n" +
           "Preferred Date: " + (dateValue || "Flexible") + "\n" +
@@ -837,6 +1059,9 @@
       "/services": "Six services, one contractor, one point of contact: janitorial services, building maintenance, facility management, pre- and post-construction cleaning, and industrial sites.",
       "/industries": "Serving commercial offices, industrial plants and camps, data centres, property management portfolios, and public buildings in Prince George & northern BC.",
       "/about": "A Prince George company built around reliable, supervised crews for commercial and industrial buildings across northern BC.",
+      "/careers": "Join Greenback Building Management Inc. Explore commercial, industrial, and construction cleaning careers in Prince George & northern BC.",
+      "/gallery": "View Greenback Building Management Inc. crews, facility maintenance, construction cleaning, and before-and-after site transformations.",
+      "/blogs": "Facility management, winter maintenance, data center cleaning, and construction cleanup insights for northern BC.",
       "/contact": "Contact Greenback Building Management Inc. at (250) 204-3721 or request a site walk-through and written quote."
     };
     const metaDesc = document.querySelector('meta[name="description"]');
@@ -870,6 +1095,41 @@
     }
   }
 
+  function initGalleryFilters() {
+    const bar = document.getElementById("gallery-filters");
+    const grid = document.getElementById("gallery-grid");
+    if (!bar || !grid) return;
+
+    bar.addEventListener("click", function (e) {
+      const btn = e.target.closest("[data-gallery-filter]");
+      if (!btn) return;
+      const filter = btn.getAttribute("data-gallery-filter");
+      bar.querySelectorAll(".gallery-filter-btn").forEach(function (b) {
+        b.classList.toggle("is-active", b === btn);
+      });
+      grid.querySelectorAll(".gallery-card").forEach(function (card) {
+        const cat = card.getAttribute("data-gallery-category");
+        card.hidden = filter !== "All" && cat !== filter;
+      });
+    });
+  }
+
+  function initBlogToggles() {
+    document.querySelectorAll(".blog-toggle-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const targetId = btn.getAttribute("data-blog-target");
+        const panel = targetId ? document.getElementById(targetId) : null;
+        if (!panel) return;
+        const expanded = btn.getAttribute("aria-expanded") === "true";
+        btn.setAttribute("aria-expanded", String(!expanded));
+        panel.hidden = expanded;
+        btn.innerHTML = expanded
+          ? 'Read Article <i class="ri-arrow-down-s-line" aria-hidden="true"></i>'
+          : 'Show Less <i class="ri-arrow-up-s-line" aria-hidden="true"></i>';
+      });
+    });
+  }
+
   function renderRoute(route, anchorId) {
     let html = "";
     if (route === "/" || route === "") {
@@ -883,6 +1143,12 @@
       html = renderIndustriesPage();
     } else if (route === "/about") {
       html = renderAboutPage();
+    } else if (route === "/careers") {
+      html = renderCareersPage();
+    } else if (route === "/gallery") {
+      html = renderGalleryPage();
+    } else if (route === "/blogs") {
+      html = renderBlogsPage();
     } else if (route === "/contact") {
       html = renderContactPage();
     } else {
@@ -899,6 +1165,8 @@
     initFaqAccordions();
     initServiceCarouselDots();
     initQuoteForm();
+    initGalleryFilters();
+    initBlogToggles();
 
     if (window.ClearyMotion) {
       if (anchorId) {

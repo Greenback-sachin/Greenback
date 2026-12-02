@@ -24,7 +24,7 @@ window.GREENBACK_DATA = {
       num: "01",
       title: "Janitorial services",
       shortDesc: "Scheduled cleaning of offices, washrooms, kitchens and common areas, with supervised crews and stocked supplies.",
-      image: "/assets/images/service-recurring.webp",
+      image: "/assets/images/service-janitorial.jpg",
       imageAlt: "Supervised janitorial crew maintaining a spotless interior space",
       eyebrow: "01 — JANITORIAL SERVICES",
       sectionTitle: "Consistent Care for Everyday Spaces.",
@@ -60,7 +60,7 @@ window.GREENBACK_DATA = {
       num: "02",
       title: "Building maintenance",
       shortDesc: "Routine upkeep and minor repairs that keep a building safe, presentable and ready for the people who use it.",
-      image: "/assets/images/difference-mirror.webp",
+      image: "/assets/images/service-maintenance.jpg",
       imageAlt: "Building maintenance technician inspecting and cleaning fixtures",
       eyebrow: "02 — BUILDING MAINTENANCE",
       sectionTitle: "Preventive Upkeep That Protects Your Asset.",
@@ -95,7 +95,7 @@ window.GREENBACK_DATA = {
       num: "03",
       title: "Facility management",
       shortDesc: "Crew scheduling, supply ordering and inspections handled for you across one site or several.",
-      image: "/assets/images/service-deep.webp",
+      image: "/assets/images/service-facility.jpg",
       imageAlt: "Facility management team coordinating site upkeep and sanitation",
       eyebrow: "03 — FACILITY MANAGEMENT",
       sectionTitle: "One Contractor. One Point of Contact.",
@@ -130,7 +130,7 @@ window.GREENBACK_DATA = {
       num: "04",
       title: "Pre-construction cleaning",
       shortDesc: "Clearing and preparing a space before trades arrive, so work starts on a clean, safe site.",
-      image: "/assets/images/service-move.webp",
+      image: "/assets/images/service-pre-construction.jpg",
       imageAlt: "Clean, cleared space prepared before construction trades arrive",
       eyebrow: "04 — PRE-CONSTRUCTION CLEANING",
       sectionTitle: "Start Every Build on a Clean, Safe Site.",
@@ -163,7 +163,7 @@ window.GREENBACK_DATA = {
       num: "05",
       title: "Post-construction cleaning",
       shortDesc: "Dust, debris and residue removed after the build, through to a final clean ready for handover.",
-      image: "/assets/images/kitchen-after.webp",
+      image: "/assets/images/service-post-construction.jpg",
       imageAlt: "Spotless finished interior after post-construction final clean",
       eyebrow: "05 — POST-CONSTRUCTION CLEANING",
       sectionTitle: "Rough Clean, Detail Clean, Handover Ready.",
@@ -196,7 +196,7 @@ window.GREENBACK_DATA = {
       num: "06",
       title: "Industrial and commercial sites",
       shortDesc: "Rotating crews for plants, camps and large commercial properties, including remote locations.",
-      image: "/assets/images/hero-poster.webp",
+      image: "/assets/images/service-industrial.jpg",
       imageAlt: "Supervised crew maintaining a large commercial and industrial property",
       eyebrow: "06 — INDUSTRIAL & COMMERCIAL SITES",
       sectionTitle: "Rotations That Hold. Even on Remote Sites.",
@@ -389,6 +389,88 @@ window.GREENBACK_DATA = {
     {
       q: "How can we reach you directly?",
       a: "Call (250) 204-3721 or email greenbackbuildingmanagement@outlook.com to arrange a site walk-through."
+    }
+  ],
+
+  careers: {
+    perks: [
+      { icon: "ri-shield-check-line", title: "Safe, supervised sites", desc: "Clear safety orientation, proper PPE provided, and active site supervisors on every shift." },
+      { icon: "ri-calendar-check-line", title: "Consistent schedules", desc: "Predictable day, evening, or rotating shift schedules across Prince George and northern BC." },
+      { icon: "ri-line-chart-line", title: "Room to grow", desc: "Advance from crew member to lead hand or site supervisor as our regional contracts expand." }
+    ],
+    roles: [
+      {
+        title: "Commercial & Janitorial Crew Member",
+        type: "Full-Time / Part-Time",
+        location: "Prince George, BC",
+        desc: "Scheduled cleaning of commercial offices, washrooms, kitchens, lobbies, and common areas with supplied equipment and clear checklists.",
+        bullets: ["Reliable transportation and strong attention to detail", "Experience with commercial vacuums and floor care is an asset", "Evening or daytime shifts available"]
+      },
+      {
+        title: "Post-Construction & Floor Care Technician",
+        type: "Full-Time",
+        location: "Prince George & Northern BC",
+        desc: "Rough and final construction cleans, dust extraction, glass detailing, and commercial auto-scrubber floor care for new builds and renovations.",
+        bullets: ["Comfortable working in active or finishing construction sites", "PPE and safety orientation provided", "WHMIS & fall-protection certifications are a plus"]
+      },
+      {
+        title: "Site Supervisor — Facility & Industrial",
+        type: "Full-Time",
+        location: "Prince George & Remote Camps",
+        desc: "Lead rotating crews, conduct quality walkthroughs, manage supply stock, and serve as the on-site point of contact for client inspections.",
+        bullets: ["2+ years supervising janitorial, facility, or camp crews", "Strong communication and inspection logging skills", "Valid Class 5 BC driver's licence"]
+      }
+    ]
+  },
+
+  gallery: [
+    { src: "/assets/images/service-janitorial.jpg", title: "Commercial Office & Washroom Sanitation", category: "Commercial", caption: "Daily scheduled office and washroom care by uniformed Greenback crews." },
+    { src: "/assets/images/service-maintenance.jpg", title: "Preventive Building Maintenance", category: "Commercial", caption: "Routine HVAC, fixture, and interior upkeep to keep facilities reliable." },
+    { src: "/assets/images/service-facility.jpg", title: "Multi-Crew Facility Management", category: "Commercial", caption: "Coordinated floor buffing, glass care, and overhead maintenance in high-traffic lobbies." },
+    { src: "/assets/images/service-pre-construction.jpg", title: "Pre-Construction & Rough Site Cleaning", category: "Construction", caption: "HEPA dust extraction and heavy debris clearing during active construction phases." },
+    { src: "/assets/images/service-post-construction.jpg", title: "Post-Construction Handover Polish", category: "Construction", caption: "Detailed final clean for elevators, glass partitions, and finished stone floors." },
+    { src: "/assets/images/service-industrial.jpg", title: "Industrial Plants & Heavy Floor Scrubbing", category: "Industrial", caption: "PPE-equipped crews operating commercial scrubbers and HEPA vacuums in industrial facilities." },
+    { src: "/assets/images/difference-team.jpg", title: "Supervised Greenback Field Crew", category: "Commercial", caption: "Trained, uniformed staff equipped with stocked carts and commercial-grade machinery." },
+    { src: "/assets/images/transition-before.jpg", title: "Lobby Restoration — Before", category: "Transformations", caption: "High-traffic elevator lobby prior to deep extraction and floor restoration." },
+    { src: "/assets/images/transition-after.jpg", title: "Lobby Restoration — After", category: "Transformations", caption: "Mirror-finish lobby and spotless stainless fixtures after Greenback deep care." }
+  ],
+
+  blogs: [
+    {
+      slug: "pre-vs-post-construction-cleaning",
+      category: "Construction",
+      date: "November 2026",
+      readTime: "4 min read",
+      title: "Pre-Construction vs. Post-Construction Cleaning: What General Contractors Need",
+      excerpt: "How staged rough cleans and detailed handover cleans keep trades moving safely and prevent costly punch-list delays.",
+      body: "On commercial builds in northern BC, waiting until the final week to bring in a cleaning crew creates dust buildup inside HVAC returns, scratched glass, and delayed inspections. Pre-construction and rough cleans clear debris between trades so finishers work safely, while a dedicated post-construction final clean polishes glazing, stainless fixtures, and flooring to handover standard."
+    },
+    {
+      slug: "data-center-controlled-environment-cleaning",
+      category: "Industrial & Tech",
+      date: "November 2026",
+      readTime: "5 min read",
+      title: "Controlled Environment & Data Center Cleaning Standards",
+      excerpt: "Why server rooms and controlled facilities require ESD-safe protocols, HEPA filtration, and strict access supervision.",
+      body: "Standard commercial vacuums and chemical sprays can damage sensitive server hardware or trigger airflow alarms. Controlled sites require anti-static practices, HEPA-filtered particulate removal across raised floor tiles, and supervised crews who follow sign-in, escort, and barricade rules without exception."
+    },
+    {
+      slug: "winter-facility-maintenance-northern-bc",
+      category: "Facility Care",
+      date: "October 2026",
+      readTime: "4 min read",
+      title: "Winter Facility Maintenance Checklist for Prince George Buildings",
+      excerpt: "Protecting lobbies, terrazzo floors, and entryways from salt, grit, and freeze-thaw moisture all winter long.",
+      body: "Northern BC winters bring heavy salt, sand, and slush into commercial lobbies every hour. Increasing entrance mat rotation, switching to neutral-pH floor scrubbers, and scheduling mid-day touch-ups on high-traffic glass and washrooms preserves floor finishes and keeps slip hazards off your site."
+    },
+    {
+      slug: "why-supervised-crews-matter",
+      category: "Operations",
+      date: "October 2026",
+      readTime: "3 min read",
+      title: "Why Supervised Crews Outperform Unmanaged Cleaning Contracts",
+      excerpt: "Having one accountable point of contact and regular supervisor walkthroughs eliminates repeat complaints.",
+      body: "Most facility managers switch contractors not because of price, but because nobody checks the work after month one. With active site supervisors logging inspections, managing supply restocks, and covering shift rotations, you get consistent results without chasing multiple vendors."
     }
   ]
 };
