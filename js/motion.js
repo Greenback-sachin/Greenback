@@ -426,30 +426,33 @@
       if (anim.scrollTrigger) scrollTriggers.push(anim.scrollTrigger);
     });
 
-    // 5. Alternating Left / Right & Staggered card / step / FAQ reveals
+    // 5. Alternating Left / Right & Staggered card / step / FAQ reveals (per-row / per-item trigger)
     document.querySelectorAll(".anim-group").forEach(function (group) {
       const items = Array.from(group.querySelectorAll(".anim-item"));
       if (!items.length) return;
 
       const isContactSteps = group.classList.contains("contact-steps");
+      const isServicesOrGallery = group.classList.contains("services-grid") || group.classList.contains("gallery-grid");
+
       items.forEach(function (item, idx) {
-        const fromX = isContactSteps ? 48 : (idx % 2 === 0 ? -36 : 36);
-        const fromY = isContactSteps ? 12 : 24;
+        const fromX = isContactSteps ? 56 : (idx % 2 === 0 ? -64 : 64);
+        const fromY = isContactSteps ? 12 : 20;
         const anim = window.gsap.fromTo(
           item,
-          { x: fromX, y: fromY, opacity: 0, scale: 0.96 },
+          { x: fromX, y: fromY, opacity: 0, scale: 0.96, filter: "blur(3px)" },
           {
             x: 0,
             y: 0,
             opacity: 1,
             scale: 1,
-            duration: 0.72,
-            delay: idx * 0.08,
+            filter: "blur(0px)",
+            duration: 0.8,
+            delay: isServicesOrGallery ? (idx % 2) * 0.1 : idx * 0.08,
             ease: "power3.out",
-            clearProps: "transform",
+            clearProps: "transform,filter",
             scrollTrigger: {
-              trigger: group,
-              start: "top 86%",
+              trigger: isServicesOrGallery ? item : group,
+              start: "top 88%",
               once: true
             }
           }
