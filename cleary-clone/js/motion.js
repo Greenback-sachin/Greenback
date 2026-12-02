@@ -95,7 +95,7 @@
 
     function frameSrc(idx) {
       const n = String(idx + 1).padStart(4, "0");
-      return "assets/frames/" + n + ".jpg";
+      return "/assets/frames/" + n + ".jpg";
     }
 
     function sizeCanvas() {
@@ -200,7 +200,7 @@
       }
     }
 
-    // Load frame 0 immediately, then preload remaining frames cleanly
+    // Load frame 0 immediately, priority-load first 25 frames, then stagger the rest for fast LCP
     const firstImg = new Image();
     firstImg.onload = function () {
       drawFrame(0);
@@ -208,10 +208,33 @@
     firstImg.src = frameSrc(0);
     frames[0] = firstImg;
 
-    for (let i = 1; i < FRAME_COUNT; i++) {
+    const EAGER_COUNT = Math.min(25, FRAME_COUNT);
+    for (let i = 1; i < EAGER_COUNT; i++) {
       const img = new Image();
       img.src = frameSrc(i);
       frames[i] = img;
+    }
+
+    let nextBatchStart = EAGER_COUNT;
+    let batchCancelled = false;
+    function loadNextBatch() {
+      if (batchCancelled || nextBatchStart >= FRAME_COUNT) return;
+      const end = Math.min(FRAME_COUNT, nextBatchStart + 12);
+      for (let i = nextBatchStart; i < end; i++) {
+        const img = new Image();
+        img.src = frameSrc(i);
+        frames[i] = img;
+      }
+      nextBatchStart = end;
+      if (nextBatchStart < FRAME_COUNT) {
+        setTimeout(loadNextBatch, 80);
+      }
+    }
+
+    if (document.readyState === "complete") {
+      setTimeout(loadNextBatch, 120);
+    } else {
+      window.addEventListener("load", function () { setTimeout(loadNextBatch, 120); }, { once: true });
     }
 
     const onResize = function () {
@@ -225,6 +248,7 @@
     }
 
     heroScrollCleanup = function () {
+      batchCancelled = true;
       window.removeEventListener("scroll", onScrollSequence);
       window.removeEventListener("resize", onResize);
       if (lenis && typeof lenis.off === "function") {

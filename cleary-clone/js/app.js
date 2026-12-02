@@ -1,5 +1,5 @@
-/* ==========================================================================
-   Greenback Building Management Inc. — Multi-Page SPA Router & Interactions
+﻿/* ==========================================================================
+   Greenback Building Management Inc. â€” Multi-Page SPA Router & Interactions
    ========================================================================== */
 
 (function () {
@@ -134,7 +134,7 @@
       "</div>" +
       '<div class="form-field">' +
       '<label for="q-details">Site Details <span class="opt-hint">(optional)</span></label>' +
-      '<textarea id="q-details" name="details" maxlength="500" class="form-control" placeholder="Square footage, schedule, PPE or access requirements…"></textarea>' +
+      '<textarea id="q-details" name="details" maxlength="500" class="form-control" placeholder="Square footage, schedule, PPE or access requirementsâ€¦"></textarea>' +
       '<span class="char-counter" id="q-counter">0/500</span>' +
       "</div>" +
       '<p class="form-error" id="q-error" hidden></p>' +
@@ -156,9 +156,9 @@
     const servicesHtml = D.services
       .map(function (s) {
         return (
-          '<a href="#/services/' + esc(s.slug) + '" data-route="/services/' + esc(s.slug) + '" class="service-card anim-item tilt-card">' +
+          '<a href="/services/' + esc(s.slug) + '" data-route="/services/' + esc(s.slug) + '" class="service-card anim-item tilt-card">' +
           '<div class="service-card__media">' +
-          '<img src="' + esc(s.image) + '" alt="' + esc(s.imageAlt) + '" loading="lazy">' +
+          '<img src="' + esc(s.image) + '" alt="' + esc(s.imageAlt) + '" loading="lazy" width="800" height="600">' +
           '<div class="service-card__shine"></div>' +
           "</div>" +
           '<div class="service-card__body">' +
@@ -191,7 +191,7 @@
       '<section class="hero-wrap">' +
       '<div class="hero-card">' +
       '<div class="hero-media">' +
-      '<img class="hero-media__img" src="assets/frames/0001.jpg" alt="Greenback supervised cleaning crew wiping sunlit windows">' +
+      '<img class="hero-media__img" src="/assets/frames/0001.jpg" alt="Greenback supervised cleaning crew wiping sunlit windows" width="1280" height="720">' +
       '<canvas id="hero-canvas" class="hero-media__canvas" aria-hidden="true"></canvas>' +
       "</div>" +
       '<div class="hero-scrim" id="hero-scrim" aria-hidden="true"></div>' +
@@ -204,7 +204,7 @@
       '<div class="hero-content" id="hero-content">' +
       '<span class="eyebrow eyebrow--hero hero-anim">PRINCE GEORGE &amp; NORTHERN BC</span>' +
       '<h1 class="hero-title hero-anim">Supervised Crews.<br>Safe Sites.</h1>' +
-      '<p class="hero-subtitle hero-anim">Facility maintenance, janitorial services and construction cleaning — with one point of contact.</p>' +
+      '<p class="hero-subtitle hero-anim">Facility maintenance, janitorial services and construction cleaning â€” with one point of contact.</p>' +
       '<div class="hero-ctas hero-anim">' +
       '<a href="#quote" class="btn btn-primary magnetic-btn" data-scroll-target="quote">Quote Request <i class="ri-arrow-right-line" aria-hidden="true"></i></a>' +
       '<a href="#services" class="btn btn-glass" data-scroll-target="services">Explore Services</a>' +
@@ -241,7 +241,7 @@
       '<section id="why-us" class="section section--subtle">' +
       '<div class="container difference-grid">' +
       '<div class="difference-photo" data-reveal>' +
-      '<img src="assets/images/difference-mirror.jpg" alt="Greenback crew member maintaining spotless interior fixtures" loading="lazy">' +
+      '<img src="/assets/images/difference-mirror.webp" alt="Greenback crew member maintaining spotless interior fixtures" loading="lazy" width="768" height="1024">' +
       "</div>" +
       "<div>" +
       '<div data-reveal>' +
@@ -262,8 +262,8 @@
       '<h2 class="section-title">Results You Can See. Standards You Can Trust.</h2>' +
       "</div>" +
       '<div class="ba-slider" id="ba-slider" data-reveal>' +
-      '<div class="ba-layer ba-layer--after"><img src="assets/images/kitchen-after.jpg" alt="Handover-ready interior after Greenback final clean"></div>' +
-      '<div class="ba-layer ba-layer--before"><img src="assets/images/kitchen-before.jpg" alt="Site before Greenback cleaning"></div>' +
+      '<div class="ba-layer ba-layer--after"><img src="/assets/images/kitchen-after.webp" alt="Handover-ready interior after Greenback final clean" width="1280" height="720"></div>' +
+      '<div class="ba-layer ba-layer--before"><img src="/assets/images/kitchen-before.webp" alt="Site before Greenback cleaning" width="1280" height="720"></div>' +
       '<span class="ba-tag ba-tag--before">BEFORE</span>' +
       '<span class="ba-tag ba-tag--after">AFTER</span>' +
       '<div class="ba-divider" aria-hidden="true"></div>' +
@@ -323,7 +323,7 @@
           '<h2 class="section-title">' + esc(s.sectionTitle) + "</h2>" +
           '<p class="section-subtitle">' + esc(s.sectionDesc) + "</p>" +
           '<ul class="bullet-list">' + bullets + "</ul>" +
-          '<a href="#/services/' + esc(s.slug) + '" data-route="/services/' + esc(s.slug) + '" class="btn btn-primary magnetic-btn">' + esc(s.ctaLabel) + ' <i class="ri-arrow-right-line" aria-hidden="true"></i></a>' +
+          '<a href="/services/' + esc(s.slug) + '" data-route="/services/' + esc(s.slug) + '" class="btn btn-primary magnetic-btn">' + esc(s.ctaLabel) + ' <i class="ri-arrow-right-line" aria-hidden="true"></i></a>' +
           "</div>" +
           "</div>" +
           "</section>"
@@ -338,7 +338,7 @@
       '<h1 class="subpage-title hero-anim">Six Services, One Contractor, One Point of Contact.</h1>' +
       '<p class="section-subtitle hero-anim">Facility maintenance, janitorial services, pre- and post-construction cleaning, and rotating crews for industrial sites.</p>' +
       '<div class="hero-ctas hero-anim" style="margin-top:28px">' +
-      '<a href="#/contact" data-route="/contact" class="btn btn-primary magnetic-btn">Request a Quote <i class="ri-arrow-right-line" aria-hidden="true"></i></a>' +
+      '<a href="/contact" data-route="/contact" class="btn btn-primary magnetic-btn">Request a Quote <i class="ri-arrow-right-line" aria-hidden="true"></i></a>' +
       '<a href="#services-list" class="btn btn-outline" data-scroll-target="services-list">View All 6 Services</a>' +
       "</div>" +
       "</div>" +
@@ -350,7 +350,7 @@
       "<h2>Ready for a Site Walk-Through?</h2>" +
       "<p>Tell us about your building or project and we will send a written scope of work, schedule and price.</p>" +
       '<div class="cta-banner__actions">' +
-      '<a href="#/contact" data-route="/contact" class="btn btn-primary magnetic-btn">Request a Quote <i class="ri-arrow-right-line" aria-hidden="true"></i></a>' +
+      '<a href="/contact" data-route="/contact" class="btn btn-primary magnetic-btn">Request a Quote <i class="ri-arrow-right-line" aria-hidden="true"></i></a>' +
       "</div>" +
       "</div>" +
       "</div>" +
@@ -389,11 +389,11 @@
       '<section class="subpage-hero">' +
       '<div class="container service-split">' +
       "<div>" +
-      '<div class="breadcrumb hero-anim"><a href="#/" data-route="/">Home</a> <span>/</span> <a href="#/services" data-route="/services">Services</a> <span>/</span> <span>' + esc(s.title) + "</span></div>" +
+      '<div class="breadcrumb hero-anim"><a href="/" data-route="/">Home</a> <span>/</span> <a href="/services" data-route="/services">Services</a> <span>/</span> <span>' + esc(s.title) + "</span></div>" +
       '<h1 class="subpage-title hero-anim">' + esc(s.title) + "</h1>" +
       '<p class="section-subtitle hero-anim">' + esc(s.heroSubtitle) + "</p>" +
       '<div class="hero-ctas hero-anim" style="margin-top:28px">' +
-      '<a href="#/contact" data-route="/contact" class="btn btn-primary magnetic-btn">Request a Quote <i class="ri-arrow-right-line" aria-hidden="true"></i></a>' +
+      '<a href="/contact" data-route="/contact" class="btn btn-primary magnetic-btn">Request a Quote <i class="ri-arrow-right-line" aria-hidden="true"></i></a>' +
       "</div>" +
       "</div>" +
       '<div class="service-split__media hero-anim"><img src="' + esc(s.image) + '" alt="' + esc(s.imageAlt) + '"></div>' +
@@ -419,8 +419,8 @@
       "<h2>Tell Us About Your Site.</h2>" +
       "<p>Call (250) 204-3721 or request a written scope of work, schedule and price.</p>" +
       '<div class="cta-banner__actions">' +
-      '<a href="#/contact" data-route="/contact" class="btn btn-primary magnetic-btn">Quote Request <i class="ri-arrow-right-line" aria-hidden="true"></i></a>' +
-      '<a href="#/services" data-route="/services" class="btn btn-outline">All 6 Services</a>' +
+      '<a href="/contact" data-route="/contact" class="btn btn-primary magnetic-btn">Quote Request <i class="ri-arrow-right-line" aria-hidden="true"></i></a>' +
+      '<a href="/services" data-route="/services" class="btn btn-outline">All 6 Services</a>' +
       "</div>" +
       "</div>" +
       "</div>" +
@@ -463,8 +463,8 @@
       "<h2>Need a Quote for Your Site?</h2>" +
       "<p>We visit your building, measure the space and send a clear written scope of work, schedule and price.</p>" +
       '<div class="cta-banner__actions">' +
-      '<a href="#/contact" data-route="/contact" class="btn btn-primary magnetic-btn">Request a Quote <i class="ri-arrow-right-line" aria-hidden="true"></i></a>' +
-      '<a href="#/services" data-route="/services" class="btn btn-outline">Explore Services</a>' +
+      '<a href="/contact" data-route="/contact" class="btn btn-primary magnetic-btn">Request a Quote <i class="ri-arrow-right-line" aria-hidden="true"></i></a>' +
+      '<a href="/services" data-route="/services" class="btn btn-outline">Explore Services</a>' +
       "</div>" +
       "</div>" +
       "</div>" +
@@ -515,7 +515,7 @@
       "</section>" +
       '<section class="section section--subtle">' +
       '<div class="container difference-grid">' +
-      '<div class="difference-photo" data-reveal><img src="assets/images/difference-mirror.jpg" alt="Greenback supervised crew member on site" loading="lazy"></div>' +
+      '<div class="difference-photo" data-reveal><img src="/assets/images/difference-mirror.webp" alt="Greenback supervised crew member on site" loading="lazy" width="768" height="1024"></div>' +
       '<div data-reveal>' +
       '<span class="eyebrow">LEADERSHIP &amp; MISSION</span>' +
       '<h2 class="section-title">Supervised Crews. Safe Sites.</h2>' +
@@ -535,8 +535,8 @@
       "<h2>One Point of Contact for Every Building.</h2>" +
       "<p>Call " + esc(D.company.phone) + " or request a site walk-through online.</p>" +
       '<div class="cta-banner__actions">' +
-      '<a href="#/services" data-route="/services" class="btn btn-primary magnetic-btn">Explore Services <i class="ri-arrow-right-line" aria-hidden="true"></i></a>' +
-      '<a href="#/contact" data-route="/contact" class="btn btn-outline">Contact Us</a>' +
+      '<a href="/services" data-route="/services" class="btn btn-primary magnetic-btn">Explore Services <i class="ri-arrow-right-line" aria-hidden="true"></i></a>' +
+      '<a href="/contact" data-route="/contact" class="btn btn-outline">Contact Us</a>' +
       "</div>" +
       "</div>" +
       "</div>" +
@@ -751,12 +751,45 @@
     }
   }
 
-  function getRouteFromHash() {
-    const hash = window.location.hash || "#/";
+  function getCurrentRoute() {
+    const hash = window.location.hash || "";
     if (hash.startsWith("#/")) {
-      return hash.slice(1);
+      const clean = hash.slice(1);
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, "", clean);
+      }
+      return clean;
     }
-    return "/";
+    const path = window.location.pathname || "/";
+    if (path.length > 1 && path.endsWith("/")) {
+      return path.slice(0, -1);
+    }
+    return path;
+  }
+
+  function updateSeoHead(route) {
+    const origin = window.location.origin || "https://greenback-building.srivardhanneela.workers.dev";
+    const canonical = document.getElementById("canonical-link");
+    if (canonical) {
+      canonical.setAttribute("href", origin + (route === "/" ? "/" : route));
+    }
+    const descMap = {
+      "/": "Supervised crews. Safe sites. One point of contact. Commercial janitorial services, building maintenance, facility management, and construction cleaning in Prince George & northern BC.",
+      "/services": "Six services, one contractor, one point of contact: janitorial services, building maintenance, facility management, pre- and post-construction cleaning, and industrial sites.",
+      "/industries": "Serving commercial offices, industrial plants and camps, data centres, property management portfolios, and public buildings in Prince George & northern BC.",
+      "/about": "A Prince George company built around reliable, supervised crews for commercial and industrial buildings across northern BC.",
+      "/contact": "Contact Greenback Building Management Inc. at (250) 204-3721 or request a site walk-through and written quote."
+    };
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      let text = descMap[route];
+      if (!text && route.startsWith("/services/")) {
+        const slug = route.replace("/services/", "");
+        const svc = D.services.find(function (s) { return s.slug === slug; });
+        if (svc) text = svc.shortDesc;
+      }
+      if (text) metaDesc.setAttribute("content", text);
+    }
   }
 
   function updateNavActiveState(route) {
@@ -782,6 +815,7 @@
     let html = "";
     if (route === "/" || route === "") {
       html = renderHome();
+      route = "/";
     } else if (route === "/services") {
       html = renderServicesPage();
     } else if (route.startsWith("/services/")) {
@@ -799,6 +833,7 @@
 
     appEl.innerHTML = html;
     updateNavActiveState(route);
+    updateSeoHead(route);
     closeMobileMenu();
 
     initBeforeAfterSlider();
@@ -816,16 +851,22 @@
     }
   }
 
+  function navigateTo(targetRoute) {
+    const normalized = targetRoute || "/";
+    if (window.location.pathname !== normalized) {
+      if (window.history && window.history.pushState) {
+        window.history.pushState(null, "", normalized);
+      }
+    }
+    renderRoute(normalized);
+  }
+
   document.addEventListener("click", function (e) {
     const routeLink = e.target.closest("[data-route]");
     if (routeLink) {
       e.preventDefault();
       const target = routeLink.getAttribute("data-route");
-      if (window.location.hash !== "#" + target) {
-        window.location.hash = "#" + target;
-      } else {
-        renderRoute(target);
-      }
+      navigateTo(target);
       return;
     }
 
@@ -844,10 +885,10 @@
       if (document.getElementById(targetId)) {
         if (window.ClearyMotion) window.ClearyMotion.scrollToElement(targetId);
       } else {
-        window.location.hash = "#/";
-        setTimeout(function () {
-          if (window.ClearyMotion) window.ClearyMotion.scrollToElement(targetId);
-        }, 60);
+        if (window.history && window.history.pushState) {
+          window.history.pushState(null, "", "/");
+        }
+        renderRoute("/", targetId);
       }
     }
   });
@@ -886,12 +927,16 @@
     });
   }
 
+  window.addEventListener("popstate", function () {
+    renderRoute(getCurrentRoute());
+  });
+
   window.addEventListener("hashchange", function () {
-    const hash = window.location.hash || "#/";
+    const hash = window.location.hash || "";
     if (hash.startsWith("#/")) {
-      renderRoute(getRouteFromHash());
+      renderRoute(getCurrentRoute());
     }
   });
 
-  renderRoute(getRouteFromHash());
+  renderRoute(getCurrentRoute());
 })();
