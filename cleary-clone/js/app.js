@@ -1,5 +1,5 @@
-﻿/* ==========================================================================
-   Greenback Building Management Inc. â€” Multi-Page SPA Router & Interactions
+/* ==========================================================================
+   Greenback Building Management Inc. &mdash; Multi-Page SPA Router & Interactions
    ========================================================================== */
 
 (function () {
@@ -147,7 +147,7 @@
       "</div>" +
       '<div class="form-field">' +
       '<label for="q-details">Site Details <span class="opt-hint">(optional)</span></label>' +
-      '<textarea id="q-details" name="details" maxlength="500" class="form-control" placeholder="Square footage, schedule, PPE or access requirementsâ€¦"></textarea>' +
+      '<textarea id="q-details" name="details" maxlength="500" class="form-control" placeholder="Square footage, schedule, PPE or access requirements..."></textarea>' +
       '<span class="char-counter" id="q-counter">0/500</span>' +
       "</div>" +
       '<p class="form-error" id="q-error" hidden></p>' +
@@ -217,7 +217,7 @@
       '<div class="hero-content" id="hero-content">' +
       '<span class="eyebrow eyebrow--hero hero-anim">PRINCE GEORGE &amp; NORTHERN BC</span>' +
       '<h1 class="hero-title hero-anim">Supervised Crews.<br>Safe Sites.</h1>' +
-      '<p class="hero-subtitle hero-anim">Facility maintenance, janitorial services and construction cleaning â€” with one point of contact.</p>' +
+      '<p class="hero-subtitle hero-anim">Facility maintenance, janitorial services and construction cleaning &mdash; with one point of contact.</p>' +
       '<div class="hero-ctas hero-anim">' +
       '<a href="#quote" class="btn btn-primary magnetic-btn" data-scroll-target="quote">Quote Request <i class="ri-arrow-right-line" aria-hidden="true"></i></a>' +
       '<a href="#services" class="btn btn-glass" data-scroll-target="services">Explore Services</a>' +
@@ -295,7 +295,7 @@
       "</button>" +
       "</div>" +
       '<p class="ba-hint" aria-hidden="true"><i class="ri-drag-move-2-line"></i> Drag slider left or right to compare</p>' +
-      "</div>" + +
+      "</div>" +
       "</section>" +
 
       /* 5. How a Contract Starts */
