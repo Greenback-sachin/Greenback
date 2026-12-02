@@ -95,9 +95,22 @@
       .map(function (o) { return '<option value="' + esc(o) + '">' + esc(o) + "</option>"; })
       .join("");
 
+    const serviceChipList = D.services
+      .map(function (s) {
+        return (
+          '<button type="button" class="service-chip' +
+          (preselectedService === s.title ? " is-selected" : "") +
+          '" data-service-pick="' + esc(s.title) + '">' +
+          esc(s.title) +
+          "</button>"
+        );
+      })
+      .join("");
+
     return (
       '<div class="quote-card" data-reveal>' +
       '<form id="quote-form" novalidate>' +
+      '<div class="service-chips" id="service-chips" aria-label="Quick select service">' + serviceChipList + "</div>" +
       '<div class="form-grid-2">' +
       '<div class="form-field">' +
       '<label for="q-name">Full Name <span class="req-star">*</span></label>' +
@@ -214,11 +227,16 @@
       '<div class="hero-badge"><span class="hero-badge__icon"><i class="ri-team-line" aria-hidden="true"></i></span><span>Supervised Crews</span></div>' +
       '<div class="hero-badge"><span class="hero-badge__icon"><i class="ri-shield-check-line" aria-hidden="true"></i></span><span>One Point of Contact</span></div>' +
       "</div>" +
+      '<div class="hero-scroll-cue" id="hero-scroll-cue" aria-hidden="true"><span>Scroll</span><i class="ri-arrow-down-line"></i></div>' +
       '<div class="hero-end-caption" id="hero-end-caption" aria-hidden="true">' +
       "<h2>Professional Care,<br>Visible Results.</h2>" +
       "</div>" +
       "</div>" +
       "</section>" +
+      "</div>" +
+      '<div class="mobile-trust-strip" aria-hidden="true">' +
+      '<div class="hero-badge"><span class="hero-badge__icon"><i class="ri-team-line" aria-hidden="true"></i></span><span>Supervised Crews</span></div>' +
+      '<div class="hero-badge"><span class="hero-badge__icon"><i class="ri-shield-check-line" aria-hidden="true"></i></span><span>One Point of Contact</span></div>' +
       "</div>" +
 
       /* 2. Services Showcase (All 6 Greenback Services) */
@@ -233,7 +251,12 @@
       '<a href="#quote" class="text-link" data-scroll-target="quote">Request a quote <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>' +
       "</div>" +
       '<p class="mobile-swipe-hint" aria-hidden="true"><i class="ri-arrow-left-right-line"></i> Swipe to browse all 6 services</p>' +
-      '<div class="services-grid anim-group">' + servicesHtml + "</div>" +
+      '<div class="services-grid anim-group" id="services-grid">' + servicesHtml + "</div>" +
+      '<div class="carousel-dots" id="services-dots" aria-hidden="true">' +
+      D.services.map(function (_, idx) {
+        return '<button type="button" class="carousel-dot' + (idx === 0 ? " is-active" : "") + '" data-dot-index="' + idx + '" aria-label="Show service ' + (idx + 1) + '"></button>';
+      }).join("") +
+      "</div>" +
       "</div>" +
       "</section>" +
 
@@ -628,17 +651,66 @@
   }
 
   function initFaqAccordions() {
-    document.querySelectorAll(".faq-item").forEach(function (item) {
+    const items = Array.prototype.slice.call(document.querySelectorAll(".faq-item"));
+    items.forEach(function (item) {
       const btn = item.querySelector(".faq-trigger");
       const icon = item.querySelector(".faq-icon i");
       if (!btn) return;
 
       btn.addEventListener("click", function () {
         const willOpen = !item.classList.contains("is-open");
+        if (willOpen) {
+          items.forEach(function (other) {
+            if (other !== item && other.classList.contains("is-open")) {
+              other.classList.remove("is-open");
+              const otherBtn = other.querySelector(".faq-trigger");
+              const otherIcon = other.querySelector(".faq-icon i");
+              if (otherBtn) otherBtn.setAttribute("aria-expanded", "false");
+              if (otherIcon) otherIcon.className = "ri-add-line";
+            }
+          });
+        }
         item.classList.toggle("is-open", willOpen);
         btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
         if (icon) {
           icon.className = willOpen ? "ri-subtract-line" : "ri-add-line";
+        }
+      });
+    });
+  }
+
+  function initServiceCarouselDots() {
+    const grid = document.getElementById("services-grid");
+    const dotsWrap = document.getElementById("services-dots");
+    if (!grid || !dotsWrap) return;
+
+    const dots = Array.prototype.slice.call(dotsWrap.querySelectorAll(".carousel-dot"));
+    const cards = Array.prototype.slice.call(grid.querySelectorAll(".service-card"));
+    if (!dots.length || !cards.length) return;
+
+    const setActiveDot = function (idx) {
+      dots.forEach(function (d, i) {
+        d.classList.toggle("is-active", i === idx);
+      });
+    };
+
+    let scrollTimer = null;
+    grid.addEventListener("scroll", function () {
+      if (scrollTimer) cancelAnimationFrame(scrollTimer);
+      scrollTimer = requestAnimationFrame(function () {
+        const cardW = cards[0].offsetWidth + 16;
+        const idx = Math.max(0, Math.min(cards.length - 1, Math.round(grid.scrollLeft / Math.max(1, cardW))));
+        setActiveDot(idx);
+      });
+    }, { passive: true });
+
+    dots.forEach(function (dot) {
+      dot.addEventListener("click", function () {
+        const idx = parseInt(dot.getAttribute("data-dot-index"), 10) || 0;
+        const card = cards[idx];
+        if (card) {
+          grid.scrollTo({ left: card.offsetLeft - 16, behavior: "smooth" });
+          setActiveDot(idx);
         }
       });
     });
@@ -656,6 +728,24 @@
     if (details && counter) {
       details.addEventListener("input", function () {
         counter.textContent = details.value.length + "/500";
+      });
+    }
+
+    const chipsWrap = document.getElementById("service-chips");
+    const serviceSelect = form.querySelector("#q-service");
+    if (chipsWrap && serviceSelect) {
+      const chipBtns = Array.prototype.slice.call(chipsWrap.querySelectorAll(".service-chip"));
+      chipBtns.forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          const val = chip.getAttribute("data-service-pick");
+          serviceSelect.value = val;
+          chipBtns.forEach(function (c) { c.classList.toggle("is-selected", c === chip); });
+        });
+      });
+      serviceSelect.addEventListener("change", function () {
+        chipBtns.forEach(function (c) {
+          c.classList.toggle("is-selected", c.getAttribute("data-service-pick") === serviceSelect.value);
+        });
       });
     }
 
@@ -838,6 +928,7 @@
 
     initBeforeAfterSlider();
     initFaqAccordions();
+    initServiceCarouselDots();
     initQuoteForm();
 
     if (window.ClearyMotion) {

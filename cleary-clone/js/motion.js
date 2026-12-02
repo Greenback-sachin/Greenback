@@ -33,6 +33,11 @@
       header.classList.toggle("is-scrolled", scrollY > 18);
     }
 
+    const mobileBar = document.getElementById("mobile-action-bar");
+    if (mobileBar) {
+      mobileBar.classList.toggle("is-visible", scrollY > 220);
+    }
+
     const bar = document.getElementById("scroll-progress");
     if (bar) {
       const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
@@ -84,6 +89,7 @@
     const heroBadges = document.getElementById("hero-badges");
     const heroScrim = document.getElementById("hero-scrim");
     const endCaption = document.getElementById("hero-end-caption");
+    const scrollCue = document.getElementById("hero-scroll-cue");
     if (!canvas || !track) return;
 
     const ctx = canvas.getContext("2d");
@@ -157,6 +163,9 @@
     }
 
     function updateHeroTextTransition(progress) {
+      if (scrollCue) {
+        scrollCue.style.opacity = progress > 0.04 ? "0" : "1";
+      }
       // Fade out left hero copy & scrim cleanly as the wipe completes (62% -> 78%)
       const fadeOutT = Math.min(1, Math.max(0, (progress - 0.62) / 0.16));
       const introOpacity = (1 - fadeOutT).toFixed(3);
