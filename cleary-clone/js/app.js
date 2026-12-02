@@ -232,6 +232,7 @@
       "</div>" +
       '<a href="#quote" class="text-link" data-scroll-target="quote">Request a quote <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>' +
       "</div>" +
+      '<p class="mobile-swipe-hint" aria-hidden="true"><i class="ri-arrow-left-right-line"></i> Swipe to browse all 6 services</p>' +
       '<div class="services-grid anim-group">' + servicesHtml + "</div>" +
       "</div>" +
       "</section>" +
@@ -270,7 +271,8 @@
       '<i class="ri-arrow-left-s-line" aria-hidden="true"></i><i class="ri-arrow-right-s-line" aria-hidden="true"></i>' +
       "</button>" +
       "</div>" +
-      "</div>" +
+      '<p class="ba-hint" aria-hidden="true"><i class="ri-drag-move-2-line"></i> Drag slider left or right to compare</p>' +
+      "</div>" + +
       "</section>" +
 
       /* 5. How a Contract Starts */
