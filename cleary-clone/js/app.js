@@ -288,11 +288,7 @@
       '<p class="section-subtitle">We visit your building, measure the space and send a clear written scope of work, schedule and price.</p>' +
       '<ul class="checklist">' +
       '<li><span class="check-badge"><i class="ri-phone-line" aria-hidden="true"></i></span><span><strong>' + esc(D.company.phone) + '</strong><a href="' + esc(D.company.whatsappUrl) + '" class="wa-inline-link" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"><i class="ri-whatsapp-fill" aria-hidden="true"></i></a></span></li>' +
-      '<li><span class="check-badge"><i class="ri-mail-line" aria-hidden="true"></i></span><div>' +
-      D.company.inquiryRecipients.map(function (addr) {
-        return '<a href="mailto:' + esc(addr) + '" style="display:block">' + esc(addr) + "</a>";
-      }).join("") +
-      "</div></li>" +
+      '<li><span class="check-badge"><i class="ri-mail-line" aria-hidden="true"></i></span><span>' + esc(D.company.email) + "</span></li>" +
       '<li><span class="check-badge"><i class="ri-map-pin-line" aria-hidden="true"></i></span><span>' + esc(D.company.addressLine1) + ", " + esc(D.company.addressLine2) + "</span></li>" +
       '<li><span class="check-badge"><i class="ri-check-line" aria-hidden="true"></i></span><span>Serving ' + esc(D.company.serviceArea) + "</span></li>" +
       "</ul>" +
@@ -564,11 +560,7 @@
       '<p class="section-subtitle">Serving ' + esc(D.company.serviceArea) + ".</p>" +
       '<ul class="checklist">' +
       '<li><span class="check-badge"><i class="ri-phone-line" aria-hidden="true"></i></span><div><strong>Phone</strong><br><a href="' + esc(D.company.phoneHref) + '">' + esc(D.company.phone) + '</a><a href="' + esc(D.company.whatsappUrl) + '" class="wa-inline-link" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"><i class="ri-whatsapp-fill" aria-hidden="true"></i></a></div></li>' +
-      '<li><span class="check-badge"><i class="ri-mail-line" aria-hidden="true"></i></span><div><strong>Email</strong><br>' +
-      D.company.inquiryRecipients.map(function (addr) {
-        return '<a href="mailto:' + esc(addr) + '" style="display:block">' + esc(addr) + "</a>";
-      }).join("") +
-      "</div></li>" +
+      '<li><span class="check-badge"><i class="ri-mail-line" aria-hidden="true"></i></span><div><strong>Email</strong><br><span>' + esc(D.company.email) + "</span></div></li>" +
       '<li><span class="check-badge"><i class="ri-map-pin-line" aria-hidden="true"></i></span><div><strong>Address</strong><br><span>' + esc(D.company.addressLine1) + "<br>" + esc(D.company.addressLine2) + "</span></div></li>" +
       "</ul>" +
       "</div>" +
@@ -687,50 +679,38 @@
       }
 
       errorEl.hidden = true;
-      const recipients = D.company.inquiryRecipients;
+      const targetEmail = D.company.inquiryEmail;
       const originalBtnHtml = submitBtn ? submitBtn.innerHTML : "";
       if (submitBtn) {
         submitBtn.disabled = true;
         submitBtn.textContent = "Sending Request...";
       }
 
-      const payloadBody = JSON.stringify({
-        name: name,
-        email: email,
-        phone: phone || "Not provided",
-        service: service,
-        site_type: homeValue || "Not specified",
-        preferred_date: dateValue || "Flexible",
-        details: detailsValue || "None",
-        _replyto: email,
-        _subject: "New Greenback Inquiry: " + service + " (" + name + ")",
-        _template: "table"
-      });
-
       try {
-        const results = await Promise.allSettled(
-          recipients.map(function (addr) {
-            return fetch("https://formsubmit.co/ajax/" + encodeURIComponent(addr), {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-                Accept: "application/json"
-              },
-              body: payloadBody
-            }).then(async function (res) {
-              const data = await res.json().catch(function () { return {}; });
-              if (!res.ok || data.success === "false" || data.success === false) {
-                throw new Error(data.message || "Failed for " + addr);
-              }
-              return data;
-            });
+        const res = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(targetEmail), {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json"
+          },
+          body: JSON.stringify({
+            name: name,
+            email: email,
+            phone: phone || "Not provided",
+            service: service,
+            site_type: homeValue || "Not specified",
+            preferred_date: dateValue || "Flexible",
+            details: detailsValue || "None",
+            _replyto: email,
+            _subject: "New Greenback Inquiry: " + service + " (" + name + ")",
+            _url: window.location.href,
+            _template: "table"
           })
-        );
+        });
 
-        const anySucceeded = results.some(function (r) { return r.status === "fulfilled"; });
-        if (!anySucceeded) {
-          const firstErr = results[0] && results[0].reason ? results[0].reason.message : "Unable to send inquiry right now.";
-          throw new Error(firstErr);
+        const payload = await res.json().catch(function () { return {}; });
+        if (!res.ok || payload.success === "false" || payload.success === false) {
+          throw new Error(payload.message || "Unable to send inquiry right now.");
         }
 
         form.hidden = true;
@@ -746,10 +726,10 @@
           "Preferred Date: " + (dateValue || "Flexible") + "\n" +
           "Details: " + (detailsValue || "None")
         );
-        const mailtoUrl = "mailto:" + recipients.join(",") + "?subject=" + subject + "&body=" + body;
+        const mailtoUrl = "mailto:" + targetEmail + "?subject=" + subject + "&body=" + body;
         errorEl.innerHTML =
           'Could not submit automatically (' + esc(err.message || "network error") + '). ' +
-          '<a href="' + mailtoUrl + '" style="text-decoration:underline;font-weight:500">Click here to send to all 3 emails</a>.';
+          '<a href="' + mailtoUrl + '" style="text-decoration:underline;font-weight:500">Click here to send via your email app</a>.';
         errorEl.hidden = false;
       } finally {
         if (submitBtn) {

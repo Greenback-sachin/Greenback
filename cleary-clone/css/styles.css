@@ -329,13 +329,25 @@ textarea {
 }
 
 .brand-logo {
-  height: 46px;
+  height: 38px;
   width: auto;
   display: block;
 }
 
+@media (min-width: 768px) {
+  .brand-logo {
+    height: 46px;
+  }
+}
+
 .brand-logo--footer {
-  height: 54px;
+  height: 46px;
+}
+
+@media (min-width: 768px) {
+  .brand-logo--footer {
+    height: 54px;
+  }
 }
 
 .nav-links {
@@ -550,19 +562,30 @@ textarea {
   opacity: 1;
 }
 
-/* Soft daylight readability gradient on left */
+/* Soft daylight readability gradient on left (and vertical wash on mobile) */
 .hero-scrim {
   position: absolute;
   inset: 0;
   z-index: 1;
   background: linear-gradient(
-    95deg,
-    rgba(255, 255, 255, 0.94) 0%,
-    rgba(234, 244, 236, 0.78) 38%,
-    rgba(234, 244, 236, 0.2) 66%,
-    rgba(255, 255, 255, 0) 100%
+    180deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(234, 244, 236, 0.72) 55%,
+    rgba(234, 244, 236, 0.48) 100%
   );
   pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .hero-scrim {
+    background: linear-gradient(
+      95deg,
+      rgba(255, 255, 255, 0.94) 0%,
+      rgba(234, 244, 236, 0.78) 38%,
+      rgba(234, 244, 236, 0.2) 66%,
+      rgba(255, 255, 255, 0) 100%
+    );
+  }
 }
 
 /* Ambient floating light particles */
@@ -602,7 +625,7 @@ textarea {
 .hero-content {
   position: relative;
   z-index: 3;
-  padding: 40px 24px 110px;
+  padding: 28px 20px 134px;
   max-width: 720px;
 }
 
@@ -620,48 +643,66 @@ textarea {
 
 .hero-title {
   font-family: var(--font-heading);
-  font-size: clamp(40px, 5.2vw, 72px);
+  font-size: clamp(32px, 8.5vw, 72px);
   line-height: 1.05;
   font-weight: 500;
   letter-spacing: -0.025em;
   color: var(--fg-950);
-  margin: 0 0 22px;
+  margin: 0 0 18px;
+}
+
+@media (min-width: 768px) {
+  .hero-title {
+    margin-bottom: 22px;
+  }
 }
 
 .hero-subtitle {
-  font-size: 16px;
-  line-height: 1.6;
+  font-size: 15px;
+  line-height: 1.55;
   color: var(--fg-900);
   max-width: 480px;
-  margin: 0 0 32px;
+  margin: 0 0 24px;
 }
 
 @media (min-width: 768px) {
   .hero-subtitle {
     font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 32px;
   }
 }
 
 .hero-ctas {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
+}
+
+@media (min-width: 768px) {
+  .hero-ctas {
+    gap: 12px;
+  }
 }
 
 .hero-badges {
   position: absolute;
-  left: 24px;
-  bottom: 24px;
+  left: 16px;
+  bottom: 18px;
   z-index: 3;
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
 }
 
 @media (min-width: 768px) {
   .hero-badges {
     left: 56px;
     bottom: 28px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 12px;
   }
 }
 
@@ -675,16 +716,24 @@ textarea {
 .hero-badge {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 18px 10px 12px;
+  gap: 8px;
+  padding: 7px 12px 7px 9px;
   border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.72);
   backdrop-filter: blur(10px);
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 500;
   color: var(--fg-950);
   box-shadow: 0 6px 18px rgba(32, 43, 61, 0.06);
+}
+
+@media (min-width: 768px) {
+  .hero-badge {
+    gap: 10px;
+    padding: 10px 18px 10px 12px;
+    font-size: 14px;
+  }
 }
 
 .hero-badge__icon {
@@ -971,7 +1020,7 @@ textarea {
 .ba-slider {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 4 / 3;
   border-radius: var(--radius-card);
   overflow: hidden;
   background: var(--bg-200);
@@ -979,6 +1028,12 @@ textarea {
   touch-action: pan-y;
   --split: 50%;
   box-shadow: var(--shadow-soft);
+}
+
+@media (min-width: 640px) {
+  .ba-slider {
+    aspect-ratio: 16 / 9;
+  }
 }
 
 .ba-layer {
@@ -1341,9 +1396,15 @@ textarea {
   background: var(--bg-50);
   color: var(--fg-950);
   padding: 12px 14px;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.5;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+@media (min-width: 640px) {
+  .form-control {
+    font-size: 15px;
+  }
 }
 
 .form-control::placeholder {
@@ -1718,18 +1779,26 @@ textarea.form-control {
    ========================================================================== */
 .talk-widget {
   position: fixed;
-  right: 20px;
-  bottom: 20px;
+  right: 14px;
+  bottom: 14px;
   z-index: 60;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 12px;
+  gap: 10px;
+}
+
+@media (min-width: 640px) {
+  .talk-widget {
+    right: 20px;
+    bottom: 20px;
+    gap: 12px;
+  }
 }
 
 .whatsapp-fab {
-  width: 50px;
-  height: 50px;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
   background: #25d366;
   color: #ffffff;
@@ -1739,6 +1808,13 @@ textarea.form-control {
   justify-content: center;
   box-shadow: 0 10px 26px rgba(37, 211, 102, 0.32), 0 4px 12px rgba(11, 46, 26, 0.14);
   transition: background-color 0.25s ease, transform 0.25s var(--ease-out), box-shadow 0.25s ease;
+}
+
+@media (min-width: 640px) {
+  .whatsapp-fab {
+    width: 50px;
+    height: 50px;
+  }
 }
 
 .whatsapp-fab__svg {
