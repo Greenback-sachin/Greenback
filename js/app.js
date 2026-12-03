@@ -618,7 +618,16 @@
       '<section class="section section--subtle">' +
       '<div class="container founder-grid">' +
       '<div class="founder-media" data-reveal>' +
-      '<div class="difference-photo"><img src="/assets/images/difference-team.jpg" alt="Greenback Building Management Inc. crew led by founder Kathleen Mitchell" loading="lazy" width="768" height="1024"></div>' +
+      '<div class="founder-heritage-card">' +
+      '<img src="/assets/logos/Greenback_Reversed_FullColour_on_Dark.svg" alt="Greenback Building Management Inc." class="founder-heritage-card__logo" width="210" height="66">' +
+      '<div class="founder-heritage-card__stat">30+ Years</div>' +
+      '<div class="founder-heritage-card__sub">Building Management, Janitorial &amp; Facility Leadership Across Canada</div>' +
+      '<ul class="founder-heritage-card__list">' +
+      '<li><i class="ri-award-line" aria-hidden="true"></i><span>30+ years of hands-on industry experience</span></li>' +
+      '<li><i class="ri-team-line" aria-hidden="true"></i><span>People-first, supervised crew culture</span></li>' +
+      '<li><i class="ri-map-pin-line" aria-hidden="true"></i><span>Headquartered in Prince George, BC</span></li>' +
+      "</ul>" +
+      "</div>" +
       '<div class="founder-quote-card">' +
       '<p class="founder-quote-card__text">&ldquo;Over 30 years of experience. One vision. A commitment to excellence that continues to grow.&rdquo;</p>' +
       '<span class="founder-quote-card__attr">&mdash; Kathleen Mitchell, Founder</span>' +
