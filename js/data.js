@@ -14,7 +14,7 @@ window.GREENBACK_DATA = {
     inquiryEmail: "admingreenback@gmail.com",
     addressLine1: "1717 3rd Avenue, Unit #114",
     addressLine2: "Prince George, BC V2L 3G7, Canada",
-    serviceArea: "Prince George and northern BC",
+    serviceArea: "all over Canada",
     founder: "Kathleen Mitchell"
   },
 
