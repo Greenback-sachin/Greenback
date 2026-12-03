@@ -1029,7 +1029,7 @@
       }
 
       try {
-        const res = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(targetEmail), {
+        const res = await fetch("/api/quote", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -1046,16 +1046,13 @@
             site_type: homeValue || "Not specified",
             preferred_date: dateValue || "Flexible",
             details: detailsValue || "None",
-            _replyto: email,
-            _subject: "New Greenback Inquiry: " + service + " (" + name + ")",
-            _url: window.location.href,
-            _template: "table"
+            targetEmail: targetEmail
           })
         });
 
         const payload = await res.json().catch(function () { return {}; });
-        if (!res.ok || payload.success === "false" || payload.success === false) {
-          throw new Error(payload.message || "Unable to send inquiry right now.");
+        if (!res.ok || !payload.ok) {
+          throw new Error(payload.error || "Unable to send inquiry right now.");
         }
 
         form.hidden = true;

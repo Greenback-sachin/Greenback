@@ -240,6 +240,86 @@ export default {
       return new Response("Not found", { status: 404 });
     }
 
+    // 7b. Public quote submission (stores inquiries in KV under "quotes", no FormSubmit)
+    if (pathname === "/api/quote" && request.method === "POST") {
+      if (!env.GREENBACK_CONTENT) {
+        return jsonResponse({ ok: false, error: "GREENBACK_CONTENT KV binding is missing." }, 500);
+      }
+      let body;
+      try {
+        body = await request.json();
+      } catch (_) {
+        return jsonResponse({ ok: false, error: "Invalid JSON payload." }, 400);
+      }
+      const name = typeof body?.name === "string" ? body.name.trim() : "";
+      const email = typeof body?.email === "string" ? body.email.trim() : "";
+      const service = typeof body?.service === "string" ? body.service.trim() : "";
+      if (!name || !email || !service) {
+        return jsonResponse({ ok: false, error: "Missing required fields." }, 400);
+      }
+      const entry = {
+        id: crypto.randomUUID(),
+        createdAt: new Date().toISOString(),
+        name,
+        email,
+        phone: String(body.phone || "Not provided"),
+        company: String(body.company || "Not provided"),
+        province: String(body.province || "British Columbia"),
+        city: String(body.city || "Not provided"),
+        service,
+        site_type: String(body.site_type || "Not specified"),
+        preferred_date: String(body.preferred_date || "Flexible"),
+        details: String(body.details || "None"),
+        recipient: "admingreenback@gmail.com"
+      };
+      let existing = [];
+      const raw = await env.GREENBACK_CONTENT.get("quotes");
+      if (raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) existing = parsed;
+        } catch (_) {}
+      }
+      existing.unshift(entry);
+      if (existing.length > 200) existing = existing.slice(0, 200);
+      await env.GREENBACK_CONTENT.put("quotes", JSON.stringify(existing));
+      return jsonResponse({ ok: true, id: entry.id });
+    }
+
+    // 7c. Protected quotes list / delete for Admin Portal
+    if (pathname === "/api/quotes" && request.method === "GET") {
+      const authed = await verifySession(request, env);
+      if (!authed) return jsonResponse({ ok: false, error: "Unauthorized" }, 401);
+      if (!env.GREENBACK_CONTENT) return jsonResponse({ ok: true, items: [] });
+      const raw = await env.GREENBACK_CONTENT.get("quotes");
+      let items = [];
+      if (raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) items = parsed;
+        } catch (_) {}
+      }
+      return jsonResponse({ ok: true, items });
+    }
+
+    if (pathname.startsWith("/api/quotes/") && request.method === "DELETE") {
+      const authed = await verifySession(request, env);
+      if (!authed) return jsonResponse({ ok: false, error: "Unauthorized" }, 401);
+      if (!env.GREENBACK_CONTENT) return jsonResponse({ ok: false, error: "KV missing" }, 500);
+      const id = pathname.replace("/api/quotes/", "").trim();
+      const raw = await env.GREENBACK_CONTENT.get("quotes");
+      let items = [];
+      if (raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) items = parsed;
+        } catch (_) {}
+      }
+      items = items.filter((q) => q.id !== id);
+      await env.GREENBACK_CONTENT.put("quotes", JSON.stringify(items));
+      return jsonResponse({ ok: true, items });
+    }
+
     // 8. Static assets & SPA routing fallback
     return env.ASSETS.fetch(request);
   }
