@@ -195,7 +195,8 @@
   function renderHome() {
     document.title = "Greenback Building Management Inc. | Facility Maintenance & Janitorial Services";
 
-    const servicesHtml = D.services
+    const homeServices = D.services.slice(0, 6);
+    const servicesHtml = homeServices
       .map(function (s) {
         return (
           '<a href="/services/' + esc(s.slug) + '" data-route="/services/' + esc(s.slug) + '" class="service-card anim-item tilt-card">' +
@@ -284,12 +285,15 @@
       "</div>" +
       '<a href="#quote" class="text-link" data-scroll-target="quote">Request a quote <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>' +
       "</div>" +
-      '<p class="mobile-swipe-hint" aria-hidden="true"><i class="ri-arrow-left-right-line"></i> Swipe to browse all 12 services</p>' +
+      '<p class="mobile-swipe-hint" aria-hidden="true"><i class="ri-arrow-left-right-line"></i> Swipe to browse featured services</p>' +
       '<div class="services-grid anim-group" id="services-grid">' + servicesHtml + "</div>" +
       '<div class="carousel-dots" id="services-dots" aria-hidden="true">' +
-      D.services.map(function (_, idx) {
+      homeServices.map(function (_, idx) {
         return '<button type="button" class="carousel-dot' + (idx === 0 ? " is-active" : "") + '" data-dot-index="' + idx + '" aria-label="Show service ' + (idx + 1) + '"></button>';
       }).join("") +
+      "</div>" +
+      '<div style="text-align:center;margin-top:36px" data-reveal>' +
+      '<a href="/services" data-route="/services" class="btn btn-outline magnetic-btn">View All ' + D.services.length + ' Services <i class="ri-arrow-right-line" aria-hidden="true"></i></a>' +
       "</div>" +
       "</div>" +
       "</section>" +

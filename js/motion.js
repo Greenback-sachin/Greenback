@@ -169,6 +169,10 @@
         highlightTimer = setTimeout(function () {
           targetCard.classList.remove("is-highlighted");
         }, 2000);
+      } else if (slug) {
+        const navLink = document.querySelector('[data-route="/services/' + slug + '"]');
+        if (navLink) navLink.click();
+        else if (servicesSection) scrollToElement(servicesSection);
       } else if (servicesSection) {
         scrollToElement(servicesSection);
       }
