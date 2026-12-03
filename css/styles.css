@@ -1728,6 +1728,38 @@ textarea {
   margin-top: 1px;
 }
 
+/* Quote Section Dark Green Theme */
+#quote.section--ice {
+  background: #0d341c;
+  color: #ffffff;
+}
+
+#quote.section--ice .eyebrow {
+  color: #a7f342;
+}
+
+#quote.section--ice .section-title {
+  color: #ffffff;
+}
+
+#quote.section--ice .section-subtitle {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+#quote.section--ice .checklist li {
+  color: rgba(255, 255, 255, 0.94);
+}
+
+#quote.section--ice .checklist strong {
+  color: #ffffff;
+}
+
+#quote.section--ice .check-badge {
+  background: rgba(255, 255, 255, 0.12);
+  color: #a7f342;
+  border: 1px solid rgba(167, 243, 66, 0.25);
+}
+
 .quote-map-card {
   position: relative;
   margin-top: 28px;
