@@ -372,7 +372,7 @@
     });
 
     // 3. Directional Left & Right reveals for 2-column sections
-    const splitSelectors = ".difference-grid, .quote-grid, .contact-steps-grid, .service-split, .section-head-split, .about-grid";
+    const splitSelectors = ".difference-grid, .quote-grid, .contact-steps-grid, .service-split, .section-head-split, .about-grid, .founder-grid";
     const handledRevealEls = new Set();
 
     document.querySelectorAll(splitSelectors).forEach(function (container) {

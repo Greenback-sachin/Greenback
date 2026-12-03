@@ -616,12 +616,23 @@
       "</div>" +
       "</section>" +
       '<section class="section section--subtle">' +
-      '<div class="container difference-grid">' +
-      '<div class="difference-photo" data-reveal><img src="/assets/images/difference-team.jpg" alt="Greenback supervised crew member on site" loading="lazy" width="768" height="1024"></div>' +
-      '<div data-reveal>' +
-      '<span class="eyebrow">LEADERSHIP &amp; MISSION</span>' +
-      '<h2 class="section-title">Supervised Crews. Safe Sites.</h2>' +
-      '<p class="section-subtitle">Greenback Building Management Inc. serves sites across Prince George and northern BC with trained, supervised and backed-up crews. Founded by ' + esc(D.company.founder) + ".</p>" +
+      '<div class="container founder-grid">' +
+      '<div class="founder-media" data-reveal>' +
+      '<div class="difference-photo"><img src="/assets/images/difference-team.jpg" alt="Greenback Building Management Inc. crew led by founder Kathleen Mitchell" loading="lazy" width="768" height="1024"></div>' +
+      '<div class="founder-quote-card">' +
+      '<p class="founder-quote-card__text">&ldquo;Over 30 years of experience. One vision. A commitment to excellence that continues to grow.&rdquo;</p>' +
+      '<span class="founder-quote-card__attr">&mdash; Kathleen Mitchell, Founder</span>' +
+      "</div>" +
+      "</div>" +
+      '<div class="founder-story" data-reveal>' +
+      '<span class="eyebrow">OUR FOUNDER &mdash; KATHLEEN MITCHELL</span>' +
+      '<h2 class="section-title">Built on Experience. Driven by Excellence. Committed to People.</h2>' +
+      '<p>Behind every successful company is a vision, a passion, and a commitment to doing things right. For Greenback Building Management Inc., that vision comes from our founder, <strong>Kathleen Mitchell</strong>, whose career spans more than 30 years of hands-on experience in the building management, janitorial, and facility services industry across various regions of Canada.</p>' +
+      '<p>Throughout her career, Kathleen has worked in diverse environments, taking on responsibilities that go far beyond day-to-day operations. From managing cleaning teams and overseeing facility operations to coordinating complex projects, maintaining service standards, and building strong client relationships, she has developed a deep understanding of what it takes to deliver reliable, professional, and consistent services.</p>' +
+      '<p>Her journey has been shaped by dedication, practical knowledge, and an unwavering belief that exceptional service begins with people. Having worked with different teams, industries, and facilities across Canada, Kathleen understands that every workplace has unique needs and that success comes from combining experience, accountability, teamwork, and attention to detail.</p>' +
+      '<p class="founder-highlight">With this philosophy, Kathleen established Greenback Building Management Inc. with a clear purpose: <strong>to build a company that clients can trust, employees can grow with, and communities can rely on.</strong></p>' +
+      '<p>Today, her experience and leadership continue to shape the company&rsquo;s culture and direction. At Greenback, we believe that maintaining a clean, safe, and well-managed environment is more than just a service &mdash; it is a responsibility. Every project is an opportunity to demonstrate our commitment to quality, professionalism, and customer satisfaction.</p>' +
+      '<p><strong>Kathleen&rsquo;s vision remains at the heart of everything we do: delivering dependable services, empowering our people, and building lasting relationships through trust and excellence.</strong></p>' +
       "</div>" +
       "</div>" +
       "</section>" +

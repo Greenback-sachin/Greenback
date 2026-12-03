@@ -3280,6 +3280,63 @@ textarea.form-control {
   color: var(--fg-600);
 }
 
+/* Founder Story Section (/about) */
+.founder-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 36px;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .founder-grid {
+    grid-template-columns: 0.82fr 1.18fr;
+    gap: 56px;
+  }
+  .founder-media {
+    position: sticky;
+    top: 108px;
+  }
+}
+
+.founder-quote-card {
+  margin-top: 18px;
+  padding: 20px 22px;
+  border-radius: 18px;
+  background: var(--bg-50);
+  border: 1px solid var(--bg-300);
+  box-shadow: var(--shadow-soft);
+}
+
+.founder-quote-card__text {
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.55;
+  color: var(--fg-950);
+  margin: 0 0 8px;
+}
+
+.founder-quote-card__attr {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--secondary-700);
+}
+
+.founder-story p {
+  font-size: 16px;
+  line-height: 1.72;
+  color: var(--fg-900);
+  margin: 0 0 18px;
+}
+
+.founder-highlight {
+  padding: 16px 20px;
+  border-left: 4px solid var(--secondary-500);
+  background: var(--bg-50);
+  border-radius: 0 14px 14px 0;
+  box-shadow: var(--shadow-soft);
+}
+
 /* Reduced Motion Respect */
 @media (prefers-reduced-motion: reduce) {
   html {
