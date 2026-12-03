@@ -3202,35 +3202,91 @@ textarea.form-control {
 }
 
 /* Credibility Stats Strip */
+.stats-strip-wrap {
+  padding: 28px 0 8px;
+  background: var(--bg-50);
+}
+
 .stats-strip {
-  background: linear-gradient(135deg, #0b2e1a 0%, #165e22 55%, #1f7a2e 100%);
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-hero);
+  background: linear-gradient(135deg, #072012 0%, #0e3f20 52%, #186429 100%);
   color: #ffffff;
-  padding: 44px 0;
-  margin-top: 16px;
+  padding: 36px 24px;
+  box-shadow: 0 22px 48px -18px rgba(11, 46, 26, 0.38);
+  border: 1px solid rgba(167, 243, 66, 0.18);
+}
+
+@media (min-width: 768px) {
+  .stats-strip {
+    padding: 44px 36px;
+  }
+}
+
+.stats-strip__glow {
+  position: absolute;
+  inset: -40% auto auto -10%;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(118, 201, 0, 0.22) 0%, rgba(118, 201, 0, 0) 70%);
+  pointer-events: none;
 }
 
 .stats-strip__grid {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 28px 20px;
-  text-align: center;
+  gap: 16px;
 }
 
 @media (min-width: 768px) {
   .stats-strip__grid {
     grid-template-columns: repeat(4, 1fr);
-    gap: 24px;
+    gap: 20px;
   }
+}
+
+.stat-item {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  padding: 22px 16px;
+  text-align: center;
+  transition: transform 0.28s var(--ease-out), border-color 0.25s ease, background 0.25s ease;
+}
+
+.stat-item:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(167, 243, 66, 0.45);
+}
+
+.stat-item__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: rgba(167, 243, 66, 0.16);
+  color: #a7f342;
+  font-size: 20px;
+  margin-bottom: 12px;
 }
 
 .stat-item__num {
   font-family: var(--font-heading);
-  font-size: clamp(36px, 4.2vw, 54px);
+  font-size: clamp(34px, 4vw, 48px);
   font-weight: 600;
   line-height: 1.05;
   letter-spacing: -0.02em;
   color: #ffffff;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .stat-item__num span:last-child {
@@ -3238,9 +3294,9 @@ textarea.form-control {
 }
 
 .stat-item__label {
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(255, 255, 255, 0.88);
 }
 
 /* Reduced Motion Respect */

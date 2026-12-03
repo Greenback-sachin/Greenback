@@ -275,23 +275,32 @@
       "</div>" +
 
       /* 1b. Credibility Stats Strip */
-      '<section class="stats-strip" aria-label="Greenback key figures">' +
-      '<div class="container stats-strip__grid anim-group">' +
+      '<section class="stats-strip-wrap" aria-label="Greenback key figures">' +
+      '<div class="container">' +
+      '<div class="stats-strip">' +
+      '<div class="stats-strip__glow" aria-hidden="true"></div>' +
+      '<div class="stats-strip__grid anim-group">' +
       '<div class="stat-item anim-item">' +
+      '<span class="stat-item__icon"><i class="ri-award-line" aria-hidden="true"></i></span>' +
       '<div class="stat-item__num"><span class="stat-count" data-target="30">30</span><span>+</span></div>' +
       '<div class="stat-item__label">Years of Experience</div>' +
       "</div>" +
       '<div class="stat-item anim-item">' +
+      '<span class="stat-item__icon"><i class="ri-team-line" aria-hidden="true"></i></span>' +
       '<div class="stat-item__num"><span class="stat-count" data-target="150">150</span><span>+</span></div>' +
       '<div class="stat-item__label">Number of Employees</div>' +
       "</div>" +
       '<div class="stat-item anim-item">' +
+      '<span class="stat-item__icon"><i class="ri-emotion-happy-line" aria-hidden="true"></i></span>' +
       '<div class="stat-item__num"><span class="stat-count" data-target="250">250</span><span>+</span></div>' +
       '<div class="stat-item__label">Happy Clients</div>' +
       "</div>" +
       '<div class="stat-item anim-item">' +
+      '<span class="stat-item__icon"><i class="ri-building-4-line" aria-hidden="true"></i></span>' +
       '<div class="stat-item__num"><span class="stat-count" data-target="4">4</span><span>+</span></div>' +
       '<div class="stat-item__label">Industries Served</div>' +
+      "</div>" +
+      "</div>" +
       "</div>" +
       "</div>" +
       "</section>" +
