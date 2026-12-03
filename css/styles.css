@@ -3201,6 +3201,48 @@ textarea.form-control {
   }
 }
 
+/* Credibility Stats Strip */
+.stats-strip {
+  background: linear-gradient(135deg, #0b2e1a 0%, #165e22 55%, #1f7a2e 100%);
+  color: #ffffff;
+  padding: 44px 0;
+  margin-top: 16px;
+}
+
+.stats-strip__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px 20px;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .stats-strip__grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+}
+
+.stat-item__num {
+  font-family: var(--font-heading);
+  font-size: clamp(36px, 4.2vw, 54px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.stat-item__num span:last-child {
+  color: #a7f342;
+}
+
+.stat-item__label {
+  font-size: 15px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
+}
+
 /* Reduced Motion Respect */
 @media (prefers-reduced-motion: reduce) {
   html {

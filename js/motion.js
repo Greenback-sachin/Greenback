@@ -465,6 +465,27 @@
       });
     });
 
+    // 6. Count-up animation for Credibility Stats Strip
+    document.querySelectorAll(".stat-count").forEach(function (el) {
+      const target = Number(el.getAttribute("data-target")) || 0;
+      if (!target) return;
+      const counter = { val: 0 };
+      const anim = window.gsap.to(counter, {
+        val: target,
+        duration: 1.5,
+        ease: "power2.out",
+        onUpdate: function () {
+          el.textContent = String(Math.round(counter.val));
+        },
+        scrollTrigger: {
+          trigger: el,
+          start: "top 90%",
+          once: true
+        }
+      });
+      if (anim.scrollTrigger) scrollTriggers.push(anim.scrollTrigger);
+    });
+
     window.ScrollTrigger.refresh();
   }
 

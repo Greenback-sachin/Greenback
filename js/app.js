@@ -274,7 +274,29 @@
       '<div class="hero-badge"><span class="hero-badge__icon"><i class="ri-shield-check-line" aria-hidden="true"></i></span><span>One Point of Contact</span></div>' +
       "</div>" +
 
-      /* 2. Services Showcase (All 12 Greenback Services) */
+      /* 1b. Credibility Stats Strip */
+      '<section class="stats-strip" aria-label="Greenback key figures">' +
+      '<div class="container stats-strip__grid anim-group">' +
+      '<div class="stat-item anim-item">' +
+      '<div class="stat-item__num"><span class="stat-count" data-target="30">30</span><span>+</span></div>' +
+      '<div class="stat-item__label">Years of Experience</div>' +
+      "</div>" +
+      '<div class="stat-item anim-item">' +
+      '<div class="stat-item__num"><span class="stat-count" data-target="150">150</span><span>+</span></div>' +
+      '<div class="stat-item__label">Number of Employees</div>' +
+      "</div>" +
+      '<div class="stat-item anim-item">' +
+      '<div class="stat-item__num"><span class="stat-count" data-target="250">250</span><span>+</span></div>' +
+      '<div class="stat-item__label">Happy Clients</div>' +
+      "</div>" +
+      '<div class="stat-item anim-item">' +
+      '<div class="stat-item__num"><span class="stat-count" data-target="4">4</span><span>+</span></div>' +
+      '<div class="stat-item__label">Industries Served</div>' +
+      "</div>" +
+      "</div>" +
+      "</section>" +
+
+      /* 2. Services Showcase (Featured 6 Greenback Services) */
       '<section id="services" class="section section--white">' +
       '<div class="container">' +
       '<div class="section-head-split" data-reveal>' +
