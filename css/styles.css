@@ -675,18 +675,29 @@ textarea {
   }
 }
 
-/* No overlay shade over the hero video */
+/* Light subtle readability vignette on left (keeps video bright & clear) */
 .hero-scrim {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: transparent;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 18, 11, 0.32) 0%,
+    rgba(6, 18, 11, 0.18) 55%,
+    rgba(6, 18, 11, 0.06) 100%
+  );
   pointer-events: none;
 }
 
 @media (min-width: 768px) {
   .hero-scrim {
-    background: transparent;
+    background: linear-gradient(
+      95deg,
+      rgba(6, 18, 11, 0.38) 0%,
+      rgba(6, 18, 11, 0.2) 36%,
+      rgba(6, 18, 11, 0.04) 60%,
+      rgba(6, 18, 11, 0) 100%
+    );
   }
 }
 
