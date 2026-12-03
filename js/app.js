@@ -273,18 +273,18 @@
       '<div class="hero-badge"><span class="hero-badge__icon"><i class="ri-shield-check-line" aria-hidden="true"></i></span><span>One Point of Contact</span></div>' +
       "</div>" +
 
-      /* 2. Services Showcase (All 6 Greenback Services) */
+      /* 2. Services Showcase (All 12 Greenback Services) */
       '<section id="services" class="section section--white">' +
       '<div class="container">' +
       '<div class="section-head-split" data-reveal>' +
       "<div>" +
       '<span class="eyebrow">WHAT WE DO</span>' +
-      '<h2 class="section-title">Six Services. One Contractor.<br>One Point of Contact.</h2>' +
-      '<p class="section-subtitle">From daily office sanitation to controlled data-centre builds and remote industrial camps, our supervised crews cover the entire footprint.</p>' +
+      '<h2 class="section-title">12 Services. One Contractor.<br>One Point of Contact.</h2>' +
+      '<p class="section-subtitle">From commercial, office, retail, and residential cleaning to carpet care, strip &amp; wax, pressure washing, and industrial sites.</p>' +
       "</div>" +
       '<a href="#quote" class="text-link" data-scroll-target="quote">Request a quote <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>' +
       "</div>" +
-      '<p class="mobile-swipe-hint" aria-hidden="true"><i class="ri-arrow-left-right-line"></i> Swipe to browse all 6 services</p>' +
+      '<p class="mobile-swipe-hint" aria-hidden="true"><i class="ri-arrow-left-right-line"></i> Swipe to browse all 12 services</p>' +
       '<div class="services-grid anim-group" id="services-grid">' + servicesHtml + "</div>" +
       '<div class="carousel-dots" id="services-dots" aria-hidden="true">' +
       D.services.map(function (_, idx) {
@@ -396,11 +396,11 @@
       '<section class="subpage-hero">' +
       '<div class="container">' +
       '<span class="eyebrow hero-anim">OUR SERVICES</span>' +
-      '<h1 class="subpage-title hero-anim">Six Services, One Contractor, One Point of Contact.</h1>' +
-      '<p class="section-subtitle hero-anim">Facility maintenance, janitorial services, pre- and post-construction cleaning, and rotating crews for industrial sites.</p>' +
+      '<h1 class="subpage-title hero-anim">12 Services, One Contractor, One Point of Contact.</h1>' +
+      '<p class="section-subtitle hero-anim">Commercial, office, retail, residential, carpet care, pressure washing, strip &amp; wax, construction cleanup, and industrial sites.</p>' +
       '<div class="hero-ctas hero-anim" style="margin-top:28px">' +
       '<a href="/contact" data-route="/contact" class="btn btn-primary magnetic-btn">Request a Quote <i class="ri-arrow-right-line" aria-hidden="true"></i></a>' +
-      '<a href="#services-list" class="btn btn-outline" data-scroll-target="services-list">View All 6 Services</a>' +
+      '<a href="#services-list" class="btn btn-outline" data-scroll-target="services-list">View All 12 Services</a>' +
       "</div>" +
       "</div>" +
       "</section>" +
@@ -420,7 +420,13 @@
   }
 
   function renderServiceDetail(slug) {
-    const s = D.services.find(function (item) { return item.slug === slug; }) || D.services[0];
+    const aliasMap = {
+      "janitorial-services": "commercial-cleaning",
+      "building-maintenance": "facility-maintenance",
+      "facility-management": "facility-maintenance"
+    };
+    const resolvedSlug = aliasMap[slug] || slug;
+    const s = D.services.find(function (item) { return item.slug === resolvedSlug; }) || D.services[0];
     document.title = s.title + " | Greenback Building Management Inc.";
 
     const included = s.includedCards

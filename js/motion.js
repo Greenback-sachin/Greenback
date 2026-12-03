@@ -109,9 +109,9 @@
     const scenes = [
       { start: 0, end: 2.2, label: "Data Center Cleaning & Support", slug: "industrial-commercial-sites" },
       { start: 2.2, end: 4.4, label: "Camps & Remote Sites", slug: "industrial-commercial-sites" },
-      { start: 4.4, end: 6.6, label: "Industrial Plants & Floor Care", slug: "building-maintenance" },
+      { start: 4.4, end: 6.6, label: "Industrial Plants & Floor Care", slug: "strip-wax-services" },
       { start: 6.6, end: 8.6, label: "Pre & Post Construction Cleaning", slug: "post-construction-cleaning" },
-      { start: 8.6, end: 11.0, label: "Facility Management & Janitorial", slug: "facility-management" }
+      { start: 8.6, end: 11.0, label: "Facility Maintenance & Janitorial", slug: "facility-maintenance" }
     ];
     let activeSceneIdx = 0;
     let swapTimer = null;

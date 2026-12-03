@@ -20,124 +20,317 @@ window.GREENBACK_DATA = {
 
   services: [
     {
-      slug: "janitorial-services",
+      slug: "commercial-cleaning",
       num: "01",
-      title: "Janitorial services",
-      shortDesc: "Scheduled cleaning of offices, washrooms, kitchens and common areas, with supervised crews and stocked supplies.",
+      title: "Commercial Cleaning Services",
+      shortDesc: "Scheduled commercial and janitorial cleaning of offices, washrooms, kitchens, and common areas with supervised crews.",
       image: "/assets/images/service-janitorial.jpg",
-      imageAlt: "Supervised janitorial crew maintaining a spotless interior space",
-      eyebrow: "01 — JANITORIAL SERVICES",
-      sectionTitle: "Consistent Care for Everyday Spaces.",
-      sectionDesc: "Scheduled cleaning of offices, washrooms, kitchens and common areas, with supervised crews and stocked supplies.",
+      imageAlt: "Supervised commercial cleaning crew maintaining a spotless interior space",
+      eyebrow: "01 — COMMERCIAL CLEANING SERVICES",
+      sectionTitle: "Consistent Care for Everyday Commercial Spaces.",
+      sectionDesc: "Scheduled cleaning of offices, washrooms, kitchens, and common areas, with supervised crews and stocked supplies.",
       bullets: [
         "Daily, weekly or custom schedules",
         "Washroom and kitchen sanitation",
-        "Floor care and carpet cleaning",
+        "Floor care and high-touch disinfection",
         "Supplies and equipment included"
       ],
-      ctaLabel: "Explore Janitorial Services",
-      heroSubtitle: "Scheduled cleaning of offices, washrooms, kitchens and common areas, with supervised crews and stocked supplies.",
+      ctaLabel: "Explore Commercial Cleaning",
+      heroSubtitle: "Scheduled cleaning of commercial buildings, washrooms, kitchens and common areas, with supervised crews and stocked supplies.",
       includedIntro: "Typical scope covered. Exact tasks and frequencies are confirmed in your written scope of work.",
       includedCards: [
         { icon: "ri-calendar-check-line", title: "Custom schedules", desc: "Daily, weekly or custom schedules tailored around building occupancy." },
         { icon: "ri-drop-line", title: "Washrooms & kitchens", desc: "Thorough sanitation of washrooms, breakrooms, sinks and shared surfaces." },
-        { icon: "ri-layout-grid-line", title: "Floor & carpet care", desc: "Vacuuming, mopping and routine care across lobbies, corridors and offices." },
+        { icon: "ri-layout-grid-line", title: "Floor & surface care", desc: "Vacuuming, mopping and routine care across lobbies, corridors and suites." },
         { icon: "ri-box-3-line", title: "Supplies included", desc: "Supplies and equipment included, with restocking handled for you." }
       ],
       fitCards: [
-        { title: "Commercial offices", desc: "Tenants notice dirty washrooms before they notice anything else. We keep shared spaces consistent." },
+        { title: "Commercial buildings", desc: "Tenants notice dirty washrooms before they notice anything else. We keep shared spaces consistent." },
         { title: "Public & institutional", desc: "Schools, clinics and municipal buildings need dependable schedules and careful hygiene." },
         { title: "Multi-site portfolios", desc: "One contractor across several buildings with the same standard and a single invoice." }
       ],
       faqs: [
         { q: "Who supplies equipment and products?", a: "We bring the equipment and supplies unless your contract says otherwise, and we manage restocking." },
-        { q: "Are your crews supervised?", a: "Yes. Every crew has a supervisor who inspects the work and reports back to you regularly." },
-        { q: "Can we switch from our current provider?", a: "Yes. We plan the handover around your schedule so there is no gap in service." }
+        { q: "Are your crews supervised?", a: "Yes. Every crew has a supervisor who inspects the work and reports back to you regularly." }
       ]
     },
     {
-      slug: "building-maintenance",
+      slug: "facility-maintenance",
       num: "02",
-      title: "Building maintenance",
-      shortDesc: "Routine upkeep and minor repairs that keep a building safe, presentable and ready for the people who use it.",
-      image: "/assets/images/service-maintenance.jpg",
-      imageAlt: "Building maintenance technician inspecting and cleaning fixtures",
-      eyebrow: "02 — BUILDING MAINTENANCE",
+      title: "Facility Maintenance",
+      shortDesc: "Preventive building upkeep, crew scheduling, supply control, and minor repairs handled by one contractor.",
+      image: "/assets/images/service-facility.jpg",
+      imageAlt: "Facility maintenance team servicing ceiling vents, glass, and floors",
+      eyebrow: "02 — FACILITY MAINTENANCE",
       sectionTitle: "Preventive Upkeep That Protects Your Asset.",
-      sectionDesc: "Routine upkeep and minor repairs that keep a building safe, presentable and ready for the people who use it.",
+      sectionDesc: "Routine building maintenance, inspections, supply restocking, and minor repairs that keep your facility safe and ready.",
       bullets: [
-        "Preventive maintenance rounds",
-        "Minor repairs and touch-ups",
-        "Seasonal exterior upkeep",
-        "Issue logging and follow-up"
+        "Preventive maintenance & HVAC vent rounds",
+        "Minor repairs and fixture touch-ups",
+        "Supply ordering & stock control",
+        "Regular supervisor inspections"
       ],
-      ctaLabel: "Explore Building Maintenance",
-      heroSubtitle: "Routine upkeep and minor repairs that keep a building safe, presentable and ready for the people who use it.",
-      includedIntro: "Proactive rounds that catch small issues before they turn into tenant complaints.",
+      ctaLabel: "Explore Facility Maintenance",
+      heroSubtitle: "Proactive building upkeep, crew scheduling, supply control and minor repairs across one site or several.",
+      includedIntro: "Proactive rounds and management that catch small issues before they turn into tenant complaints.",
       includedCards: [
         { icon: "ri-tools-line", title: "Preventive rounds", desc: "Scheduled walkthroughs to inspect doors, lighting, hardware and common areas." },
         { icon: "ri-hammer-line", title: "Minor repairs", desc: "Prompt touch-ups and minor repairs handled without coordinating multiple vendors." },
-        { icon: "ri-sun-line", title: "Seasonal exterior upkeep", desc: "Entrances, walkways and exterior areas kept safe and presentable year-round." },
-        { icon: "ri-file-list-3-line", title: "Issue logging", desc: "Clear logging and follow-up so you hear what we found and what we fixed." }
+        { icon: "ri-archive-line", title: "Supply & stock control", desc: "We order, track and restock consumables before they run low." },
+        { icon: "ri-shield-check-line", title: "Regular inspections", desc: "Supervisors inspect every site and log issues so you hear what we found and fixed." }
       ],
       fitCards: [
-        { title: "Commercial offices", desc: "Keep lobbies, washrooms and tenant areas reliable and presentable every day." },
         { title: "Property management", desc: "One trusted contractor for both daily janitorial care and routine building upkeep." },
-        { title: "Institutional facilities", desc: "Consistent safety checks and prompt attention to wear and tear." }
+        { title: "Multi-building portfolios", desc: "Standardized quality and a single invoice across multiple properties." }
       ],
       faqs: [
-        { q: "How is pricing set?", a: "By area, frequency, access conditions and supplies. You get one clear price with the scope written out." },
         { q: "Do you report issues you notice on site?", a: "Yes. Supervisors inspect the work and log issues so you hear what we found and what we fixed." }
       ]
     },
     {
-      slug: "facility-management",
+      slug: "office-cleaning",
       num: "03",
-      title: "Facility management",
-      shortDesc: "Crew scheduling, supply ordering and inspections handled for you across one site or several.",
-      image: "/assets/images/service-facility.jpg",
-      imageAlt: "Facility management team coordinating site upkeep and sanitation",
-      eyebrow: "03 — FACILITY MANAGEMENT",
-      sectionTitle: "One Contractor. One Point of Contact.",
-      sectionDesc: "Crew scheduling, supply ordering and inspections handled for you across one site or several.",
+      title: "Office Cleaning",
+      shortDesc: "Detailed workstation, boardroom, reception, and breakroom cleaning tailored to after-hours or daytime offices.",
+      image: "/assets/images/service-maintenance.jpg",
+      imageAlt: "Office cleaning and maintenance in a modern corporate workplace",
+      eyebrow: "03 — OFFICE CLEANING",
+      sectionTitle: "Spotless Workspaces Every Morning.",
+      sectionDesc: "Clean desks, sanitized kitchens, streak-free glass partitions, and fresh washrooms for productive teams.",
       bullets: [
-        "Crew rotations and cover",
-        "Supply ordering and stock control",
-        "Regular inspections and reports",
-        "One point of contact"
+        "Workstation, desk & shared-surface wiping",
+        "Boardroom & glass partition detailing",
+        "Kitchenette & breakroom sanitation",
+        "Quiet after-hours or daytime crews"
       ],
-      ctaLabel: "Explore Facility Management",
-      heroSubtitle: "Crew scheduling, supply ordering and inspections handled for you across one site or several.",
-      includedIntro: "Full operational coordination so your sites stay staffed, stocked and inspected.",
+      ctaLabel: "Explore Office Cleaning",
+      heroSubtitle: "Reliable daily and weekly office cleaning for corporate suites, medical offices, and multi-tenant buildings.",
+      includedIntro: "Consistent checklists so your staff and clients walk into a fresh workspace every day.",
       includedCards: [
-        { icon: "ri-team-line", title: "Crew rotations & cover", desc: "Rotations include cover, so your site is never left short on a shift." },
-        { icon: "ri-archive-line", title: "Supply & stock control", desc: "We order, track and restock consumables before they run low." },
-        { icon: "ri-shield-check-line", title: "Regular inspections", desc: "Supervisors inspect every site and report back to your team regularly." },
-        { icon: "ri-phone-line", title: "One point of contact", desc: "One phone number — (250) 204-3721 — for every building you manage." }
+        { icon: "ri-computer-line", title: "Workstations & desks", desc: "Dusting, surface wiping, and waste/recycling collection at every desk." },
+        { icon: "ri-door-open-line", title: "Lobbies & boardrooms", desc: "Glass doors, conference tables, and reception seating kept spotless." },
+        { icon: "ri-cup-line", title: "Breakrooms & kitchens", desc: "Counters, sinks, appliances, and dining tables sanitized thoroughly." },
+        { icon: "ri-time-line", title: "Flexible shift timing", desc: "Evening, early-morning, or weekend service to avoid disrupting your team." }
       ],
       fitCards: [
-        { title: "Multi-building portfolios", desc: "Standardized quality and a single invoice across multiple properties." },
-        { title: "Industrial camps & plants", desc: "Reliable crew rotations and supply logistics in northern BC." },
-        { title: "Busy operations teams", desc: "Delegate scheduling, supervision and restocking to one accountable partner." }
+        { title: "Corporate & professional offices", desc: "Law firms, engineering offices, and agencies needing polished client-facing spaces." },
+        { title: "Clinics & administrative suites", desc: "High-touch disinfection and reliable washroom care." }
       ],
       faqs: [
-        { q: "What happens if someone misses a shift?", a: "Rotations include cover, so your site is not left short. Your supervisor tells you about any change the same day." },
-        { q: "Can you manage several buildings under one agreement?", a: "Yes. We provide one standard, regular reporting and a single point of contact across all your sites." }
+        { q: "Can you clean outside our business hours?", a: "Yes, most office clients choose evening or weekend schedules with bonded, supervised crews." }
+      ]
+    },
+    {
+      slug: "retail-shop-cleaning",
+      num: "04",
+      title: "Retail Shop Cleaning",
+      shortDesc: "Streak-free storefront glass, polished sales floors, and clean fitting rooms for retail stores and shopping centres.",
+      image: "/assets/images/difference-team.jpg",
+      imageAlt: "Uniformed Greenback cleaner vacuuming a bright retail and commercial lobby",
+      eyebrow: "04 — RETAIL SHOP CLEANING",
+      sectionTitle: "First Impressions That Welcome Every Customer.",
+      sectionDesc: "Storefront glazing, sales-floor vacuuming and auto-scrubbing, fitting rooms, and back-of-house upkeep.",
+      bullets: [
+        "Entrance glass & display case polishing",
+        "Sales-floor vacuuming & auto-scrubbing",
+        "Fitting room & washroom sanitation",
+        "Early-morning pre-open service"
+      ],
+      ctaLabel: "Explore Retail Cleaning",
+      heroSubtitle: "Pre-opening and scheduled cleaning for retail storefronts, showrooms, and mall concourses.",
+      includedIntro: "Clean floors and spotless glass before your doors unlock.",
+      includedCards: [
+        { icon: "ri-store-2-line", title: "Storefronts & glass", desc: "Fingerprints and smudges cleared from entry doors and display glazing." },
+        { icon: "ri-sparkling-line", title: "Sales floor care", desc: "Daily sweeping, vacuuming, and machine scrubbing for high-traffic aisles." },
+        { icon: "ri-shirt-line", title: "Fitting & stock rooms", desc: "Mirrors, seating, and staff areas kept neat and hygienic." },
+        { icon: "ri-sun-line", title: "Pre-open scheduling", desc: "Completed before staff and shoppers arrive." }
+      ],
+      fitCards: [
+        { title: "Retail & showrooms", desc: "Keep display areas bright, dust-free, and welcoming all week." },
+        { title: "Shopping centres", desc: "Concourse, food court, and shared washroom maintenance." }
+      ],
+      faqs: [
+        { q: "Do you work before store opening hours?", a: "Yes. Our crews complete retail cleans early in the morning so floors are dry before opening." }
+      ]
+    },
+    {
+      slug: "residential-cleaning",
+      num: "05",
+      title: "Residential Cleaning",
+      shortDesc: "Thorough home, condo, and multi-family common-area cleaning—recurring upkeep or deep move-in/move-out cleans.",
+      image: "/assets/images/transition-after.jpg",
+      imageAlt: "Spotless residential and multi-unit lobby after Greenback cleaning",
+      eyebrow: "05 — RESIDENTIAL CLEANING",
+      sectionTitle: "Spotless Homes & Multi-Unit Properties.",
+      sectionDesc: "Trusted crews for private residences, rental turnovers, strata hallways, and move-in/move-out deep cleans.",
+      bullets: [
+        "Kitchen, bathroom & living-area deep cleaning",
+        "Move-in / move-out & rental turnovers",
+        "Strata & apartment common-area upkeep",
+        "Eco-conscious, surface-safe products"
+      ],
+      ctaLabel: "Explore Residential Cleaning",
+      heroSubtitle: "Detailed residential cleaning, rental turnover service, and strata common-area care in Prince George.",
+      includedIntro: "From baseboards and appliances to strata lobbies and elevators.",
+      includedCards: [
+        { icon: "ri-home-smile-line", title: "Kitchens & baths", desc: "Sinks, fixtures, counters, showers, and tile sanitized top to bottom." },
+        { icon: "ri-key-2-line", title: "Move-in / move-out", desc: "Inside cabinets, closets, baseboards, and windows for seamless handovers." },
+        { icon: "ri-building-2-line", title: "Strata common areas", desc: "Hallways, stairwells, elevators, and entryways kept clean for residents." },
+        { icon: "ri-leaf-line", title: "Surface-safe care", desc: "Proper products for hardwood, stone, stainless steel, and upholstery." }
+      ],
+      fitCards: [
+        { title: "Homeowners & renters", desc: "Reliable recurring or one-time deep cleans." },
+        { title: "Landlords & strata councils", desc: "Fast unit turnovers and consistent building hallways." }
+      ],
+      faqs: [
+        { q: "Do you handle move-out and strata buildings?", a: "Yes, we handle both single residential turnovers and ongoing strata common-area contracts." }
+      ]
+    },
+    {
+      slug: "carpet-cleaning",
+      num: "06",
+      title: "Carpet Cleaning",
+      shortDesc: "Commercial-grade hot-water extraction, spot treatment, and deep-pile restoration for offices, hallways, and homes.",
+      image: "/assets/images/service-janitorial.jpg",
+      imageAlt: "Carpet cleaning and commercial floor care in an office corridor",
+      eyebrow: "06 — CARPET CLEANING",
+      sectionTitle: "Deep Extraction That Extends Carpet Life.",
+      sectionDesc: "Remove embedded winter salt, traffic-lane soil, and stains with commercial hot-water extraction and fast-dry airflow.",
+      bullets: [
+        "Hot-water extraction & steam cleaning",
+        "High-traffic lane & stain pre-treatment",
+        "Odour neutralization & allergen removal",
+        "Fast-dry scheduling for minimal downtime"
+      ],
+      ctaLabel: "Explore Carpet Cleaning",
+      heroSubtitle: "Commercial and residential carpet extraction to lift embedded dirt, salt, and stains.",
+      includedIntro: "Scheduled quarterly, semi-annually, or as a one-time restoration.",
+      includedCards: [
+        { icon: "ri-water-flash-line", title: "Hot-water extraction", desc: "Deep-flushes grit, allergens, and residue from commercial carpet tiles and broadloom." },
+        { icon: "ri-contrast-drop-2-line", title: "Spot & stain treatment", desc: "Targeted pre-sprays for coffee, salt rings, and high-traffic entry paths." },
+        { icon: "ri-windy-line", title: "Fast dry times", desc: "High-recovery extraction leaves carpets ready for foot traffic quickly." },
+        { icon: "ri-calendar-2-line", title: "Maintenance plans", desc: "Pair with your janitorial contract for scheduled seasonal refreshes." }
+      ],
+      fitCards: [
+        { title: "Offices & corridors", desc: "Restore traffic lanes in reception areas, boardrooms, and hallways." },
+        { title: "Hospitality & residential", desc: "Deep-clean suites, lobbies, and stairways." }
+      ],
+      faqs: [
+        { q: "How long does carpet take to dry?", a: "Most commercial carpets dry within a few hours when scheduled after-hours with proper ventilation." }
+      ]
+    },
+    {
+      slug: "pressure-washing",
+      num: "07",
+      title: "Pressure Washing",
+      shortDesc: "High-pressure exterior washing for building siding, concrete sidewalks, loading docks, parkades, and equipment pads.",
+      image: "/assets/images/service-industrial.jpg",
+      imageAlt: "Industrial and exterior facility maintenance and pressure washing",
+      eyebrow: "07 — PRESSURE WASHING",
+      sectionTitle: "Clean Exteriors, Walkways & Loading Bays.",
+      sectionDesc: "Blast away winter grime, mud, oil stains, and algae from concrete, siding, loading docks, and entryways.",
+      bullets: [
+        "Sidewalks, entryways & concrete pads",
+        "Commercial siding & exterior walls",
+        "Loading docks, dumpsters & parkades",
+        "Safe PPE & perimeter control"
+      ],
+      ctaLabel: "Explore Pressure Washing",
+      heroSubtitle: "Commercial and industrial pressure washing for building exteriors, concrete, and high-traffic approaches.",
+      includedIntro: "Seasonal spring refreshes or scheduled exterior maintenance.",
+      includedCards: [
+        { icon: "ri-rainy-line", title: "Concrete & walkways", desc: "Removes packed dirt, salt residue, and grime from sidewalks and patios." },
+        { icon: "ri-building-line", title: "Exterior cladding", desc: "Restores metal, stucco, and brick facades safely." },
+        { icon: "ri-truck-line", title: "Loading & waste bays", desc: "Degreases and sanitizes receiving docks and dumpster enclosures." },
+        { icon: "ri-shield-user-line", title: "Site safety", desc: "Cones, signage, and trained operators protect pedestrians and property." }
+      ],
+      fitCards: [
+        { title: "Commercial & retail plazas", desc: "Keep storefronts and sidewalks spotless for customers." },
+        { title: "Industrial yards & camps", desc: "Clean walkways, stairs, and exterior structures." }
+      ],
+      faqs: [
+        { q: "When is the best time for pressure washing?", a: "Spring through fall across Prince George and northern BC, or whenever temperatures stay above freezing." }
+      ]
+    },
+    {
+      slug: "litter-trash-management",
+      num: "08",
+      title: "Litter & Trash Management",
+      shortDesc: "Exterior grounds litter policing, waste & recycling bin servicing, and clean dumpster-enclosure upkeep.",
+      image: "/assets/images/transition-before.jpg",
+      imageAlt: "Commercial waste and lobby litter management restoration",
+      eyebrow: "08 — LITTER & TRASH MANAGEMENT",
+      sectionTitle: "Clean Grounds & Organized Waste Areas.",
+      sectionDesc: "Keep parking lots, walkways, tenant waste rooms, and exterior bins clean, odour-free, and free of overflow.",
+      bullets: [
+        "Parking lot & perimeter litter pickup",
+        "Interior & exterior bin emptying & relining",
+        "Waste & recycling sorting support",
+        "Compactor & bin-room washdowns"
+      ],
+      ctaLabel: "Explore Litter & Trash Care",
+      heroSubtitle: "Scheduled litter policing and waste-receptacle servicing for commercial plazas, offices, and industrial sites.",
+      includedIntro: "Consistent rounds so overflowing bins and windblown litter never greet your visitors.",
+      includedCards: [
+        { icon: "ri-delete-bin-6-line", title: "Bin servicing", desc: "Emptying, sanitizing, and relining interior and exterior receptacles." },
+        { icon: "ri-parking-box-line", title: "Grounds & parking lots", desc: "Regular litter sweeps along curbs, walkways, and landscaped beds." },
+        { icon: "ri-recycle-line", title: "Recycling & sorting", desc: "Organized separation of waste, cardboard, and recyclables." },
+        { icon: "ri-spray-line", title: "Enclosure upkeep", desc: "Deodorizing and sweeping bin rooms and compactor pads." }
+      ],
+      fitCards: [
+        { title: "Retail plazas & malls", desc: "High-traffic parking lots and outdoor receptacles." },
+        { title: "Multi-unit & industrial", desc: "Clean shared waste rooms and site perimeters." }
+      ],
+      faqs: [
+        { q: "Can litter rounds be bundled with janitorial?", a: "Yes—most clients bundle exterior litter and bin care into their daily or weekly facility contract." }
+      ]
+    },
+    {
+      slug: "strip-wax-services",
+      num: "09",
+      title: "Strip & Wax Services",
+      shortDesc: "Complete VCT, linoleum, and hard-floor stripping, neutralizing, sealing, and high-gloss multi-coat waxing.",
+      image: "/assets/images/service-facility.jpg",
+      imageAlt: "Commercial floor scrubbing, stripping, and waxing in a bright lobby",
+      eyebrow: "09 — STRIP & WAX SERVICES",
+      sectionTitle: "Mirror-Finish Floors Built to Last.",
+      sectionDesc: "Remove yellowed, scuffed finish and apply durable commercial floor sealer and high-gloss wax coats.",
+      bullets: [
+        "Full old-finish stripping & edge detailing",
+        "Neutralizing rinse & floor prep",
+        "Multi-coat commercial sealer & wax",
+        "High-speed burnishing & buffing"
+      ],
+      ctaLabel: "Explore Strip & Wax",
+      heroSubtitle: "Commercial floor stripping, sealing, waxing, and burnishing for schools, clinics, retail, and offices.",
+      includedIntro: "Scheduled overnight or over weekends so floors cure cleanly before foot traffic returns.",
+      includedCards: [
+        { icon: "ri-eraser-line", title: "Deep stripping", desc: "Lifts embedded scuffs, salt haze, and worn finish right to the edges." },
+        { icon: "ri-layers-line", title: "Multi-coat finish", desc: "Applies even, durable coats of high-solids commercial floor finish." },
+        { icon: "ri-flashlight-line", title: "High-speed burnish", desc: "Hardens the finish into a bright, slip-resistant, easy-to-mop shine." },
+        { icon: "ri-moon-line", title: "Off-hours execution", desc: "Completed overnight or on weekends with Wet Floor signage." }
+      ],
+      fitCards: [
+        { title: "Clinics, schools & retail", desc: "VCT and resilient floors that see heavy daily traffic." },
+        { title: "Commercial lobbies", desc: "Protect flooring investment from winter salt and grit." }
+      ],
+      faqs: [
+        { q: "How many coats of wax do you apply?", a: "Typically 3 to 5 coats depending on floor condition and traffic volume, confirmed in your written scope." }
       ]
     },
     {
       slug: "pre-construction-cleaning",
-      num: "04",
-      title: "Pre-construction cleaning",
+      num: "10",
+      title: "Pre-Construction Cleaning",
       shortDesc: "Clearing and preparing a space before trades arrive, so work starts on a clean, safe site.",
       image: "/assets/images/service-pre-construction.jpg",
-      imageAlt: "Clean, cleared space prepared before construction trades arrive",
-      eyebrow: "04 — PRE-CONSTRUCTION CLEANING",
+      imageAlt: "Pre-construction cleaning team preparing an active site",
+      eyebrow: "10 — PRE-CONSTRUCTION CLEANING",
       sectionTitle: "Start Every Build on a Clean, Safe Site.",
       sectionDesc: "Clearing and preparing a space before trades arrive, so work starts on a clean, safe site.",
       bullets: [
         "Debris and material removal",
-        "Surface preparation",
+        "Surface preparation & HEPA vacuuming",
         "Access route and laydown clearing",
         "Site walk-through before handover"
       ],
@@ -155,17 +348,17 @@ window.GREENBACK_DATA = {
         { title: "Commercial renovations", desc: "Fast clearing between demolition and trade mobilization." }
       ],
       faqs: [
-        { q: "Can you work on restricted or active construction sites?", a: "Yes. Crews complete site orientation, wear the required PPE, follow spotters and respect access rules, including no phones in restricted areas." }
+        { q: "Can you work on restricted or active construction sites?", a: "Yes. Crews complete site orientation, wear the required PPE, follow spotters and respect access rules." }
       ]
     },
     {
       slug: "post-construction-cleaning",
-      num: "05",
-      title: "Post-construction cleaning",
+      num: "11",
+      title: "Post-Construction Cleanup",
       shortDesc: "Dust, debris and residue removed after the build, through to a final clean ready for handover.",
       image: "/assets/images/service-post-construction.jpg",
       imageAlt: "Spotless finished interior after post-construction final clean",
-      eyebrow: "05 — POST-CONSTRUCTION CLEANING",
+      eyebrow: "11 — POST-CONSTRUCTION CLEANUP",
       sectionTitle: "Rough Clean, Detail Clean, Handover Ready.",
       sectionDesc: "Dust, debris and residue removed after the build, through to a final clean ready for handover.",
       bullets: [
@@ -193,12 +386,12 @@ window.GREENBACK_DATA = {
     },
     {
       slug: "industrial-commercial-sites",
-      num: "06",
-      title: "Industrial and commercial sites",
-      shortDesc: "Rotating crews for plants, camps and large commercial properties, including remote locations.",
+      num: "12",
+      title: "Industrial & Commercial Sites",
+      shortDesc: "Rotating crews for plants, data centres, camps and large commercial properties, including remote locations.",
       image: "/assets/images/service-industrial.jpg",
       imageAlt: "Supervised crew maintaining a large commercial and industrial property",
-      eyebrow: "06 — INDUSTRIAL & COMMERCIAL SITES",
+      eyebrow: "12 — INDUSTRIAL & COMMERCIAL SITES",
       sectionTitle: "Rotations That Hold. Even on Remote Sites.",
       sectionDesc: "Rotating crews for plants, camps and large commercial properties, including remote locations.",
       bullets: [
