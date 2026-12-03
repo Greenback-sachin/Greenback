@@ -405,7 +405,7 @@ window.GREENBACK_DATA = {
       includedIntro: "Dependable shift coverage, strict safety compliance and daily site reporting.",
       includedCards: [
         { icon: "ri-refresh-line", title: "Set rotation schedules", desc: "Rotations such as 14 days on, 7 off with built-in backup cover." },
-        { icon: "ri-hard-hat-line", title: "Site safety orientation", desc: "Required PPE, red-ribbon/barricade rules and spotters followed every shift." },
+        { icon: "ri-shield-check-line", title: "Site safety orientation", desc: "Required PPE, red-ribbon/barricade rules and spotters followed every shift." },
         { icon: "ri-server-line", title: "Controlled-area cleaning", desc: "Trained for data centres and restricted sites, including no-phones policies." },
         { icon: "ri-file-text-line", title: "Daily reporting", desc: "Clear daily updates directly to your site lead." }
       ],
@@ -553,7 +553,7 @@ window.GREENBACK_DATA = {
         desc: "Every crew completes site orientation before the first shift."
       },
       {
-        icon: "ri-hard-hat-line",
+        icon: "ri-shield-check-line",
         title: "Required PPE & spotters",
         desc: "Barricade, access, red-ribbon rules and spotters followed in controlled areas."
       },
