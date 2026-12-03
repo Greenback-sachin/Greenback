@@ -1,0 +1,228 @@
+/**
+ * Greenback Building Management Inc. — Cloudflare Worker API & Static Asset Router
+ *
+ * Required Wrangler bindings for production persistence:
+ *   - KV Namespace: GREENBACK_CONTENT
+ *   - R2 Bucket:    GREENBACK_MEDIA
+ *   - Secret:       ADMIN_PASSWORD (set via `npx wrangler secret put ADMIN_PASSWORD`)
+ */
+
+const SECTIONS = new Set(["blogs", "gallery", "careers", "services"]);
+const COOKIE_NAME = "gb_admin_session";
+const SESSION_TTL_SEC = 60 * 60 * 24 * 7; // 7 days
+
+function jsonResponse(data, status = 200, extraHeaders = {}) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+      ...extraHeaders
+    }
+  });
+}
+
+function parseCookies(cookieHeader) {
+  const out = {};
+  if (!cookieHeader) return out;
+  for (const part of cookieHeader.split(";")) {
+    const idx = part.indexOf("=");
+    if (idx === -1) continue;
+    const k = part.slice(0, idx).trim();
+    const v = part.slice(idx + 1).trim();
+    out[k] = decodeURIComponent(v);
+  }
+  return out;
+}
+
+async function hmacSign(secret, message) {
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey(
+    "raw",
+    enc.encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"]
+  );
+  const sig = await crypto.subtle.sign("HMAC", key, enc.encode(message));
+  return Array.from(new Uint8Array(sig))
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+}
+
+function timingSafeEqual(a, b) {
+  if (typeof a !== "string" || typeof b !== "string" || a.length !== b.length) {
+    return false;
+  }
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) {
+    diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  }
+  return diff === 0;
+}
+
+async function createSessionToken(secret) {
+  const exp = Math.floor(Date.now() / 1000) + SESSION_TTL_SEC;
+  const payload = String(exp);
+  const sig = await hmacSign(secret, payload);
+  return `${payload}.${sig}`;
+}
+
+async function verifySession(request, env) {
+  const secret = env.SESSION_SECRET || env.ADMIN_PASSWORD;
+  if (!secret) return false;
+  const cookies = parseCookies(request.headers.get("Cookie"));
+  const token = cookies[COOKIE_NAME];
+  if (!token) return false;
+  const parts = token.split(".");
+  if (parts.length !== 2) return false;
+  const [expStr, sig] = parts;
+  const exp = Number(expStr);
+  if (!Number.isFinite(exp) || exp < Math.floor(Date.now() / 1000)) return false;
+  const expected = await hmacSign(secret, expStr);
+  return timingSafeEqual(sig, expected);
+}
+
+function buildSessionCookie(token, request, maxAge = SESSION_TTL_SEC) {
+  const url = new URL(request.url);
+  const secure = url.protocol === "https:" ? "; Secure" : "";
+  return `${COOKIE_NAME}=${encodeURIComponent(token)}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAge}${secure}`;
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    const { pathname } = url;
+
+    // 1. Public content read
+    if (pathname === "/api/content" && request.method === "GET") {
+      const data = {};
+      if (env.GREENBACK_CONTENT) {
+        for (const section of SECTIONS) {
+          const raw = await env.GREENBACK_CONTENT.get(section);
+          if (raw) {
+            try {
+              data[section] = JSON.parse(raw);
+            } catch (_) {
+              // Ignore malformed entry and fall back to static defaults
+            }
+          }
+        }
+      }
+      return jsonResponse({ ok: true, mode: "cloudflare", data });
+    }
+
+    // 2. Auth status check
+    if (pathname === "/api/auth/me" && request.method === "GET") {
+      const authenticated = await verifySession(request, env);
+      return jsonResponse({ ok: true, mode: "cloudflare", authenticated });
+    }
+
+    // 3. Login
+    if (pathname === "/api/login" && request.method === "POST") {
+      if (!env.ADMIN_PASSWORD) {
+        return jsonResponse(
+          { ok: false, error: "ADMIN_PASSWORD secret is not configured on this Worker." },
+          500
+        );
+      }
+      let body;
+      try {
+        body = await request.json();
+      } catch (_) {
+        return jsonResponse({ ok: false, error: "Invalid JSON body." }, 400);
+      }
+      const password = typeof body?.password === "string" ? body.password : "";
+      if (!timingSafeEqual(password, env.ADMIN_PASSWORD)) {
+        return jsonResponse({ ok: false, error: "Incorrect password." }, 401);
+      }
+      const secret = env.SESSION_SECRET || env.ADMIN_PASSWORD;
+      const token = await createSessionToken(secret);
+      return jsonResponse(
+        { ok: true, authenticated: true },
+        200,
+        { "Set-Cookie": buildSessionCookie(token, request) }
+      );
+    }
+
+    // 4. Logout
+    if (pathname === "/api/logout" && request.method === "POST") {
+      return jsonResponse(
+        { ok: true, authenticated: false },
+        200,
+        { "Set-Cookie": buildSessionCookie("", request, 0) }
+      );
+    }
+
+    // 5. Protected content update
+    if (pathname.startsWith("/api/content/") && request.method === "PUT") {
+      const authed = await verifySession(request, env);
+      if (!authed) {
+        return jsonResponse({ ok: false, error: "Unauthorized" }, 401);
+      }
+      const section = pathname.replace("/api/content/", "").trim();
+      if (!SECTIONS.has(section)) {
+        return jsonResponse({ ok: false, error: "Unknown content section." }, 400);
+      }
+      if (!env.GREENBACK_CONTENT) {
+        return jsonResponse({ ok: false, error: "GREENBACK_CONTENT KV binding is missing." }, 500);
+      }
+      let payload;
+      try {
+        payload = await request.json();
+      } catch (_) {
+        return jsonResponse({ ok: false, error: "Invalid JSON payload." }, 400);
+      }
+      if (!Array.isArray(payload?.items)) {
+        return jsonResponse({ ok: false, error: "Expected { items: [...] }." }, 400);
+      }
+      await env.GREENBACK_CONTENT.put(section, JSON.stringify(payload.items));
+      return jsonResponse({ ok: true, section, count: payload.items.length });
+    }
+
+    // 6. Protected image upload to R2
+    if (pathname === "/api/upload" && request.method === "POST") {
+      const authed = await verifySession(request, env);
+      if (!authed) {
+        return jsonResponse({ ok: false, error: "Unauthorized" }, 401);
+      }
+      if (!env.GREENBACK_MEDIA) {
+        return jsonResponse({ ok: false, error: "GREENBACK_MEDIA R2 binding is missing." }, 500);
+      }
+      const formData = await request.formData();
+      const file = formData.get("file");
+      if (!file || typeof file === "string") {
+        return jsonResponse({ ok: false, error: "No image file provided." }, 400);
+      }
+      if (!file.type || !file.type.startsWith("image/")) {
+        return jsonResponse({ ok: false, error: "Only image uploads are allowed." }, 400);
+      }
+      const ext = (file.name && file.name.split(".").pop()) || "jpg";
+      const safeExt = ext.replace(/[^a-zA-Z0-9]/g, "").slice(0, 6) || "jpg";
+      const key = `${Date.now()}-${crypto.randomUUID().slice(0, 8)}.${safeExt}`;
+      await env.GREENBACK_MEDIA.put(key, await file.arrayBuffer(), {
+        httpMetadata: { contentType: file.type }
+      });
+      return jsonResponse({ ok: true, url: `/media/${key}`, key });
+    }
+
+    // 7. Serve uploaded media from R2
+    if (pathname.startsWith("/media/") && request.method === "GET") {
+      if (!env.GREENBACK_MEDIA) {
+        return new Response("Not found", { status: 404 });
+      }
+      const key = pathname.replace("/media/", "");
+      const obj = await env.GREENBACK_MEDIA.get(key);
+      if (!obj) {
+        return new Response("Not found", { status: 404 });
+      }
+      const headers = new Headers();
+      obj.writeHttpMetadata(headers);
+      headers.set("Cache-Control", "public, max-age=31536000, immutable");
+      return new Response(obj.body, { headers });
+    }
+
+    // 8. Static assets & SPA routing fallback
+    return env.ASSETS.fetch(request);
+  }
+};

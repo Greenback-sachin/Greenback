@@ -1151,6 +1151,8 @@
       html = renderBlogsPage();
     } else if (route === "/contact") {
       html = renderContactPage();
+    } else if (route === "/admin") {
+      html = window.GreenbackAdmin ? window.GreenbackAdmin.render() : "<p>Admin module not loaded.</p>";
     } else {
       html = renderHome();
       route = "/";
@@ -1161,12 +1163,16 @@
     updateSeoHead(route);
     closeMobileMenu();
 
-    initBeforeAfterSlider();
-    initFaqAccordions();
-    initServiceCarouselDots();
-    initQuoteForm();
-    initGalleryFilters();
-    initBlogToggles();
+    if (route === "/admin" && window.GreenbackAdmin) {
+      window.GreenbackAdmin.init();
+    } else {
+      initBeforeAfterSlider();
+      initFaqAccordions();
+      initServiceCarouselDots();
+      initQuoteForm();
+      initGalleryFilters();
+      initBlogToggles();
+    }
 
     if (window.ClearyMotion) {
       if (anchorId) {
@@ -1243,5 +1249,16 @@
     }
   });
 
-  renderRoute(getCurrentRoute());
+  function startApp() {
+    renderRoute(getCurrentRoute());
+  }
+
+  if (window.GreenbackAdmin) {
+    Promise.all([
+      window.GreenbackAdmin.loadDynamicContent(),
+      window.GreenbackAdmin.checkAuth()
+    ]).then(startApp, startApp);
+  } else {
+    startApp();
+  }
 })();
