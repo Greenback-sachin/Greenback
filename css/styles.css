@@ -314,7 +314,7 @@ textarea {
 
 @media (min-width: 768px) {
   .nav-inner {
-    height: 82px;
+    height: 92px;
     padding: 0 40px;
   }
 }
@@ -332,24 +332,24 @@ textarea {
 }
 
 .brand-logo {
-  height: 46px;
+  height: 54px;
   width: auto;
   display: block;
 }
 
 @media (min-width: 768px) {
   .brand-logo {
-    height: 60px;
+    height: 76px;
   }
 }
 
 .brand-logo--footer {
-  height: 54px;
+  height: 64px;
 }
 
 @media (min-width: 768px) {
   .brand-logo--footer {
-    height: 64px;
+    height: 78px;
   }
 }
 
@@ -508,7 +508,7 @@ textarea {
 
 @media (min-width: 768px) {
   .hero-wrap {
-    padding: 90px 16px 16px;
+    padding: 98px 16px 16px;
   }
 }
 
