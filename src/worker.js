@@ -283,6 +283,38 @@ export default {
       existing.unshift(entry);
       if (existing.length > 200) existing = existing.slice(0, 200);
       await env.GREENBACK_CONTENT.put("quotes", JSON.stringify(existing));
+
+      // Forward to admingreenback@gmail.com via Web3Forms if configured
+      if (env.WEB3FORMS_ACCESS_KEY) {
+        try {
+          await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json"
+            },
+            body: JSON.stringify({
+              access_key: env.WEB3FORMS_ACCESS_KEY,
+              subject: `New Greenback Quote Request: ${service} (${name})`,
+              from_name: "Greenback Website",
+              replyto: email,
+              name: entry.name,
+              email: entry.email,
+              phone: entry.phone,
+              company: entry.company,
+              province: entry.province,
+              city: entry.city,
+              service: entry.service,
+              site_type: entry.site_type,
+              preferred_date: entry.preferred_date,
+              message: entry.details
+            })
+          });
+        } catch (_) {
+          // Quote is still safely stored in KV even if external email relay fails
+        }
+      }
+
       return jsonResponse({ ok: true, id: entry.id });
     }
 
