@@ -332,9 +332,15 @@ textarea {
 }
 
 .brand-logo {
-  height: 54px;
+  height: 44px;
   width: auto;
   display: block;
+}
+
+@media (min-width: 480px) {
+  .brand-logo {
+    height: 52px;
+  }
 }
 
 @media (min-width: 768px) {
@@ -3432,6 +3438,26 @@ textarea.form-control {
   background: var(--bg-50);
   border-radius: 0 14px 14px 0;
   box-shadow: var(--shadow-soft);
+}
+
+@media (max-width: 639px) {
+  .hero-content {
+    padding: 36px 20px 44px !important;
+  }
+  .hero-ticker {
+    border-radius: 14px;
+    max-width: 100%;
+  }
+  .contact-hero-banner {
+    padding: 108px 0 48px;
+  }
+  .admin-item-card {
+    flex-wrap: wrap;
+  }
+  .admin-item-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
 }
 
 /* Reduced Motion Respect */

@@ -439,8 +439,9 @@
       const isServicesOrGallery = group.classList.contains("services-grid") || group.classList.contains("gallery-grid");
 
       items.forEach(function (item, idx) {
-        const fromX = isContactSteps ? 56 : (idx % 2 === 0 ? -64 : 64);
-        const fromY = isContactSteps ? 12 : 20;
+        const isMobileCarousel = window.innerWidth < 768 && group.classList.contains("services-grid");
+        const fromX = isMobileCarousel ? 0 : (isContactSteps ? 56 : (idx % 2 === 0 ? -64 : 64));
+        const fromY = isMobileCarousel ? 22 : (isContactSteps ? 12 : 20);
         const anim = window.gsap.fromTo(
           item,
           { x: fromX, y: fromY, opacity: 0, scale: 0.96, filter: "blur(3px)" },
