@@ -117,6 +117,10 @@
 
     return (
       '<div class="quote-card" data-reveal>' +
+      '<div class="quote-card__head">' +
+      '<h3 class="quote-card__title">Get Your Free Quote Today!</h3>' +
+      '<p class="quote-card__sub">Ready to transform your workspace? Fill out our quick and easy form for a complimentary cleaning quote and experience the Greenback difference &mdash; where quality meets reliability.</p>' +
+      "</div>" +
       '<form id="quote-form" novalidate>' +
       '<div class="form-grid-2">' +
       '<div class="form-field">' +
@@ -339,8 +343,8 @@
       '<div class="container quote-grid">' +
       '<div data-reveal>' +
       '<span class="eyebrow">QUOTE REQUEST</span>' +
-      '<h2 class="section-title">Get Your Free Quote Today!</h2>' +
-      '<p class="section-subtitle">Ready to transform your workspace? Fill out our quick and easy form for a complimentary cleaning quote and experience the Greenback difference &mdash; where quality meets reliability.</p>' +
+      '<h2 class="section-title">Tell Us About Your Site.</h2>' +
+      '<p class="section-subtitle">We visit your building, measure the space and send a clear written scope of work, schedule and price.</p>' +
       '<ul class="checklist">' +
       '<li><span class="check-badge"><i class="ri-phone-line" aria-hidden="true"></i></span><span><strong>' + esc(D.company.phone) + '</strong><a href="' + esc(D.company.whatsappUrl) + '" class="wa-inline-link" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"><i class="ri-whatsapp-fill" aria-hidden="true"></i></a></span></li>' +
       '<li><span class="check-badge"><i class="ri-mail-line" aria-hidden="true"></i></span><span>' + esc(D.company.email) + "</span></li>" +

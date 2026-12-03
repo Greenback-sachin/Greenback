@@ -180,14 +180,14 @@ export default {
       return jsonResponse({ ok: true, section, count: payload.items.length });
     }
 
-    // 6. Protected image upload to R2
+    // 6. Protected image upload (R2 if enabled, otherwise KV fallback)
     if (pathname === "/api/upload" && request.method === "POST") {
       const authed = await verifySession(request, env);
       if (!authed) {
         return jsonResponse({ ok: false, error: "Unauthorized" }, 401);
       }
-      if (!env.GREENBACK_MEDIA) {
-        return jsonResponse({ ok: false, error: "GREENBACK_MEDIA R2 binding is missing." }, 500);
+      if (!env.GREENBACK_MEDIA && !env.GREENBACK_CONTENT) {
+        return jsonResponse({ ok: false, error: "Neither GREENBACK_MEDIA nor GREENBACK_CONTENT is bound." }, 500);
       }
       const formData = await request.formData();
       const file = formData.get("file");
@@ -200,26 +200,44 @@ export default {
       const ext = (file.name && file.name.split(".").pop()) || "jpg";
       const safeExt = ext.replace(/[^a-zA-Z0-9]/g, "").slice(0, 6) || "jpg";
       const key = `${Date.now()}-${crypto.randomUUID().slice(0, 8)}.${safeExt}`;
-      await env.GREENBACK_MEDIA.put(key, await file.arrayBuffer(), {
-        httpMetadata: { contentType: file.type }
-      });
+      const buf = await file.arrayBuffer();
+
+      if (env.GREENBACK_MEDIA) {
+        await env.GREENBACK_MEDIA.put(key, buf, {
+          httpMetadata: { contentType: file.type }
+        });
+      } else {
+        await env.GREENBACK_CONTENT.put(`media:${key}`, buf, {
+          metadata: { contentType: file.type }
+        });
+      }
       return jsonResponse({ ok: true, url: `/media/${key}`, key });
     }
 
-    // 7. Serve uploaded media from R2
+    // 7. Serve uploaded media (R2 if enabled, otherwise KV fallback)
     if (pathname.startsWith("/media/") && request.method === "GET") {
-      if (!env.GREENBACK_MEDIA) {
-        return new Response("Not found", { status: 404 });
-      }
       const key = pathname.replace("/media/", "");
-      const obj = await env.GREENBACK_MEDIA.get(key);
-      if (!obj) {
-        return new Response("Not found", { status: 404 });
+      if (env.GREENBACK_MEDIA) {
+        const obj = await env.GREENBACK_MEDIA.get(key);
+        if (obj) {
+          const headers = new Headers();
+          obj.writeHttpMetadata(headers);
+          headers.set("Cache-Control", "public, max-age=31536000, immutable");
+          return new Response(obj.body, { headers });
+        }
       }
-      const headers = new Headers();
-      obj.writeHttpMetadata(headers);
-      headers.set("Cache-Control", "public, max-age=31536000, immutable");
-      return new Response(obj.body, { headers });
+      if (env.GREENBACK_CONTENT) {
+        const { value, metadata } = await env.GREENBACK_CONTENT.getWithMetadata(`media:${key}`, { type: "arrayBuffer" });
+        if (value) {
+          return new Response(value, {
+            headers: {
+              "Content-Type": (metadata && metadata.contentType) || "image/jpeg",
+              "Cache-Control": "public, max-age=31536000, immutable"
+            }
+          });
+        }
+      }
+      return new Response("Not found", { status: 404 });
     }
 
     // 8. Static assets & SPA routing fallback
