@@ -661,6 +661,49 @@ window.GREENBACK_DATA = {
     { src: "/assets/images/transition-after.jpg", title: "Lobby Restoration — After", category: "Transformations", caption: "Mirror-finish lobby and spotless stainless fixtures after Greenback deep care." }
   ],
 
+  beforeAfterItems: [
+    {
+      id: "common-area",
+      eyebrow: "01 · COMMON AREA & LOBBY",
+      title: "Common Area & Lobby Cleaning",
+      desc: "High-traffic elevator lobbies, stone walls, and corridors restored to a mirror finish.",
+      beforeImg: "/assets/images/transition-before.jpg",
+      beforeAlt: "Common area lobby before Greenback cleaning",
+      afterImg: "/assets/images/transition-after.jpg",
+      afterAlt: "Spotless common area lobby after Greenback cleaning"
+    },
+    {
+      id: "pre-post-construction",
+      eyebrow: "02 · PRE & POST-CONSTRUCTION",
+      title: "Pre & Post-Construction Cleaning",
+      desc: "Drywall dust, paint splatters, debris, and window film cleared to handover-ready standard.",
+      beforeImg: "/assets/images/transition-construction-before.jpg",
+      beforeAlt: "Commercial interior with drywall dust and debris before construction cleanup",
+      afterImg: "/assets/images/transition-construction-after.jpg",
+      afterAlt: "Handover-ready commercial interior after Greenback construction cleanup"
+    },
+    {
+      id: "industrial-site",
+      eyebrow: "03 · INDUSTRIAL SITE CLEANING",
+      title: "Industrial Site Cleaning",
+      desc: "Heavy oil spills, forklift tire marks, and grime degreased for safe, compliant aisles.",
+      beforeImg: "/assets/images/transition-industrial-before.jpg",
+      beforeAlt: "Industrial warehouse floor with oil spills and grime before cleaning",
+      afterImg: "/assets/images/transition-industrial-after.jpg",
+      afterAlt: "Degreased, spotless industrial warehouse floor with crisp safety lines after cleaning"
+    },
+    {
+      id: "pressure-washing",
+      eyebrow: "04 · EXTERIOR PRESSURE WASHING",
+      title: "Exterior Pressure Washing",
+      desc: "Moss, algae, oil stains, and winter grime power-washed off walkways and entrances.",
+      beforeImg: "/assets/images/transition-pressure-before.jpg",
+      beforeAlt: "Mossy and stained commercial concrete entrance before pressure washing",
+      afterImg: "/assets/images/transition-pressure-after.jpg",
+      afterAlt: "Clean, bright commercial concrete entrance after Greenback pressure washing"
+    }
+  ],
+
   blogs: [
     {
       slug: "pre-vs-post-construction-cleaning",

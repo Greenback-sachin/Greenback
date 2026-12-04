@@ -334,24 +334,36 @@
       "</div>" +
       "</section>" +
 
-      /* 4. Before / After Slider */
+      /* 4. Before / After Slider Grid (2x2) */
       '<section class="section section--white">' +
       '<div class="container">' +
       '<div class="centered-head" data-reveal>' +
       '<span class="eyebrow">RECENT WORK</span>' +
       '<h2 class="section-title">Results You Can See. Standards You Can Trust.</h2>' +
+      '<p class="section-subtitle">Drag each slider across our core cleaning environments — from common areas and construction handovers to industrial sites and exterior entrances.</p>' +
       "</div>" +
-      '<div class="ba-slider" id="ba-slider" data-reveal>' +
-      '<div class="ba-layer ba-layer--after"><img src="/assets/images/transition-after.jpg" alt="Handover-ready interior after Greenback final clean" width="1280" height="720"></div>' +
-      '<div class="ba-layer ba-layer--before"><img src="/assets/images/transition-before.jpg" alt="Site before Greenback cleaning" width="1280" height="720"></div>' +
-      '<span class="ba-tag ba-tag--before">BEFORE</span>' +
-      '<span class="ba-tag ba-tag--after">AFTER</span>' +
-      '<div class="ba-divider" aria-hidden="true"></div>' +
-      '<button type="button" class="ba-handle" id="ba-handle" role="slider" aria-label="Before and after cleaning comparison slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">' +
-      '<i class="ri-arrow-left-s-line" aria-hidden="true"></i><i class="ri-arrow-right-s-line" aria-hidden="true"></i>' +
-      "</button>" +
+      '<div class="ba-grid">' +
+      D.beforeAfterItems.map(function (item) {
+        return '<article class="ba-card" data-reveal>' +
+          '<div class="ba-slider" data-ba-slider="' + escapeHtml(item.id) + '">' +
+          '<div class="ba-layer ba-layer--after"><img src="' + item.afterImg + '" alt="' + escapeHtml(item.afterAlt) + '" width="1280" height="720" loading="lazy"></div>' +
+          '<div class="ba-layer ba-layer--before"><img src="' + item.beforeImg + '" alt="' + escapeHtml(item.beforeAlt) + '" width="1280" height="720" loading="lazy"></div>' +
+          '<span class="ba-tag ba-tag--before">BEFORE</span>' +
+          '<span class="ba-tag ba-tag--after">AFTER</span>' +
+          '<div class="ba-divider" aria-hidden="true"></div>' +
+          '<button type="button" class="ba-handle" role="slider" aria-label="Before and after comparison for ' + escapeHtml(item.title) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">' +
+          '<i class="ri-arrow-left-s-line" aria-hidden="true"></i><i class="ri-arrow-right-s-line" aria-hidden="true"></i>' +
+          "</button>" +
+          "</div>" +
+          '<div class="ba-card__body">' +
+          '<span class="ba-card__eyebrow">' + escapeHtml(item.eyebrow) + "</span>" +
+          '<h3 class="ba-card__title">' + escapeHtml(item.title) + "</h3>" +
+          '<p class="ba-card__desc">' + escapeHtml(item.desc) + "</p>" +
+          "</div>" +
+          "</article>";
+      }).join("") +
       "</div>" +
-      '<p class="ba-hint" aria-hidden="true"><i class="ri-drag-move-2-line"></i> Drag slider left or right to compare</p>' +
+      '<p class="ba-hint" aria-hidden="true"><i class="ri-drag-move-2-line"></i> Drag any slider left or right to compare</p>' +
       "</div>" +
       "</section>" +
 
@@ -845,56 +857,58 @@
   }
 
   function initBeforeAfterSlider() {
-    const slider = document.getElementById("ba-slider");
-    const handle = document.getElementById("ba-handle");
-    if (!slider || !handle) return;
+    const sliders = Array.prototype.slice.call(document.querySelectorAll(".ba-slider"));
+    sliders.forEach(function (slider) {
+      const handle = slider.querySelector(".ba-handle");
+      if (!handle) return;
 
-    let pct = 50;
-    let dragging = false;
+      let pct = 50;
+      let dragging = false;
 
-    function setPosition(nextPct) {
-      pct = Math.max(4, Math.min(96, nextPct));
-      slider.style.setProperty("--split", pct.toFixed(2) + "%");
-      handle.setAttribute("aria-valuenow", String(Math.round(pct)));
-    }
-
-    function updateFromClientX(clientX) {
-      const rect = slider.getBoundingClientRect();
-      if (!rect.width) return;
-      setPosition(((clientX - rect.left) / rect.width) * 100);
-    }
-
-    slider.addEventListener("pointerdown", function (e) {
-      dragging = true;
-      if (slider.setPointerCapture) {
-        try { slider.setPointerCapture(e.pointerId); } catch (_) {}
+      function setPosition(nextPct) {
+        pct = Math.max(4, Math.min(96, nextPct));
+        slider.style.setProperty("--split", pct.toFixed(2) + "%");
+        handle.setAttribute("aria-valuenow", String(Math.round(pct)));
       }
-      updateFromClientX(e.clientX);
-    });
 
-    slider.addEventListener("pointermove", function (e) {
-      if (!dragging) return;
-      updateFromClientX(e.clientX);
-    });
-
-    slider.addEventListener("pointerup", function () { dragging = false; });
-    slider.addEventListener("pointercancel", function () { dragging = false; });
-
-    handle.addEventListener("keydown", function (e) {
-      const step = e.shiftKey ? 10 : 4;
-      if (e.key === "ArrowLeft") {
-        e.preventDefault();
-        setPosition(pct - step);
-      } else if (e.key === "ArrowRight") {
-        e.preventDefault();
-        setPosition(pct + step);
-      } else if (e.key === "Home") {
-        e.preventDefault();
-        setPosition(5);
-      } else if (e.key === "End") {
-        e.preventDefault();
-        setPosition(95);
+      function updateFromClientX(clientX) {
+        const rect = slider.getBoundingClientRect();
+        if (!rect.width) return;
+        setPosition(((clientX - rect.left) / rect.width) * 100);
       }
+
+      slider.addEventListener("pointerdown", function (e) {
+        dragging = true;
+        if (slider.setPointerCapture) {
+          try { slider.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+        updateFromClientX(e.clientX);
+      });
+
+      slider.addEventListener("pointermove", function (e) {
+        if (!dragging) return;
+        updateFromClientX(e.clientX);
+      });
+
+      slider.addEventListener("pointerup", function () { dragging = false; });
+      slider.addEventListener("pointercancel", function () { dragging = false; });
+
+      handle.addEventListener("keydown", function (e) {
+        const step = e.shiftKey ? 10 : 4;
+        if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          setPosition(pct - step);
+        } else if (e.key === "ArrowRight") {
+          e.preventDefault();
+          setPosition(pct + step);
+        } else if (e.key === "Home") {
+          e.preventDefault();
+          setPosition(5);
+        } else if (e.key === "End") {
+          e.preventDefault();
+          setPosition(95);
+        }
+      });
     });
   }
 
