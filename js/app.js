@@ -299,7 +299,7 @@
       '<div class="section-head-split" data-reveal>' +
       "<div>" +
       '<span class="eyebrow">WHAT WE DO</span>' +
-      '<h2 class="section-title">12 Services. One Contractor.<br>One Point of Contact.</h2>' +
+      '<h2 class="section-title">' + D.services.length + ' Services. One Contractor.<br>One Point of Contact.</h2>' +
       '<p class="section-subtitle">From commercial, office, retail, and residential cleaning to carpet care, strip &amp; wax, pressure washing, and industrial sites.</p>' +
       "</div>" +
       '<a href="#quote" class="text-link" data-scroll-target="quote">Request a quote <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>' +
