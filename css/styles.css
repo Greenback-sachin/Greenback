@@ -545,8 +545,8 @@ textarea {
   display: block;
   object-fit: cover;
   object-position: center;
-  opacity: 0;
-  transition: opacity 0.65s var(--ease-out);
+  opacity: 1;
+  transition: opacity 0.5s var(--ease-out);
 }
 
 .hero-media__video.is-ready {
@@ -3492,14 +3492,88 @@ textarea.form-control {
   box-shadow: var(--shadow-soft);
 }
 
-@media (max-width: 639px) {
+@media (max-width: 767px) {
+  .hero-wrap {
+    min-height: auto;
+    padding: 72px 12px 12px;
+  }
+  .hero-card {
+    min-height: auto;
+    justify-content: flex-start;
+    background: linear-gradient(170deg, #0b2e1a 0%, #103e23 60%, #154f2d 100%);
+    box-shadow: 0 20px 44px -18px rgba(11, 46, 26, 0.45);
+  }
+  .hero-media {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    flex-shrink: 0;
+  }
+  .hero-media::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 44%;
+    background: linear-gradient(180deg, rgba(11, 46, 26, 0) 0%, rgba(11, 46, 26, 0.72) 70%, #0b2e1a 100%);
+    pointer-events: none;
+  }
+  .hero-media__video {
+    object-fit: cover;
+    object-position: center;
+  }
+  .hero-scrim,
+  .hero-ambient {
+    display: none;
+  }
   .hero-content {
-    padding: 36px 20px 44px !important;
+    padding: 18px 18px 26px !important;
+    max-width: 100%;
+  }
+  .hero-title {
+    font-size: clamp(30px, 8.2vw, 40px);
+    margin-bottom: 14px;
+    text-shadow: none;
+  }
+  .hero-subtitle {
+    font-size: 14.5px;
+    line-height: 1.55;
+    margin-bottom: 18px;
+    text-shadow: none;
   }
   .hero-ticker {
     border-radius: 14px;
     max-width: 100%;
+    margin-bottom: 14px;
+    padding: 7px 12px;
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.16);
   }
+  .hero-ctas {
+    flex-direction: row;
+    flex-wrap: wrap;
+    max-width: 100%;
+    gap: 10px;
+  }
+  .hero-ctas .btn {
+    flex: 1 1 140px;
+    justify-content: center;
+  }
+  .section {
+    padding: 56px 0;
+  }
+  .ba-card__body {
+    padding: 16px 18px 18px;
+  }
+  .ba-handle {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (max-width: 639px) {
   .contact-hero-banner {
     padding: 108px 0 48px;
   }

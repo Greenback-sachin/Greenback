@@ -248,6 +248,8 @@
     clearScrollTriggers();
     if (prefersReducedMotion() || typeof window.gsap === "undefined") return;
 
+    const isMobile = window.innerWidth < 768;
+
     if (typeof window.ScrollTrigger !== "undefined") {
       window.gsap.registerPlugin(window.ScrollTrigger);
     }
@@ -257,12 +259,12 @@
     if (heroWords.length) {
       window.gsap.fromTo(
         heroWords,
-        { yPercent: 110, opacity: 0 },
+        { yPercent: isMobile ? 80 : 110, opacity: 0 },
         {
           yPercent: 0,
           opacity: 1,
-          duration: 0.85,
-          stagger: 0.08,
+          duration: isMobile ? 0.6 : 0.85,
+          stagger: isMobile ? 0.05 : 0.08,
           ease: "power4.out",
           clearProps: "transform"
         }
@@ -273,14 +275,14 @@
     if (heroItems.length) {
       window.gsap.fromTo(
         heroItems,
-        { y: 26, opacity: 0, filter: "blur(6px)" },
+        isMobile ? { y: 16, opacity: 0 } : { y: 26, opacity: 0, filter: "blur(6px)" },
         {
           y: 0,
           opacity: 1,
           filter: "blur(0px)",
-          duration: 0.85,
-          delay: 0.12,
-          stagger: 0.1,
+          duration: isMobile ? 0.6 : 0.85,
+          delay: isMobile ? 0.08 : 0.12,
+          stagger: isMobile ? 0.07 : 0.1,
           ease: "power3.out",
           clearProps: "transform,filter"
         }
@@ -291,14 +293,14 @@
     if (heroBadges.length) {
       window.gsap.fromTo(
         heroBadges,
-        { y: 18, opacity: 0, scale: 0.96 },
+        { y: 14, opacity: 0, scale: 0.97 },
         {
           y: 0,
           opacity: 1,
           scale: 1,
-          duration: 0.7,
-          delay: 0.35,
-          stagger: 0.12,
+          duration: isMobile ? 0.55 : 0.7,
+          delay: isMobile ? 0.2 : 0.35,
+          stagger: 0.1,
           ease: "power3.out",
           clearProps: "transform"
         }
@@ -307,71 +309,73 @@
 
     if (typeof window.ScrollTrigger === "undefined") return;
 
-    // 1. Continuous scroll-scrubbed parallax on Hero video wrapper
-    const heroMedia = document.querySelector(".hero-media");
-    const heroWrap = document.getElementById("hero-wrap");
-    if (heroMedia && heroWrap) {
-      const heroParallax = window.gsap.fromTo(
-        heroMedia,
-        { scale: 1 },
-        {
-          scale: 1.08,
-          ease: "none",
-          scrollTrigger: {
-            trigger: heroWrap,
-            start: "top top",
-            end: "bottom top",
-            scrub: true
+    // 1. Continuous scroll-scrubbed parallax on Hero video wrapper (desktop only for 60fps mobile)
+    if (!isMobile) {
+      const heroMedia = document.querySelector(".hero-media");
+      const heroWrap = document.getElementById("hero-wrap");
+      if (heroMedia && heroWrap) {
+        const heroParallax = window.gsap.fromTo(
+          heroMedia,
+          { scale: 1 },
+          {
+            scale: 1.08,
+            ease: "none",
+            scrollTrigger: {
+              trigger: heroWrap,
+              start: "top top",
+              end: "bottom top",
+              scrub: true
+            }
           }
-        }
-      );
-      if (heroParallax.scrollTrigger) scrollTriggers.push(heroParallax.scrollTrigger);
+        );
+        if (heroParallax.scrollTrigger) scrollTriggers.push(heroParallax.scrollTrigger);
+      }
+
+      // 2. Scroll-scrubbed parallax on Difference photo & Service split images
+      const diffImg = document.querySelector(".difference-photo img");
+      const diffWrap = document.querySelector(".difference-photo");
+      if (diffImg && diffWrap) {
+        const diffAnim = window.gsap.fromTo(
+          diffImg,
+          { yPercent: -6, scale: 1.06 },
+          {
+            yPercent: 5,
+            scale: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: diffWrap,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: true
+            }
+          }
+        );
+        if (diffAnim.scrollTrigger) scrollTriggers.push(diffAnim.scrollTrigger);
+      }
+
+      document.querySelectorAll(".service-split__media img").forEach(function (img) {
+        const wrap = img.closest(".service-split__media");
+        if (!wrap) return;
+        const splitParallax = window.gsap.fromTo(
+          img,
+          { yPercent: -5, scale: 1.05 },
+          {
+            yPercent: 5,
+            scale: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: wrap,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: true
+            }
+          }
+        );
+        if (splitParallax.scrollTrigger) scrollTriggers.push(splitParallax.scrollTrigger);
+      });
     }
 
-    // 2. Scroll-scrubbed parallax on Difference photo & Service split images
-    const diffImg = document.querySelector(".difference-photo img");
-    const diffWrap = document.querySelector(".difference-photo");
-    if (diffImg && diffWrap) {
-      const diffAnim = window.gsap.fromTo(
-        diffImg,
-        { yPercent: -6, scale: 1.06 },
-        {
-          yPercent: 5,
-          scale: 1,
-          ease: "none",
-          scrollTrigger: {
-            trigger: diffWrap,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: true
-          }
-        }
-      );
-      if (diffAnim.scrollTrigger) scrollTriggers.push(diffAnim.scrollTrigger);
-    }
-
-    document.querySelectorAll(".service-split__media img").forEach(function (img) {
-      const wrap = img.closest(".service-split__media");
-      if (!wrap) return;
-      const splitParallax = window.gsap.fromTo(
-        img,
-        { yPercent: -5, scale: 1.05 },
-        {
-          yPercent: 5,
-          scale: 1,
-          ease: "none",
-          scrollTrigger: {
-            trigger: wrap,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: true
-          }
-        }
-      );
-      if (splitParallax.scrollTrigger) scrollTriggers.push(splitParallax.scrollTrigger);
-    });
-
-    // 3. Directional Left & Right reveals for 2-column sections
+    // 3. Directional Left & Right reveals for 2-column sections (clean vertical on mobile)
     const splitSelectors = ".difference-grid, .quote-grid, .contact-steps-grid, .service-split, .section-head-split, .about-grid, .founder-grid";
     const handledRevealEls = new Set();
 
@@ -383,22 +387,24 @@
 
       children.forEach(function (child, idx) {
         handledRevealEls.add(child);
-        const fromX = idx % 2 === 0 ? -56 : 56;
+        const fromX = isMobile ? 0 : (idx % 2 === 0 ? -56 : 56);
         const anim = window.gsap.fromTo(
           child,
-          { x: fromX, y: 14, opacity: 0, filter: "blur(4px)" },
+          isMobile
+            ? { x: 0, y: 18, opacity: 0 }
+            : { x: fromX, y: 14, opacity: 0, filter: "blur(4px)" },
           {
             x: 0,
             y: 0,
             opacity: 1,
             filter: "blur(0px)",
-            duration: 0.9,
-            delay: idx * 0.08,
+            duration: isMobile ? 0.6 : 0.9,
+            delay: idx * (isMobile ? 0.05 : 0.08),
             ease: "power3.out",
             clearProps: "transform,filter",
             scrollTrigger: {
-              trigger: container,
-              start: "top 86%",
+              trigger: isMobile ? child : container,
+              start: isMobile ? "top 92%" : "top 86%",
               once: true
             }
           }
@@ -412,17 +418,17 @@
       if (handledRevealEls.has(el)) return;
       const anim = window.gsap.fromTo(
         el,
-        { y: 36, opacity: 0, scale: 0.98 },
+        { y: isMobile ? 20 : 36, opacity: 0, scale: 0.985 },
         {
           y: 0,
           opacity: 1,
           scale: 1,
-          duration: 0.85,
+          duration: isMobile ? 0.6 : 0.85,
           ease: "power3.out",
           clearProps: "transform",
           scrollTrigger: {
             trigger: el,
-            start: "top 88%",
+            start: isMobile ? "top 92%" : "top 88%",
             once: true
           }
         }
@@ -430,7 +436,7 @@
       if (anim.scrollTrigger) scrollTriggers.push(anim.scrollTrigger);
     });
 
-    // 5. Alternating Left / Right & Staggered card / step / FAQ reveals (per-row / per-item trigger)
+    // 5. Alternating Left / Right & Staggered card / step / FAQ reveals (clean vertical on mobile)
     document.querySelectorAll(".anim-group").forEach(function (group) {
       const items = Array.from(group.querySelectorAll(".anim-item"));
       if (!items.length) return;
@@ -439,25 +445,26 @@
       const isServicesOrGallery = group.classList.contains("services-grid") || group.classList.contains("gallery-grid");
 
       items.forEach(function (item, idx) {
-        const isMobileCarousel = window.innerWidth < 768 && group.classList.contains("services-grid");
-        const fromX = isMobileCarousel ? 0 : (isContactSteps ? 56 : (idx % 2 === 0 ? -64 : 64));
-        const fromY = isMobileCarousel ? 22 : (isContactSteps ? 12 : 20);
+        const fromX = isMobile ? 0 : (isContactSteps ? 56 : (idx % 2 === 0 ? -64 : 64));
+        const fromY = isMobile ? 18 : (isContactSteps ? 12 : 20);
         const anim = window.gsap.fromTo(
           item,
-          { x: fromX, y: fromY, opacity: 0, scale: 0.96, filter: "blur(3px)" },
+          isMobile
+            ? { x: 0, y: fromY, opacity: 0, scale: 0.98 }
+            : { x: fromX, y: fromY, opacity: 0, scale: 0.96, filter: "blur(3px)" },
           {
             x: 0,
             y: 0,
             opacity: 1,
             scale: 1,
             filter: "blur(0px)",
-            duration: 0.8,
-            delay: isServicesOrGallery ? (idx % 2) * 0.1 : idx * 0.08,
+            duration: isMobile ? 0.55 : 0.8,
+            delay: isMobile ? Math.min(idx * 0.04, 0.16) : (isServicesOrGallery ? (idx % 2) * 0.1 : idx * 0.08),
             ease: "power3.out",
             clearProps: "transform,filter",
             scrollTrigger: {
-              trigger: isServicesOrGallery ? item : group,
-              start: "top 88%",
+              trigger: isMobile || isServicesOrGallery ? item : group,
+              start: isMobile ? "top 92%" : "top 88%",
               once: true
             }
           }
