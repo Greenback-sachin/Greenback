@@ -416,6 +416,39 @@ window.GREENBACK_DATA = {
       faqs: [
         { q: "Can you staff remote rotations in northern BC?", a: "Yes. We run set rotation schedules such as 14 days on, 7 off with built-in cover so shifts stay staffed." }
       ]
+    },
+    {
+      slug: "lawn-greenery-management",
+      num: "13",
+      title: "Lawn & Greenery Management",
+      shortDesc: "Commercial lawn mowing, edging, shrub trimming, weed control, and seasonal grounds upkeep for crisp curb appeal.",
+      image: "/assets/images/service-lawn-greenery.jpg",
+      imageAlt: "Uniformed Greenback groundskeepers mowing commercial lawns and trimming greenery",
+      eyebrow: "13 — LAWN & GREENERY MANAGEMENT",
+      sectionTitle: "Sharp Curb Appeal All Season Long.",
+      sectionDesc: "Scheduled mowing, edging, hedge trimming, flower-bed weeding, and seasonal leaf & grounds cleanups across British Columbia.",
+      bullets: [
+        "Commercial lawn mowing & crisp edging",
+        "Shrub, hedge & ornamental tree trimming",
+        "Garden-bed weeding & mulch refresh",
+        "Spring & fall seasonal grounds cleanups"
+      ],
+      ctaLabel: "Explore Lawn & Greenery",
+      heroSubtitle: "Reliable groundskeeping, mowing, shrub trimming, and greenery care for commercial properties, strata complexes, and industrial sites.",
+      includedIntro: "Scheduled grounds maintenance so your exterior entryways always look clean, safe, and welcoming.",
+      includedCards: [
+        { icon: "ri-scissors-cut-line", title: "Mowing & edging", desc: "Regular turf cutting, trimming around walkways and curbs, and clipping cleanup." },
+        { icon: "ri-plant-line", title: "Shrub & hedge care", desc: "Pruning ornamental shrubs, hedges, and entryway greenery for neat sightlines." },
+        { icon: "ri-leaf-line", title: "Weed & bed upkeep", desc: "Keeping landscaped beds, rock borders, and walkways clear of weeds." },
+        { icon: "ri-sun-line", title: "Seasonal cleanups", desc: "Spring turf prep, fall leaf clearing, and winter readiness." }
+      ],
+      fitCards: [
+        { title: "Commercial & retail plazas", desc: "Keep storefronts, parking islands, and walkways inviting for visitors." },
+        { title: "Strata & multi-unit properties", desc: "Consistent weekly grounds care bundled with exterior litter & building maintenance." }
+      ],
+      faqs: [
+        { q: "Can lawn & greenery care be bundled with janitorial or litter management?", a: "Yes. Most property managers bundle exterior groundskeeping, litter policing, and interior maintenance under one contract." }
+      ]
     }
   ],
 

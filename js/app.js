@@ -419,11 +419,11 @@
       '<section class="subpage-hero">' +
       '<div class="container">' +
       '<span class="eyebrow hero-anim">OUR SERVICES</span>' +
-      '<h1 class="subpage-title hero-anim">12 Services, One Contractor, One Point of Contact.</h1>' +
-      '<p class="section-subtitle hero-anim">Commercial, office, retail, residential, carpet care, pressure washing, strip &amp; wax, construction cleanup, and industrial sites.</p>' +
+      '<h1 class="subpage-title hero-anim">13 Services, One Contractor, One Point of Contact.</h1>' +
+      '<p class="section-subtitle hero-anim">Commercial, office, retail, residential, carpet care, pressure washing, strip &amp; wax, construction cleanup, industrial sites, and lawn &amp; greenery management.</p>' +
       '<div class="hero-ctas hero-anim" style="margin-top:28px">' +
       '<a href="/contact" data-route="/contact" class="btn btn-primary magnetic-btn">Request a Quote <i class="ri-arrow-right-line" aria-hidden="true"></i></a>' +
-      '<a href="#services-list" class="btn btn-outline" data-scroll-target="services-list">View All 12 Services</a>' +
+      '<a href="#services-list" class="btn btn-outline" data-scroll-target="services-list">View All 13 Services</a>' +
       "</div>" +
       "</div>" +
       "</section>" +
