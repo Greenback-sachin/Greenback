@@ -14,7 +14,7 @@ window.GREENBACK_DATA = {
     inquiryEmail: "admingreenback@gmail.com",
     addressLine1: "1717 3rd Avenue, Unit #114",
     addressLine2: "Prince George, BC V2L 3G7, Canada",
-    serviceArea: "all over Canada",
+    serviceArea: "British Columbia",
     founder: "Kathleen Mitchell"
   },
 
@@ -577,7 +577,7 @@ window.GREENBACK_DATA = {
     },
     {
       q: "What areas do you serve?",
-      a: "Prince George and northern BC, including remote industrial plants, camps, commercial offices and construction sites."
+      a: "Serving British Columbia, including Prince George, industrial plants, camps, commercial offices and construction sites."
     },
     {
       q: "How can we reach you directly?",

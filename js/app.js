@@ -96,22 +96,10 @@
       .join("");
 
     const provinces = [
-      "British Columbia",
-      "Alberta",
-      "Saskatchewan",
-      "Manitoba",
-      "Ontario",
-      "Quebec",
-      "New Brunswick",
-      "Nova Scotia",
-      "Prince Edward Island",
-      "Newfoundland and Labrador",
-      "Yukon",
-      "Northwest Territories",
-      "Nunavut"
+      "British Columbia"
     ]
       .map(function (p) {
-        return '<option value="' + esc(p) + '"' + (p === "British Columbia" ? " selected" : "") + ">" + esc(p) + "</option>";
+        return '<option value="' + esc(p) + '" selected>' + esc(p) + "</option>";
       })
       .join("");
 
@@ -590,8 +578,8 @@
       },
       {
         num: "03",
-        title: "Serving All Over Canada",
-        desc: "Headquartered in Prince George, BC, Greenback supports offices, retail plazas, residential properties, and industrial sites across Canada."
+        title: "Serving British Columbia",
+        desc: "Headquartered in Prince George, BC, Greenback supports offices, retail plazas, residential properties, and industrial sites across British Columbia."
       }
     ]
       .map(function (item) {
@@ -610,7 +598,7 @@
       '<div class="container">' +
       '<span class="eyebrow hero-anim">ABOUT GREENBACK BUILDING MANAGEMENT INC.</span>' +
       '<h1 class="subpage-title hero-anim">Built on Trust, Experience &amp; Accountability.</h1>' +
-      '<p class="section-subtitle hero-anim">Greenback Building Management Inc. is a Canadian building management, janitorial, and facility maintenance company headquartered in Prince George, BC &mdash; serving clients all over Canada.</p>' +
+      '<p class="section-subtitle hero-anim">Greenback Building Management Inc. is a British Columbia building management, janitorial, and facility maintenance company headquartered in Prince George, BC &mdash; serving clients across British Columbia.</p>' +
       "</div>" +
       "</section>" +
       '<section class="section section--white">' +
@@ -653,7 +641,7 @@
       '<div class="container">' +
       '<div class="cta-banner" data-reveal>' +
       "<h2>Partner With Greenback Building Management Inc.</h2>" +
-      "<p>Call " + esc(D.company.phone) + " or request a site walk-through online &mdash; serving all over Canada.</p>" +
+      "<p>Call " + esc(D.company.phone) + " or request a site walk-through online &mdash; serving British Columbia.</p>" +
       '<div class="cta-banner__actions">' +
       '<a href="/services" data-route="/services" class="btn btn-primary magnetic-btn">Explore Services <i class="ri-arrow-right-line" aria-hidden="true"></i></a>' +
       '<a href="/contact" data-route="/contact" class="btn btn-outline">Contact Us</a>' +
