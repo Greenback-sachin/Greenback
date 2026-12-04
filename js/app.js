@@ -343,22 +343,22 @@
       '<p class="section-subtitle">Drag each slider across our core cleaning environments — from common areas and construction handovers to industrial sites and exterior entrances.</p>' +
       "</div>" +
       '<div class="ba-grid">' +
-      D.beforeAfterItems.map(function (item) {
+      (D.beforeAfterItems || []).map(function (item) {
         return '<article class="ba-card" data-reveal>' +
-          '<div class="ba-slider" data-ba-slider="' + escapeHtml(item.id) + '">' +
-          '<div class="ba-layer ba-layer--after"><img src="' + item.afterImg + '" alt="' + escapeHtml(item.afterAlt) + '" width="1280" height="720" loading="lazy"></div>' +
-          '<div class="ba-layer ba-layer--before"><img src="' + item.beforeImg + '" alt="' + escapeHtml(item.beforeAlt) + '" width="1280" height="720" loading="lazy"></div>' +
+          '<div class="ba-slider" data-ba-slider="' + esc(item.id) + '">' +
+          '<div class="ba-layer ba-layer--after"><img src="' + item.afterImg + '" alt="' + esc(item.afterAlt) + '" width="1280" height="720" loading="lazy"></div>' +
+          '<div class="ba-layer ba-layer--before"><img src="' + item.beforeImg + '" alt="' + esc(item.beforeAlt) + '" width="1280" height="720" loading="lazy"></div>' +
           '<span class="ba-tag ba-tag--before">BEFORE</span>' +
           '<span class="ba-tag ba-tag--after">AFTER</span>' +
           '<div class="ba-divider" aria-hidden="true"></div>' +
-          '<button type="button" class="ba-handle" role="slider" aria-label="Before and after comparison for ' + escapeHtml(item.title) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">' +
+          '<button type="button" class="ba-handle" role="slider" aria-label="Before and after comparison for ' + esc(item.title) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">' +
           '<i class="ri-arrow-left-s-line" aria-hidden="true"></i><i class="ri-arrow-right-s-line" aria-hidden="true"></i>' +
           "</button>" +
           "</div>" +
           '<div class="ba-card__body">' +
-          '<span class="ba-card__eyebrow">' + escapeHtml(item.eyebrow) + "</span>" +
-          '<h3 class="ba-card__title">' + escapeHtml(item.title) + "</h3>" +
-          '<p class="ba-card__desc">' + escapeHtml(item.desc) + "</p>" +
+          '<span class="ba-card__eyebrow">' + esc(item.eyebrow) + "</span>" +
+          '<h3 class="ba-card__title">' + esc(item.title) + "</h3>" +
+          '<p class="ba-card__desc">' + esc(item.desc) + "</p>" +
           "</div>" +
           "</article>";
       }).join("") +
