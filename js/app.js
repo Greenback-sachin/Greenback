@@ -577,7 +577,23 @@
   function renderAboutPage() {
     document.title = "About Us | Greenback Building Management Inc.";
 
-    const approach = D.aboutData.approach
+    const greenbackOverview = [
+      {
+        num: "01",
+        title: "About Greenback",
+        desc: "Greenback Building Management Inc. delivers commercial cleaning, building maintenance, construction cleanup, and facility management under one accountable roof."
+      },
+      {
+        num: "02",
+        title: "The Greenback Standard",
+        desc: "Every Greenback crew is trained, supervised, and supported with regular site inspections, clear scopes of work, and one direct point of contact."
+      },
+      {
+        num: "03",
+        title: "Serving All Over Canada",
+        desc: "Headquartered in Prince George, BC, Greenback supports offices, retail plazas, residential properties, and industrial sites across Canada."
+      }
+    ]
       .map(function (item) {
         return (
           '<article class="step-card anim-item">' +
@@ -589,30 +605,18 @@
       })
       .join("");
 
-    const philosophy = D.aboutData.philosophy
-      .map(function (p) {
-        return (
-          '<div class="pillar-card anim-item">' +
-          '<div class="icon-circle"><i class="' + esc(p.icon) + '" aria-hidden="true"></i></div>' +
-          '<h3 class="pillar-title">' + esc(p.title) + "</h3>" +
-          '<p class="pillar-desc">' + esc(p.desc) + "</p>" +
-          "</div>"
-        );
-      })
-      .join("");
-
     return (
       '<section class="subpage-hero">' +
       '<div class="container">' +
-      '<span class="eyebrow hero-anim">ABOUT GREENBACK</span>' +
-      '<h1 class="subpage-title hero-anim">A Prince George Company Built Around Reliable Crews.</h1>' +
-      '<p class="section-subtitle hero-anim">To keep commercial and industrial buildings clean, safe and well run, with supervised crews that show up, follow the rules and report back.</p>' +
+      '<span class="eyebrow hero-anim">ABOUT GREENBACK BUILDING MANAGEMENT INC.</span>' +
+      '<h1 class="subpage-title hero-anim">Built on Trust, Experience &amp; Accountability.</h1>' +
+      '<p class="section-subtitle hero-anim">Greenback Building Management Inc. is a Canadian building management, janitorial, and facility maintenance company headquartered in Prince George, BC &mdash; serving clients all over Canada.</p>' +
       "</div>" +
       "</section>" +
       '<section class="section section--white">' +
       '<div class="container">' +
-      '<div data-reveal><span class="eyebrow">WHAT WE STAND FOR</span><h2 class="section-title">Show Up. Stay Safe. Tell the Truth.</h2></div>' +
-      '<div class="cards-3 anim-group">' + approach + "</div>" +
+      '<div data-reveal><span class="eyebrow">WHO GREENBACK IS</span><h2 class="section-title">Greenback Building Management Inc.</h2></div>' +
+      '<div class="cards-3 anim-group">' + greenbackOverview + "</div>" +
       "</div>" +
       "</section>" +
       '<section class="section section--subtle">' +
@@ -647,15 +651,9 @@
       "</section>" +
       '<section class="section section--white">' +
       '<div class="container">' +
-      '<div data-reveal><span class="eyebrow">SAFETY &amp; COMPLIANCE</span><h2 class="section-title">Built for Controlled &amp; Commercial Sites.</h2></div>' +
-      '<div class="pillars-grid anim-group" style="margin-top:40px">' + philosophy + "</div>" +
-      "</div>" +
-      "</section>" +
-      '<section class="section section--subtle">' +
-      '<div class="container">' +
       '<div class="cta-banner" data-reveal>' +
-      "<h2>One Point of Contact for Every Building.</h2>" +
-      "<p>Call " + esc(D.company.phone) + " or request a site walk-through online.</p>" +
+      "<h2>Partner With Greenback Building Management Inc.</h2>" +
+      "<p>Call " + esc(D.company.phone) + " or request a site walk-through online &mdash; serving all over Canada.</p>" +
       '<div class="cta-banner__actions">' +
       '<a href="/services" data-route="/services" class="btn btn-primary magnetic-btn">Explore Services <i class="ri-arrow-right-line" aria-hidden="true"></i></a>' +
       '<a href="/contact" data-route="/contact" class="btn btn-outline">Contact Us</a>' +
