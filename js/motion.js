@@ -88,6 +88,21 @@
     const tickerBtn = document.getElementById("hero-ticker-btn");
 
     if (video) {
+      const mobileMq = window.matchMedia("(max-width: 767px)");
+      const syncHeroVideoSrc = function () {
+        const desiredSrc = mobileMq.matches ? "/assets/media/hero-bg-mobile.mp4" : "/assets/media/hero-bg.mp4";
+        const sourceEl = video.querySelector("source");
+        if (sourceEl && sourceEl.getAttribute("src") !== desiredSrc) {
+          sourceEl.setAttribute("src", desiredSrc);
+          video.load();
+          const p = video.play();
+          if (p && typeof p.catch === "function") p.catch(function () {});
+        }
+      };
+      if (mobileMq.addEventListener) {
+        mobileMq.addEventListener("change", syncHeroVideoSrc);
+      }
+
       const markReady = function () {
         video.classList.add("is-ready");
       };

@@ -222,7 +222,7 @@
       '<div class="hero-card">' +
       '<div class="hero-media">' +
       '<video class="hero-media__video" id="hero-video" autoplay muted loop playsinline preload="auto" poster="/assets/images/hero-poster.jpg" aria-hidden="true">' +
-      '<source src="/assets/media/hero-bg.mp4" type="video/mp4">' +
+      '<source src="' + (window.innerWidth < 768 ? "/assets/media/hero-bg-mobile.mp4" : "/assets/media/hero-bg.mp4") + '" type="video/mp4">' +
       "</video>" +
       "</div>" +
       '<div class="hero-scrim" id="hero-scrim" aria-hidden="true"></div>' +
