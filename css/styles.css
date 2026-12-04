@@ -2370,13 +2370,14 @@ textarea.form-control {
   justify-content: center;
   gap: 6px;
   min-height: 44px;
-  padding: 0 14px;
+  padding: 0 12px;
   border-radius: 9999px;
   border: 1px solid var(--bg-300);
   background: var(--bg-50);
   color: var(--fg-950);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 500;
+  white-space: nowrap;
 }
 
 .mobile-action-bar__item--wa {

@@ -287,12 +287,12 @@
       "</div>" +
       '<div class="stat-item anim-item">' +
       '<span class="stat-item__icon"><i class="ri-team-line" aria-hidden="true"></i></span>' +
-      '<div class="stat-item__num"><span class="stat-count" data-target="150">150</span><span>+</span></div>' +
-      '<div class="stat-item__label">Number of Employees</div>' +
+      '<div class="stat-item__num"><span class="stat-count" data-target="50">50</span><span>+</span></div>' +
+      '<div class="stat-item__label">Employees</div>' +
       "</div>" +
       '<div class="stat-item anim-item">' +
       '<span class="stat-item__icon"><i class="ri-emotion-happy-line" aria-hidden="true"></i></span>' +
-      '<div class="stat-item__num"><span class="stat-count" data-target="250">250</span><span>+</span></div>' +
+      '<div class="stat-item__num"><span class="stat-count" data-target="30">30</span><span>+</span></div>' +
       '<div class="stat-item__label">Happy Clients</div>' +
       "</div>" +
       '<div class="stat-item anim-item">' +
