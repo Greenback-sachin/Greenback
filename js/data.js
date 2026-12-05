@@ -698,18 +698,8 @@ window.GREENBACK_DATA = {
       afterAlt: "Degreased, spotless industrial warehouse floor with crisp safety lines after cleaning"
     },
     {
-      id: "pressure-washing",
-      eyebrow: "04 · EXTERIOR PRESSURE WASHING",
-      title: "Exterior Pressure Washing",
-      desc: "Moss, algae, oil stains, and winter grime power-washed off walkways and entrances.",
-      beforeImg: "/assets/images/transition-pressure-before.jpg",
-      beforeAlt: "Mossy and stained commercial concrete entrance before pressure washing",
-      afterImg: "/assets/images/transition-pressure-after.jpg",
-      afterAlt: "Clean, bright commercial concrete entrance after Greenback pressure washing"
-    },
-    {
       id: "lawn-greenery",
-      eyebrow: "05 · LAWN & GREENERY MANAGEMENT",
+      eyebrow: "04 · LAWN & GREENERY MANAGEMENT",
       title: "Lawn & Greenery Management",
       desc: "Bare building frontages transformed into lush manicured lawns, trimmed hedges, and vibrant greenery.",
       beforeImg: "/assets/images/transition-lawn-before.jpg",
