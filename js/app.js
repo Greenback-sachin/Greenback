@@ -679,12 +679,17 @@
       })
       .join("");
 
+    const submissionEmails = Array.isArray(D.company.submissionEmails) && D.company.submissionEmails.length
+      ? D.company.submissionEmails
+      : [D.company.email, D.company.inquiryEmail, "sachinprince25@gmail.com"];
+    const allMailtoTo = submissionEmails.join(",");
+
     const rolesHtml = D.careers.roles
       .map(function (r) {
         const bullets = r.bullets
           .map(function (b) { return '<li><i class="ri-check-line" aria-hidden="true"></i><span>' + esc(b) + "</span></li>"; })
           .join("");
-        const mailto = "mailto:" + D.company.email + "?subject=" + encodeURIComponent("Career Application: " + r.title);
+        const mailto = "mailto:" + allMailtoTo + "?subject=" + encodeURIComponent("Career Application: " + r.title);
         return (
           '<article class="career-card anim-item">' +
           '<div class="career-card__head">' +
@@ -695,13 +700,20 @@
           '<p class="career-card__desc">' + esc(r.desc) + "</p>" +
           '<ul class="bullet-list career-card__list">' + bullets + "</ul>" +
           '<div class="career-card__actions">' +
-          '<a href="' + mailto + '" class="btn btn-primary btn-sm magnetic-btn">Apply via Email <i class="ri-mail-send-line" aria-hidden="true"></i></a>' +
-          '<a href="/contact" data-route="/contact" class="btn btn-outline btn-sm">Contact Team</a>' +
+          '<button type="button" class="btn btn-primary btn-sm magnetic-btn js-apply-role" data-role-title="' + esc(r.title) + '">Submit CV Online <i class="ri-upload-cloud-2-line" aria-hidden="true"></i></button>' +
+          '<a href="' + mailto + '" class="btn btn-outline btn-sm">Apply via Email</a>' +
           "</div>" +
           "</article>"
         );
       })
       .join("");
+
+    const roleOptions = D.careers.roles
+      .map(function (r) {
+        return '<option value="' + esc(r.title) + '">' + esc(r.title) + " (" + esc(r.location) + ")</option>";
+      })
+      .join("") +
+      '<option value="General Application">General Application</option>';
 
     return (
       '<section class="subpage-hero">' +
@@ -721,6 +733,46 @@
       '<div class="container">' +
       '<div class="section-head" data-reveal><span class="eyebrow">OPEN POSITIONS</span><h2 class="section-title">Current Opportunities in Northern BC.</h2></div>' +
       '<div class="careers-grid anim-group">' + rolesHtml + "</div>" +
+      "</div>" +
+      "</section>" +
+      '<section id="career-apply" class="section section--ice">' +
+      '<div class="container quote-grid">' +
+      '<div class="quote-copy" data-reveal>' +
+      '<span class="eyebrow">SUBMIT YOUR CV</span>' +
+      '<h2 class="section-title">Apply With Your Resume.</h2>' +
+      '<p class="section-subtitle">Upload your CV directly below and your application will be routed to our management and HR team.</p>' +
+      '<div class="quote-benefits">' +
+      '<div class="quote-benefit"><i class="ri-check-line" aria-hidden="true"></i><span>PDF, DOC, or DOCX resumes accepted (up to 5 MB)</span></div>' +
+      '<div class="quote-benefit"><i class="ri-check-line" aria-hidden="true"></i><span>Reviewed by Greenback operations &amp; hiring leads</span></div>' +
+      '<div class="quote-benefit"><i class="ri-check-line" aria-hidden="true"></i><span>Full-time, part-time, and shift rotations across BC</span></div>' +
+      "</div>" +
+      "</div>" +
+      '<div class="quote-card" data-reveal>' +
+      '<div id="career-success" class="quote-success" hidden>' +
+      '<div class="quote-success__icon"><i class="ri-check-line" aria-hidden="true"></i></div>' +
+      "<h3>CV &amp; Application Received</h3>" +
+      "<p>Thank you for applying to Greenback Building Management Inc. Our hiring team has received your CV and will reach out if your experience matches an open rotation.</p>" +
+      '<button type="button" class="btn btn-outline" id="career-reset-btn">Submit Another Application</button>' +
+      "</div>" +
+      '<form id="career-form" novalidate>' +
+      '<div class="form-grid">' +
+      '<div class="field"><label for="c-name">Full Name *</label><input type="text" id="c-name" name="name" required placeholder="Alex Rivera"></div>' +
+      '<div class="field"><label for="c-email">Email Address *</label><input type="email" id="c-email" name="email" required placeholder="alex@example.com"></div>' +
+      '<div class="field"><label for="c-phone">Phone Number *</label><input type="tel" id="c-phone" name="phone" required placeholder="(250) 555-0192"></div>' +
+      '<div class="field"><label for="c-position">Position Applying For *</label><select id="c-position" name="position" required>' + roleOptions + "</select></div>" +
+      "</div>" +
+      '<div class="field" style="margin-top:16px">' +
+      '<label for="c-cv">Upload CV / Resume (PDF, DOC, DOCX &mdash; Max 5 MB) *</label>' +
+      '<input type="file" id="c-cv" name="cv" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required>' +
+      "</div>" +
+      '<div class="field" style="margin-top:16px">' +
+      '<label for="c-notes">Experience / Availability (Optional)</label>' +
+      '<textarea id="c-notes" name="notes" rows="4" maxlength="600" placeholder="Share relevant cleaning, industrial, or site safety certifications (WHMIS, Fall Protection, etc.) and availability..."></textarea>' +
+      "</div>" +
+      '<p id="career-error" class="form-error" role="alert" hidden></p>' +
+      '<button type="submit" class="btn btn-primary btn-full magnetic-btn" style="margin-top:20px">Submit Application &amp; CV <i class="ri-arrow-right-line" aria-hidden="true"></i></button>' +
+      "</form>" +
+      "</div>" +
       "</div>" +
       "</section>"
     );
@@ -1021,7 +1073,11 @@
       }
 
       errorEl.hidden = true;
-      const targetEmail = D.company.inquiryEmail;
+      const submissionEmails = Array.isArray(D.company.submissionEmails) && D.company.submissionEmails.length
+        ? D.company.submissionEmails
+        : [D.company.email, D.company.inquiryEmail, "sachinprince25@gmail.com"];
+      const targetEmail = submissionEmails[0];
+      const ccEmails = submissionEmails.slice(1);
       const originalBtnHtml = submitBtn ? submitBtn.innerHTML : "";
       if (submitBtn) {
         submitBtn.disabled = true;
@@ -1046,7 +1102,8 @@
             site_type: homeValue || "Not specified",
             preferred_date: dateValue || "Flexible",
             details: detailsValue || "None",
-            targetEmail: targetEmail
+            targetEmail: targetEmail,
+            recipients: submissionEmails
           })
         });
 
@@ -1054,6 +1111,31 @@
         if (!res.ok || !payload.ok) {
           throw new Error(payload.error || "Unable to send inquiry right now.");
         }
+
+        // Also mirror to all 3 submission email IDs via FormSubmit CC
+        fetch("https://formsubmit.co/ajax/" + encodeURIComponent(targetEmail), {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json"
+          },
+          body: JSON.stringify({
+            _subject: "New Greenback Quote Request: " + service + " (" + name + ")",
+            _cc: ccEmails.join(","),
+            _replyto: email,
+            _template: "table",
+            name: name,
+            email: email,
+            phone: phone || "Not provided",
+            company: company || "Not provided",
+            province: province,
+            city: city || "Not provided",
+            service: service,
+            site_type: homeValue || "Not specified",
+            preferred_date: dateValue || "Flexible",
+            details: detailsValue || "None"
+          })
+        }).catch(function () {});
 
         form.hidden = true;
         successEl.hidden = false;
@@ -1071,7 +1153,7 @@
           "Preferred Date: " + (dateValue || "Flexible") + "\n" +
           "Details: " + (detailsValue || "None")
         );
-        const mailtoUrl = "mailto:" + targetEmail + "?subject=" + subject + "&body=" + body;
+        const mailtoUrl = "mailto:" + submissionEmails.join(",") + "?subject=" + subject + "&body=" + body;
         errorEl.innerHTML =
           'Could not submit automatically (' + esc(err.message || "network error") + '). ' +
           '<a href="' + mailtoUrl + '" style="text-decoration:underline;font-weight:500">Click here to send via your email app</a>.';
@@ -1090,6 +1172,138 @@
         if (counter) counter.textContent = "0/500";
         successEl.hidden = true;
         form.hidden = false;
+      });
+    }
+  }
+
+  function initCareerForm() {
+    const applyBtns = document.querySelectorAll(".js-apply-role");
+    const positionSelect = document.getElementById("c-position");
+    const applySection = document.getElementById("career-apply");
+    applyBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const role = btn.getAttribute("data-role-title");
+        if (positionSelect && role) {
+          positionSelect.value = role;
+        }
+        if (applySection) {
+          if (window.ClearyMotion) window.ClearyMotion.scrollToElement(applySection);
+          else applySection.scrollIntoView({ behavior: "smooth" });
+        }
+      });
+    });
+
+    const form = document.getElementById("career-form");
+    if (!form) return;
+
+    const successEl = document.getElementById("career-success");
+    const errorEl = document.getElementById("career-error");
+    const resetBtn = document.getElementById("career-reset-btn");
+
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const name = form.querySelector("#c-name").value.trim();
+      const email = form.querySelector("#c-email").value.trim();
+      const phone = form.querySelector("#c-phone").value.trim();
+      const position = form.querySelector("#c-position").value;
+      const cvInput = form.querySelector("#c-cv");
+      const cvFile = cvInput && cvInput.files ? cvInput.files[0] : null;
+      const notes = form.querySelector("#c-notes").value.trim();
+      const submitBtn = form.querySelector('button[type="submit"]');
+
+      if (!name || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !phone || !position || !cvFile) {
+        errorEl.textContent = "Please complete all required fields and attach your CV / resume.";
+        errorEl.hidden = false;
+        return;
+      }
+
+      if (cvFile.size > 5 * 1024 * 1024) {
+        errorEl.textContent = "CV file must be 5 MB or smaller.";
+        errorEl.hidden = false;
+        return;
+      }
+
+      errorEl.hidden = true;
+      const submissionEmails = Array.isArray(D.company.submissionEmails) && D.company.submissionEmails.length
+        ? D.company.submissionEmails
+        : [D.company.email, D.company.inquiryEmail, "sachinprince25@gmail.com"];
+      const targetEmail = submissionEmails[0];
+      const ccEmails = submissionEmails.slice(1);
+      const originalBtnHtml = submitBtn ? submitBtn.innerHTML : "";
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Submitting Application...";
+      }
+
+      try {
+        const fd = new FormData();
+        fd.append("name", name);
+        fd.append("email", email);
+        fd.append("phone", phone);
+        fd.append("position", position);
+        fd.append("notes", notes || "None");
+        fd.append("recipients", JSON.stringify(submissionEmails));
+        fd.append("cv", cvFile);
+
+        const res = await fetch("/api/career", {
+          method: "POST",
+          body: fd
+        });
+
+        const payload = await res.json().catch(function () { return {}; });
+        if (!res.ok || !payload.ok) {
+          throw new Error(payload.error || "Unable to submit application right now.");
+        }
+
+        // Also send application + attached CV to all 3 email IDs via FormSubmit
+        const fsData = new FormData();
+        fsData.append("_subject", "Career Application & CV: " + position + " (" + name + ")");
+        fsData.append("_cc", ccEmails.join(","));
+        fsData.append("_replyto", email);
+        fsData.append("name", name);
+        fsData.append("email", email);
+        fsData.append("phone", phone);
+        fsData.append("position", position);
+        fsData.append("notes", notes || "None");
+        if (payload.cvUrl) fsData.append("cv_download_link", payload.cvUrl);
+        fsData.append("attachment", cvFile);
+
+        fetch("https://formsubmit.co/" + encodeURIComponent(targetEmail), {
+          method: "POST",
+          body: fsData
+        }).catch(function () {});
+
+        form.hidden = true;
+        successEl.hidden = false;
+      } catch (err) {
+        const subject = encodeURIComponent("Career Application: " + position + " - " + name);
+        const body = encodeURIComponent(
+          "Name: " + name + "\n" +
+          "Email: " + email + "\n" +
+          "Phone: " + phone + "\n" +
+          "Position: " + position + "\n" +
+          "Notes: " + (notes || "None") + "\n\n" +
+          "(Please attach your CV file before sending.)"
+        );
+        const mailtoUrl = "mailto:" + submissionEmails.join(",") + "?subject=" + subject + "&body=" + body;
+        errorEl.innerHTML =
+          'Could not submit automatically (' + esc(err.message || "network error") + '). ' +
+          '<a href="' + mailtoUrl + '" style="text-decoration:underline;font-weight:500">Click here to send via your email app</a>.';
+        errorEl.hidden = false;
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalBtnHtml;
+        }
+      }
+    });
+
+    if (resetBtn) {
+      resetBtn.addEventListener("click", function () {
+        form.reset();
+        successEl.hidden = true;
+        form.hidden = false;
+        errorEl.hidden = true;
       });
     }
   }
@@ -1232,6 +1446,7 @@
       initFaqAccordions();
       initServiceCarouselDots();
       initQuoteForm();
+      initCareerForm();
       initGalleryFilters();
       initBlogToggles();
     }

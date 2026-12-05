@@ -257,6 +257,11 @@ export default {
       if (!name || !email || !service) {
         return jsonResponse({ ok: false, error: "Missing required fields." }, 400);
       }
+      const allRecipients = [
+        "greenbackbuildingmanagement@outlook.com",
+        "admingreenback@gmail.com",
+        "sachinprince25@gmail.com"
+      ];
       const entry = {
         id: crypto.randomUUID(),
         createdAt: new Date().toISOString(),
@@ -270,7 +275,8 @@ export default {
         site_type: String(body.site_type || "Not specified"),
         preferred_date: String(body.preferred_date || "Flexible"),
         details: String(body.details || "None"),
-        recipient: "admingreenback@gmail.com"
+        recipient: allRecipients.join(", "),
+        recipients: allRecipients
       };
       let existing = [];
       const raw = await env.GREENBACK_CONTENT.get("quotes");
@@ -284,8 +290,9 @@ export default {
       if (existing.length > 200) existing = existing.slice(0, 200);
       await env.GREENBACK_CONTENT.put("quotes", JSON.stringify(existing));
 
-      // Forward to admingreenback@gmail.com via Web3Forms if configured
-      if (env.WEB3FORMS_ACCESS_KEY) {
+      // Forward via Web3Forms if configured
+      const w3Keys = [env.WEB3FORMS_ACCESS_KEY, env.WEB3FORMS_KEY_OUTLOOK, env.WEB3FORMS_KEY_SACHIN].filter(Boolean);
+      for (const accessKey of w3Keys) {
         try {
           await fetch("https://api.web3forms.com/submit", {
             method: "POST",
@@ -294,7 +301,7 @@ export default {
               Accept: "application/json"
             },
             body: JSON.stringify({
-              access_key: env.WEB3FORMS_ACCESS_KEY,
+              access_key: accessKey,
               subject: `New Greenback Quote Request: ${service} (${name})`,
               from_name: "Greenback Website",
               replyto: email,
@@ -315,7 +322,120 @@ export default {
         }
       }
 
-      return jsonResponse({ ok: true, id: entry.id });
+      return jsonResponse({ ok: true, id: entry.id, recipients: allRecipients });
+    }
+
+    // 7b-2. Public Career & CV submission (stores CV in KV + forwards link)
+    if (pathname === "/api/career" && request.method === "POST") {
+      if (!env.GREENBACK_CONTENT) {
+        return jsonResponse({ ok: false, error: "GREENBACK_CONTENT KV binding is missing." }, 500);
+      }
+      let formData;
+      try {
+        formData = await request.formData();
+      } catch (_) {
+        return jsonResponse({ ok: false, error: "Invalid multipart form payload." }, 400);
+      }
+      const name = String(formData.get("name") || "").trim();
+      const email = String(formData.get("email") || "").trim();
+      const phone = String(formData.get("phone") || "").trim();
+      const position = String(formData.get("position") || "").trim();
+      const notes = String(formData.get("notes") || "None").trim();
+      const cvFile = formData.get("cv");
+
+      if (!name || !email || !phone || !position || !cvFile || typeof cvFile === "string") {
+        return jsonResponse({ ok: false, error: "Missing required application fields or CV file." }, 400);
+      }
+      if (cvFile.size > 5 * 1024 * 1024) {
+        return jsonResponse({ ok: false, error: "CV file must be 5 MB or smaller." }, 400);
+      }
+
+      const id = crypto.randomUUID();
+      const safeName = (cvFile.name || "resume.pdf").replace(/[^a-zA-Z0-9._-]/g, "_");
+      const contentType = cvFile.type || "application/octet-stream";
+      const bytes = await cvFile.arrayBuffer();
+      await env.GREENBACK_CONTENT.put(`cv:${id}`, bytes, {
+        metadata: { filename: safeName, contentType }
+      });
+
+      const origin = url.origin || "https://www.greenbackmanagement.ca";
+      const cvUrl = `${origin}/api/cv/${id}`;
+      const allRecipients = [
+        "greenbackbuildingmanagement@outlook.com",
+        "admingreenback@gmail.com",
+        "sachinprince25@gmail.com"
+      ];
+      const entry = {
+        id,
+        createdAt: new Date().toISOString(),
+        name,
+        email,
+        phone,
+        position,
+        notes,
+        cvFilename: safeName,
+        cvUrl,
+        recipients: allRecipients
+      };
+
+      let existing = [];
+      const raw = await env.GREENBACK_CONTENT.get("careers");
+      if (raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) existing = parsed;
+        } catch (_) {}
+      }
+      existing.unshift(entry);
+      if (existing.length > 200) existing = existing.slice(0, 200);
+      await env.GREENBACK_CONTENT.put("careers", JSON.stringify(existing));
+
+      const w3Keys = [env.WEB3FORMS_ACCESS_KEY, env.WEB3FORMS_KEY_OUTLOOK, env.WEB3FORMS_KEY_SACHIN].filter(Boolean);
+      for (const accessKey of w3Keys) {
+        try {
+          await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json"
+            },
+            body: JSON.stringify({
+              access_key: accessKey,
+              subject: `New Career Application & CV: ${position} (${name})`,
+              from_name: "Greenback Careers",
+              replyto: email,
+              name,
+              email,
+              phone,
+              position,
+              cv_filename: safeName,
+              cv_download_url: cvUrl,
+              message: notes
+            })
+          });
+        } catch (_) {}
+      }
+
+      return jsonResponse({ ok: true, id, cvUrl, recipients: allRecipients });
+    }
+
+    // 7b-3. Download uploaded CV from KV
+    if (pathname.startsWith("/api/cv/") && request.method === "GET") {
+      if (!env.GREENBACK_CONTENT) {
+        return new Response("KV missing", { status: 500 });
+      }
+      const id = pathname.replace("/api/cv/", "").trim();
+      if (!id) return new Response("Not found", { status: 404 });
+      const { value, metadata } = await env.GREENBACK_CONTENT.getWithMetadata(`cv:${id}`, { type: "arrayBuffer" });
+      if (!value) return new Response("CV not found", { status: 404 });
+      const filename = metadata?.filename || "resume.pdf";
+      return new Response(value, {
+        headers: {
+          "Content-Type": metadata?.contentType || "application/octet-stream",
+          "Content-Disposition": `attachment; filename="${filename}"`,
+          "Cache-Control": "private, max-age=3600"
+        }
+      });
     }
 
     // 7c. Protected quotes list / delete for Admin Portal

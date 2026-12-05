@@ -12,6 +12,11 @@ window.GREENBACK_DATA = {
     whatsappUrl: "https://wa.me/12502043721?text=Hi%20Greenback%20Building%20Management%20Inc.%2C%20I%20would%20like%20to%20inquire%20about%20a%20quote%20for%20your%20services.",
     email: "greenbackbuildingmanagement@outlook.com",
     inquiryEmail: "admingreenback@gmail.com",
+    submissionEmails: [
+      "greenbackbuildingmanagement@outlook.com",
+      "admingreenback@gmail.com",
+      "sachinprince25@gmail.com"
+    ],
     addressLine1: "1717 3rd Avenue, Unit #114",
     addressLine2: "Prince George, BC V2L 3G7, Canada",
     serviceArea: "British Columbia",
