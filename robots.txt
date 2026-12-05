@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /admin
+Disallow: /api/
 
-Sitemap: https://greenback-building.srivardhanneela.workers.dev/sitemap.xml
+Sitemap: https://www.greenbackmanagement.ca/sitemap.xml

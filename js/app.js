@@ -1325,31 +1325,42 @@
   }
 
   function updateSeoHead(route) {
-    const origin = window.location.origin || "https://greenback-building.srivardhanneela.workers.dev";
+    const origin = "https://www.greenbackmanagement.ca";
+    const canonicalUrl = origin + (route === "/" ? "/" : route);
     const canonical = document.getElementById("canonical-link");
     if (canonical) {
-      canonical.setAttribute("href", origin + (route === "/" ? "/" : route));
+      canonical.setAttribute("href", canonicalUrl);
     }
     const descMap = {
-      "/": "Supervised crews. Safe sites. One point of contact. Commercial janitorial services, building maintenance, facility management, and construction cleaning in Prince George & northern BC.",
-      "/services": "Six services, one contractor, one point of contact: janitorial services, building maintenance, facility management, pre- and post-construction cleaning, and industrial sites.",
-      "/industries": "Serving commercial offices, industrial plants and camps, data centres, property management portfolios, and public buildings in Prince George & northern BC.",
-      "/about": "A Prince George company built around reliable, supervised crews for commercial and industrial buildings across northern BC.",
-      "/careers": "Join Greenback Building Management Inc. Explore commercial, industrial, and construction cleaning careers in Prince George & northern BC.",
-      "/gallery": "View Greenback Building Management Inc. crews, facility maintenance, construction cleaning, and before-and-after site transformations.",
-      "/blogs": "Facility management, winter maintenance, data center cleaning, and construction cleanup insights for northern BC.",
-      "/contact": "Contact Greenback Building Management Inc. at (250) 204-3721 or request a site walk-through and written quote."
+      "/": "Greenback Building Management Inc. — Supervised crews, safe sites, and one point of contact for commercial cleaning, facility maintenance, construction cleanup, industrial sites, and lawn & greenery management across Prince George & British Columbia.",
+      "/services": "13 services, one contractor, one point of contact: commercial cleaning, facility maintenance, office & retail cleaning, carpet care, pressure washing, strip & wax, construction cleanup, industrial sites, and lawn & greenery management in BC.",
+      "/industries": "Serving commercial offices, industrial plants and camps, data centres, property management portfolios, and public buildings in Prince George & British Columbia.",
+      "/about": "Founded by Kathleen Mitchell in Prince George, BC — Greenback Building Management Inc. delivers supervised, safety-first commercial cleaning and facility maintenance across British Columbia.",
+      "/careers": "Join Greenback Building Management Inc. Submit your CV online for commercial, industrial, and construction cleaning careers in Prince George & British Columbia.",
+      "/gallery": "View Greenback Building Management Inc. crews, facility maintenance, construction cleaning, and before-and-after site transformations across BC.",
+      "/blogs": "Facility management, winter maintenance, data center cleaning, and construction cleanup insights for British Columbia.",
+      "/contact": "Contact Greenback Building Management Inc. at (250) 204-3721 or request a site walk-through and written quote anywhere in British Columbia."
     };
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) {
-      let text = descMap[route];
-      if (!text && route.startsWith("/services/")) {
-        const slug = route.replace("/services/", "");
-        const svc = D.services.find(function (s) { return s.slug === slug; });
-        if (svc) text = svc.shortDesc;
-      }
-      if (text) metaDesc.setAttribute("content", text);
+    let text = descMap[route];
+    if (!text && route.startsWith("/services/")) {
+      const slug = route.replace("/services/", "");
+      const svc = D.services.find(function (s) { return s.slug === slug; });
+      if (svc) text = svc.shortDesc;
     }
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc && text) {
+      metaDesc.setAttribute("content", text);
+    }
+    const ogUrl = document.querySelector('meta[property="og:url"]');
+    if (ogUrl) ogUrl.setAttribute("content", canonicalUrl);
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute("content", document.title);
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc && text) ogDesc.setAttribute("content", text);
+    const twTitle = document.querySelector('meta[name="twitter:title"]');
+    if (twTitle) twTitle.setAttribute("content", document.title);
+    const twDesc = document.querySelector('meta[name="twitter:description"]');
+    if (twDesc && text) twDesc.setAttribute("content", text);
   }
 
   function updateNavActiveState(route) {
