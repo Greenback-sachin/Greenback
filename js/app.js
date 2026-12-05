@@ -1112,30 +1112,32 @@
           throw new Error(payload.error || "Unable to send inquiry right now.");
         }
 
-        // Also mirror to all 3 submission email IDs via FormSubmit CC
-        fetch("https://formsubmit.co/ajax/" + encodeURIComponent(targetEmail), {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json"
-          },
-          body: JSON.stringify({
-            _subject: "New Greenback Quote Request: " + service + " (" + name + ")",
-            _cc: ccEmails.join(","),
-            _replyto: email,
-            _template: "table",
-            name: name,
-            email: email,
-            phone: phone || "Not provided",
-            company: company || "Not provided",
-            province: province,
-            city: city || "Not provided",
-            service: service,
-            site_type: homeValue || "Not specified",
-            preferred_date: dateValue || "Flexible",
-            details: detailsValue || "None"
-          })
-        }).catch(function () {});
+        // Mirror to FormSubmit only if Worker did not already send via Resend
+        if (payload.emailProvider !== "resend") {
+          fetch("https://formsubmit.co/ajax/" + encodeURIComponent(targetEmail), {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json"
+            },
+            body: JSON.stringify({
+              _subject: "New Greenback Quote Request: " + service + " (" + name + ")",
+              _cc: ccEmails.join(","),
+              _replyto: email,
+              _template: "table",
+              name: name,
+              email: email,
+              phone: phone || "Not provided",
+              company: company || "Not provided",
+              province: province,
+              city: city || "Not provided",
+              service: service,
+              site_type: homeValue || "Not specified",
+              preferred_date: dateValue || "Flexible",
+              details: detailsValue || "None"
+            })
+          }).catch(function () {});
+        }
 
         form.hidden = true;
         successEl.hidden = false;
@@ -1255,23 +1257,25 @@
           throw new Error(payload.error || "Unable to submit application right now.");
         }
 
-        // Also send application + attached CV to all 3 email IDs via FormSubmit
-        const fsData = new FormData();
-        fsData.append("_subject", "Career Application & CV: " + position + " (" + name + ")");
-        fsData.append("_cc", ccEmails.join(","));
-        fsData.append("_replyto", email);
-        fsData.append("name", name);
-        fsData.append("email", email);
-        fsData.append("phone", phone);
-        fsData.append("position", position);
-        fsData.append("notes", notes || "None");
-        if (payload.cvUrl) fsData.append("cv_download_link", payload.cvUrl);
-        fsData.append("attachment", cvFile);
+        // Send via FormSubmit only if Worker did not already send via Resend
+        if (payload.emailProvider !== "resend") {
+          const fsData = new FormData();
+          fsData.append("_subject", "Career Application & CV: " + position + " (" + name + ")");
+          fsData.append("_cc", ccEmails.join(","));
+          fsData.append("_replyto", email);
+          fsData.append("name", name);
+          fsData.append("email", email);
+          fsData.append("phone", phone);
+          fsData.append("position", position);
+          fsData.append("notes", notes || "None");
+          if (payload.cvUrl) fsData.append("cv_download_link", payload.cvUrl);
+          fsData.append("attachment", cvFile);
 
-        fetch("https://formsubmit.co/" + encodeURIComponent(targetEmail), {
-          method: "POST",
-          body: fsData
-        }).catch(function () {});
+          fetch("https://formsubmit.co/" + encodeURIComponent(targetEmail), {
+            method: "POST",
+            body: fsData
+          }).catch(function () {});
+        }
 
         form.hidden = true;
         successEl.hidden = false;

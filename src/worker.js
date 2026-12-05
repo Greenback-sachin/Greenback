@@ -11,6 +11,49 @@ const SECTIONS = new Set(["blogs", "gallery", "careers", "services"]);
 const COOKIE_NAME = "gb_admin_session";
 const SESSION_TTL_SEC = 60 * 60 * 24 * 7; // 7 days
 
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function arrayBufferToBase64(buffer) {
+  const bytes = new Uint8Array(buffer);
+  const chunkSize = 0x8000;
+  let binary = "";
+  for (let i = 0; i < bytes.length; i += chunkSize) {
+    binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+  }
+  return btoa(binary);
+}
+
+async function sendViaResend(env, { from, to, replyTo, subject, html, text, attachments }) {
+  if (!env.RESEND_API_KEY) return false;
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${env.RESEND_API_KEY}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        from,
+        to,
+        reply_to: replyTo,
+        subject,
+        html,
+        text,
+        attachments
+      })
+    });
+    return res.ok;
+  } catch (_) {
+    return false;
+  }
+}
+
 function jsonResponse(data, status = 200, extraHeaders = {}) {
   return new Response(JSON.stringify(data), {
     status,
@@ -290,39 +333,70 @@ export default {
       if (existing.length > 200) existing = existing.slice(0, 200);
       await env.GREENBACK_CONTENT.put("quotes", JSON.stringify(existing));
 
-      // Forward via Web3Forms if configured
-      const w3Keys = [env.WEB3FORMS_ACCESS_KEY, env.WEB3FORMS_KEY_OUTLOOK, env.WEB3FORMS_KEY_SACHIN].filter(Boolean);
-      for (const accessKey of w3Keys) {
-        try {
-          await fetch("https://api.web3forms.com/submit", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Accept: "application/json"
-            },
-            body: JSON.stringify({
-              access_key: accessKey,
-              subject: `New Greenback Quote Request: ${service} (${name})`,
-              from_name: "Greenback Website",
-              replyto: email,
-              name: entry.name,
-              email: entry.email,
-              phone: entry.phone,
-              company: entry.company,
-              province: entry.province,
-              city: entry.city,
-              service: entry.service,
-              site_type: entry.site_type,
-              preferred_date: entry.preferred_date,
-              message: entry.details
-            })
-          });
-        } catch (_) {
-          // Quote is still safely stored in KV even if external email relay fails
+      let emailProvider = "none";
+      if (env.RESEND_API_KEY) {
+        const fromAddr = env.RESEND_FROM_EMAIL || "Greenback Building Management <noreply@greenbackmanagement.ca>";
+        const html = `
+          <div style="font-family:Arial,sans-serif;max-width:600px;color:#111827">
+            <h2 style="color:#0b2e1a;margin:0 0 12px">New Quote Request — Greenback Building Management</h2>
+            <table style="width:100%;border-collapse:collapse;font-size:14px">
+              <tr><td style="padding:8px;border-bottom:1px solid #e5e7eb;font-weight:bold">Name</td><td style="padding:8px;border-bottom:1px solid #e5e7eb">${escapeHtml(entry.name)}</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid #e5e7eb;font-weight:bold">Email</td><td style="padding:8px;border-bottom:1px solid #e5e7eb">${escapeHtml(entry.email)}</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid #e5e7eb;font-weight:bold">Phone</td><td style="padding:8px;border-bottom:1px solid #e5e7eb">${escapeHtml(entry.phone)}</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid #e5e7eb;font-weight:bold">Company</td><td style="padding:8px;border-bottom:1px solid #e5e7eb">${escapeHtml(entry.company)}</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid #e5e7eb;font-weight:bold">Location</td><td style="padding:8px;border-bottom:1px solid #e5e7eb">${escapeHtml(entry.city)}, ${escapeHtml(entry.province)}</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid #e5e7eb;font-weight:bold">Service</td><td style="padding:8px;border-bottom:1px solid #e5e7eb">${escapeHtml(entry.service)}</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid #e5e7eb;font-weight:bold">Site Type</td><td style="padding:8px;border-bottom:1px solid #e5e7eb">${escapeHtml(entry.site_type)}</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid #e5e7eb;font-weight:bold">Preferred Date</td><td style="padding:8px;border-bottom:1px solid #e5e7eb">${escapeHtml(entry.preferred_date)}</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid #e5e7eb;font-weight:bold">Details</td><td style="padding:8px;border-bottom:1px solid #e5e7eb">${escapeHtml(entry.details)}</td></tr>
+            </table>
+          </div>`;
+        const text = `New Quote Request\nName: ${entry.name}\nEmail: ${entry.email}\nPhone: ${entry.phone}\nCompany: ${entry.company}\nLocation: ${entry.city}, ${entry.province}\nService: ${entry.service}\nSite Type: ${entry.site_type}\nPreferred Date: ${entry.preferred_date}\nDetails: ${entry.details}`;
+        const sent = await sendViaResend(env, {
+          from: fromAddr,
+          to: allRecipients,
+          replyTo: email,
+          subject: `New Greenback Quote Request: ${service} (${name})`,
+          html,
+          text
+        });
+        if (sent) emailProvider = "resend";
+      }
+
+      // Fallback to Web3Forms if Resend is not configured yet
+      if (emailProvider !== "resend") {
+        const w3Keys = [env.WEB3FORMS_ACCESS_KEY, env.WEB3FORMS_KEY_OUTLOOK, env.WEB3FORMS_KEY_SACHIN].filter(Boolean);
+        for (const accessKey of w3Keys) {
+          try {
+            await fetch("https://api.web3forms.com/submit", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Accept: "application/json"
+              },
+              body: JSON.stringify({
+                access_key: accessKey,
+                subject: `New Greenback Quote Request: ${service} (${name})`,
+                from_name: "Greenback Website",
+                replyto: email,
+                name: entry.name,
+                email: entry.email,
+                phone: entry.phone,
+                company: entry.company,
+                province: entry.province,
+                city: entry.city,
+                service: entry.service,
+                site_type: entry.site_type,
+                preferred_date: entry.preferred_date,
+                message: entry.details
+              })
+            });
+            emailProvider = "web3forms";
+          } catch (_) {}
         }
       }
 
-      return jsonResponse({ ok: true, id: entry.id, recipients: allRecipients });
+      return jsonResponse({ ok: true, id: entry.id, recipients: allRecipients, emailProvider });
     }
 
     // 7b-2. Public Career & CV submission (stores CV in KV + forwards link)
@@ -390,33 +464,69 @@ export default {
       if (existing.length > 200) existing = existing.slice(0, 200);
       await env.GREENBACK_CONTENT.put("careers", JSON.stringify(existing));
 
-      const w3Keys = [env.WEB3FORMS_ACCESS_KEY, env.WEB3FORMS_KEY_OUTLOOK, env.WEB3FORMS_KEY_SACHIN].filter(Boolean);
-      for (const accessKey of w3Keys) {
-        try {
-          await fetch("https://api.web3forms.com/submit", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Accept: "application/json"
-            },
-            body: JSON.stringify({
-              access_key: accessKey,
-              subject: `New Career Application & CV: ${position} (${name})`,
-              from_name: "Greenback Careers",
-              replyto: email,
-              name,
-              email,
-              phone,
-              position,
-              cv_filename: safeName,
-              cv_download_url: cvUrl,
-              message: notes
-            })
-          });
-        } catch (_) {}
+      let emailProvider = "none";
+      if (env.RESEND_API_KEY) {
+        const fromAddr = env.RESEND_FROM_EMAIL || "Greenback Careers <noreply@greenbackmanagement.ca>";
+        const html = `
+          <div style="font-family:Arial,sans-serif;max-width:600px;color:#111827">
+            <h2 style="color:#0b2e1a;margin:0 0 12px">New Career Application &amp; CV</h2>
+            <table style="width:100%;border-collapse:collapse;font-size:14px">
+              <tr><td style="padding:8px;border-bottom:1px solid #e5e7eb;font-weight:bold">Applicant</td><td style="padding:8px;border-bottom:1px solid #e5e7eb">${escapeHtml(name)}</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid #e5e7eb;font-weight:bold">Email</td><td style="padding:8px;border-bottom:1px solid #e5e7eb">${escapeHtml(email)}</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid #e5e7eb;font-weight:bold">Phone</td><td style="padding:8px;border-bottom:1px solid #e5e7eb">${escapeHtml(phone)}</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid #e5e7eb;font-weight:bold">Position</td><td style="padding:8px;border-bottom:1px solid #e5e7eb">${escapeHtml(position)}</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid #e5e7eb;font-weight:bold">CV File</td><td style="padding:8px;border-bottom:1px solid #e5e7eb"><a href="${escapeHtml(cvUrl)}">${escapeHtml(safeName)}</a> (also attached)</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid #e5e7eb;font-weight:bold">Notes</td><td style="padding:8px;border-bottom:1px solid #e5e7eb">${escapeHtml(notes)}</td></tr>
+            </table>
+          </div>`;
+        const text = `New Career Application\nApplicant: ${name}\nEmail: ${email}\nPhone: ${phone}\nPosition: ${position}\nCV Download: ${cvUrl}\nNotes: ${notes}`;
+        const sent = await sendViaResend(env, {
+          from: fromAddr,
+          to: allRecipients,
+          replyTo: email,
+          subject: `New Career Application & CV: ${position} (${name})`,
+          html,
+          text,
+          attachments: [
+            {
+              filename: safeName,
+              content: arrayBufferToBase64(bytes)
+            }
+          ]
+        });
+        if (sent) emailProvider = "resend";
       }
 
-      return jsonResponse({ ok: true, id, cvUrl, recipients: allRecipients });
+      if (emailProvider !== "resend") {
+        const w3Keys = [env.WEB3FORMS_ACCESS_KEY, env.WEB3FORMS_KEY_OUTLOOK, env.WEB3FORMS_KEY_SACHIN].filter(Boolean);
+        for (const accessKey of w3Keys) {
+          try {
+            await fetch("https://api.web3forms.com/submit", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Accept: "application/json"
+              },
+              body: JSON.stringify({
+                access_key: accessKey,
+                subject: `New Career Application & CV: ${position} (${name})`,
+                from_name: "Greenback Careers",
+                replyto: email,
+                name,
+                email,
+                phone,
+                position,
+                cv_filename: safeName,
+                cv_download_url: cvUrl,
+                message: notes
+              })
+            });
+            emailProvider = "web3forms";
+          } catch (_) {}
+        }
+      }
+
+      return jsonResponse({ ok: true, id, cvUrl, recipients: allRecipients, emailProvider });
     }
 
     // 7b-3. Download uploaded CV from KV
