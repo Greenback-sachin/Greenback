@@ -701,6 +701,16 @@ window.GREENBACK_DATA = {
       beforeAlt: "Mossy and stained commercial concrete entrance before pressure washing",
       afterImg: "/assets/images/transition-pressure-after.jpg",
       afterAlt: "Clean, bright commercial concrete entrance after Greenback pressure washing"
+    },
+    {
+      id: "lawn-greenery",
+      eyebrow: "05 · LAWN & GREENERY MANAGEMENT",
+      title: "Lawn & Greenery Management",
+      desc: "Bare building frontages transformed into lush manicured lawns, trimmed hedges, and vibrant greenery.",
+      beforeImg: "/assets/images/transition-lawn-before.jpg",
+      beforeAlt: "Bare dirt and unlandscaped ground in front of commercial building before greenery management",
+      afterImg: "/assets/images/transition-lawn-after.jpg",
+      afterAlt: "Lush manicured green lawn, trimmed hedges, and landscaped beds in front of commercial building"
     }
   ],
 

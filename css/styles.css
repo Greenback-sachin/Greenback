@@ -1388,6 +1388,11 @@ textarea {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 28px;
   }
+  .ba-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: calc(50% - 14px);
+    justify-self: center;
+  }
 }
 
 .ba-card {
