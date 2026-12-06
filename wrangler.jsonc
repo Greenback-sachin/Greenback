@@ -4,6 +4,11 @@
   "account_id": "668abe72c3139269829bc13c8a8374ba",
   "main": "src/worker.js",
   "compatibility_date": "2026-11-29",
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "www.greenbackmanagement.ca", "custom_domain": true },
+    { "pattern": "greenbackmanagement.ca", "custom_domain": true }
+  ],
   "observability": {
     "enabled": true
   },
