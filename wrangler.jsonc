@@ -1,6 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "greenback-building",
+  "account_id": "668abe72c3139269829bc13c8a8374ba",
   "main": "src/worker.js",
   "compatibility_date": "2026-11-29",
   "observability": {
@@ -15,7 +16,7 @@
   "kv_namespaces": [
     {
       "binding": "GREENBACK_CONTENT",
-      "id": "a65b93194eea4a7bb1b00956a6401d3a"
+      "id": "6827781064c84f5f9caf64fe55a13fe4"
     }
   ]
 }
