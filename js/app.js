@@ -233,7 +233,7 @@
       '<span class="hero-spark hero-spark--4"></span>' +
       "</div>" +
       '<div class="hero-content" id="hero-content">' +
-      '<span class="eyebrow eyebrow--hero hero-anim"><span class="hero-eyebrow-dot" aria-hidden="true"></span>PRINCE GEORGE &amp; NORTHERN BC</span>' +
+      '<span class="eyebrow eyebrow--hero hero-anim"><span class="hero-eyebrow-dot" aria-hidden="true"></span>PROUDLY SERVING COMMUNITIES ACROSS BRITISH COLUMBIA</span>' +
       '<h1 class="hero-title" id="hero-title">' +
       '<span class="hero-word-mask"><span class="hero-word">Supervised</span></span> ' +
       '<span class="hero-word-mask"><span class="hero-word">Crews.</span></span><br>' +
